@@ -23,7 +23,10 @@ body::after { background:radial-gradient(#bc9aff42 1px,transparent 1.4px) 0 0 / 
 header,main { width:min(1112px,89%); margin:auto }
 header { height:86px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #b494ff33 }
 a { color:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:.5em; touch-action:manipulation }
-a:focus-visible { outline:3px solid var(--ice); outline-offset:5px }
+a:focus-visible,button:focus-visible { outline:3px solid var(--ice); outline-offset:5px }
+html.playing,html.playing body { overflow:hidden; height:100%; min-height:0; padding:0 }
+.playing header,.playing main,.playing body::before,.playing body::after { display:none }
+#game { display:block; position:fixed; inset:0; width:100%; height:100%; height:100dvh; border:0; background:#100d27 }
 svg { display:block }
 .icon { width:1.35em; height:1.35em; flex:none; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:2 }
 [hidden] { display:none!important }
@@ -40,16 +43,12 @@ header a .icon { width:1.05em }
 .tag em { display:inline-block; font:italic 1000 1.45em/.91 "Arial Black",Arial,sans-serif; color:var(--lemon); letter-spacing:-.075em; margin-right:.16em; text-shadow:0 .046em #ff762e,0 .08em #b72a56; transform:skew(4deg) }
 .tag em:first-child { color:var(--ice); text-shadow:0 .046em #008ddc,0 .08em #5339b9 }
 .pitch { font-size:clamp(15px,1.4vw,18px); line-height:1.85; color:#f0eaff }
-.start { grid-area:start; padding-top:26px; width:min(100%,450px); align-self:start }
-.launch { display:flex; justify-content:center; position:relative; width:100%; min-height:64px; padding:12px 35px; font-size:clamp(17px,1.8vw,21px); line-height:1.35; color:#2d103f; font-weight:900; border:2px solid #fff9a0; border-radius:16px; background:linear-gradient(110deg,#ffbb2b,#fff359 30%,#fff77a 53%,#ffcb2a); box-shadow:inset 0 2px #fffbd0,0 5px #fa7516,0 9px 26px #ff8c1840; transition:transform .15s,filter .15s }
-.launch .arrow { position:absolute; right:16px; width:1.15em }
+.start { grid-area:start; padding-top:26px; width:min(100%,478px); align-self:start }
+.actions { display:grid; grid-template-columns:1.2fr 1fr; gap:16px; margin-bottom:23px }
+.launch { display:flex; align-items:center; justify-content:center; gap:.44em; min-height:64px; padding:12px 4px; font:inherit; font-size:clamp(16px,1.75vw,21px); line-height:1.35; color:#2d103f; font-weight:900; border:2px solid #fff9a0; border-radius:16px; background:linear-gradient(110deg,#ffbb2b,#fff359 30%,#fff77a 53%,#ffcb2a); box-shadow:inset 0 2px #fffbd0,0 5px #fa7516,0 9px 26px #ff8c1840; cursor:pointer; touch-action:manipulation; transition:transform .15s,filter .15s }
+#practice { color:white; background:linear-gradient(112deg,#633cf6,#a95bff 66%,#923bec); border-color:#cfa1ff; box-shadow:inset 0 2px #debaff85,0 5px #5123a9,0 9px 26px #8d47ff42 }
 .launch:active { transform:translateY(3px) }
-.links { display:flex; flex-wrap:wrap; gap:0 18px; align-items:center; margin-top:18px; font-size:14px; color:var(--soft) }
-.links a, .ready #practice { min-height:44px; color:#e2dcff }
-#pending { font-size:13px; font-weight:500; color:#beb3dc }
-.ready #practice { min-height:44px; display:inline-flex; position:static; width:auto; padding:0; background:none; box-shadow:none; border:none; border-radius:0; font-size:inherit; font-weight:inherit }
-.ready #practice .arrow { display:none }
-.helper { font-size:14px; color:var(--soft); line-height:1.7 }
+.helper { font-size:14px; color:var(--soft); line-height:1.8; text-wrap:balance }
 .helper b { color:var(--lemon) }
 .art { grid-area:art; position:relative; align-self:center; isolation:isolate; pointer-events:none }
 .art::before { content:""; position:absolute; inset:-9% -9%; z-index:-1; background:repeating-conic-gradient(from 4deg at 50% 50%,#e7b1ff20 0 4deg,transparent 4deg 16deg,#cb90ff1c 16deg 17deg,transparent 17deg 24deg),radial-gradient(ellipse,#b560ff 10%,#8433fd75 50%,transparent 72%); mask-image:radial-gradient(ellipse,#000 20%,transparent 71%) }
@@ -67,7 +66,7 @@ li b { color:var(--accent); font:italic 900 26px/1.18 "Arial Black",Arial,sans-s
 li h3 { font-size:18px; margin-bottom:6px }
 li p { font-size:14px; font-weight:500; color:var(--soft); line-height:1.85 }
 @media (hover:hover) {
-  header a:hover,.links a:hover,.ready #practice:hover { color:var(--ice); text-decoration:underline; text-underline-offset:4px }
+  header a:hover { color:var(--ice); text-decoration:underline; text-underline-offset:4px }
   .launch:hover { filter:brightness(1.08); transform:translateY(-2px) }
 }
 @media (max-width:950px) {
@@ -75,7 +74,8 @@ li p { font-size:14px; font-weight:500; color:var(--soft); line-height:1.85 }
   li { padding-left:37px }
   li h3 { font-size:16px }
   li b { font-size:22px }
-  .links,.helper { font-size:13px }
+  .helper { font-size:13px }
+  .actions { gap:11px }
 }
 @media (max-width:770px) {
   header,main { width:min(90%,530px) }
@@ -89,16 +89,15 @@ li p { font-size:14px; font-weight:500; color:var(--soft); line-height:1.85 }
   .tag h2 { font-size:clamp(33px,10vw,50px); margin:.16em 0 .35em; line-height:1.22 }
   .pitch { font-size:clamp(13px,3.7vw,16px); line-height:1.7 }
   .start { margin:auto; padding-top:18px }
-  .launch { min-height:54px; border-radius:13px }
-  .links { justify-content:center; gap:0 16px; margin:13px 0 2px }
-  #pending { font-size:12px }
+  .launch { min-height:54px; border-radius:13px; font-size:clamp(14px,4.3vw,19px); gap:.32em }
+  .actions { margin-bottom:18px }
   .guide { padding-top:20px }
   ol { grid-template-columns:1fr; gap:18px; margin-top:17px }
   li h3 { font-size:17px; margin-bottom:2px }
   li b { font-size:23px }
   .guide h2 { font-size:19px }
 }
-@media (max-width:360px) { .links { gap:0 10px; font-size:12px } .launch { font-size:16px } }
+@media (max-width:360px) { .helper { font-size:12px } .actions { gap:9px } }
 @media (prefers-reduced-motion:reduce) { .launch { transition:none } }
 </style>
 </head>
@@ -106,7 +105,6 @@ li p { font-size:14px; font-weight:500; color:var(--soft); line-height:1.85 }
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
     <path id="bolt" d="M10 1h12L14 10h7L4 24l5-10H2z"/>
-    <path id="arrow" d="M3 12h17m-7-7 7 7-7 7"/>
   </defs>
 </svg>
 <header>
@@ -172,24 +170,18 @@ li p { font-size:14px; font-weight:500; color:var(--soft); line-height:1.85 }
       </svg>
     </div>
     <div class="start" id="start">
-      <a class="launch" id="online" hidden>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H2q0 6 5 6m10-6h5q0 6-5 6m-5 3v6m-5 1h10"/></svg>
-        対戦版を開く
-        <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
-      </a>
-      <a class="launch" id="practice" href="./practice.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10q3 .1 4 5l1 5c.5 3-2.5 4-4 2l-2.5-3h-7L6 18c-1.5 2-4.5 1-4-2l1-5q1-5 4-5ZM8 9v4m-2-2h4m5 .8h.01M18 10h.01"/></svg>
-        練習版を今すぐ遊ぶ
-        <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
-      </a>
-      <div class="links" id="links">
-        <a href="./practice.html" download="ドパ素数大富豪-練習版.html">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>
-          練習版をダウンロード
-        </a>
-        <span id="pending">対戦版は公開準備中</span>
+      <div class="actions">
+        <button class="launch" type="button" id="online" aria-describedby="rated">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H2q0 6 5 6m10-6h5q0 6-5 6m-5 3v6m-5 1h10"/></svg>
+          対人・レート戦
+        </button>
+        <button class="launch" type="button" id="practice" aria-describedby="training">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10q3 .1 4 5l1 5c.5 3-2.5 4-4 2l-2.5-3h-7L6 18c-1.5 2-4.5 1-4-2l1-5q1-5 4-5ZM8 9v4m-2-2h4m5 .8h.01M18 10h.01"/></svg>
+          CPU練習
+        </button>
       </div>
-      <p class="helper"><span id="rated" hidden>対戦版は1手15秒のレート戦。<br></span>練習版は<b>ドパゴールド</b>など4種のCPUと時間無制限。</p>
+      <p class="helper" id="rated">レート戦は1手15秒。10秒待って相手がいなければCPU戦。</p>
+      <p class="helper" id="training">練習は<b>ドパゴールド</b>など4種のCPUと時間無制限。</p>
     </div>
   </section>
   <section class="guide" id="guide" aria-labelledby="how">
@@ -202,26 +194,63 @@ li p { font-size:14px; font-weight:500; color:var(--soft); line-height:1.85 }
   </section>
 </main>
 <script>
-// The practice links also work when the deployment is pending or config cannot be read.
-async function configureOnline() {
-  if (!['http:', 'https:'].includes(location.protocol)) return;
-  try {
-    const response = await fetch('./online.json', {cache:'no-store', mode:'same-origin', redirect:'error'});
-    if (!response.ok) return;
-    const {url} = await response.json();
-    if (typeof url !== 'string' || !/^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.up\.railway\.app\/?$/i.test(url)) return;
-    const online = document.getElementById('online');
-    online.href = new URL(url).href;
-    document.getElementById('links').prepend(document.getElementById('practice'));
-    document.getElementById('start').classList.add('ready');
-    document.getElementById('pending').hidden = true;
-    document.getElementById('rated').hidden = false;
-    online.hidden = false;
-  } catch {
-    // An offline practice download does not require a working online service.
+const ranked = document.getElementById('online');
+const practice = document.getElementById('practice');
+const validMode = mode => mode === 'rank' || mode === 'practice';
+let game = null;
+let returning = false;
+
+function showCurrentPage() {
+  const mode = history.state?.dopa;
+  returning = false;
+  if (game && game.dataset.mode === mode) return;
+  const previous = game?.dataset.mode;
+  game?.remove();
+  game = null;
+  document.documentElement.classList.toggle('playing', validMode(mode));
+  if (!validMode(mode)) {
+    if (previous) (previous === 'rank' ? ranked : practice).focus({preventScroll:true});
+    return;
   }
+  // Navigate only a fresh frame. Changing an existing frame's src would add
+  // another entry to the browser's joint session history.
+  game = document.createElement('iframe');
+  game.id = 'game';
+  game.dataset.mode = mode;
+  game.title = mode === 'rank' ? '対人・レート戦' : 'CPU練習';
+  game.src = './play.html?mode=' + mode;
+  document.body.append(game);
+  game.focus({preventScroll:true});
 }
-configureOnline();
+
+function launch(mode) {
+  if (game) return;
+  history.pushState({dopa:mode}, '');
+  showCurrentPage();
+}
+
+ranked.addEventListener('click', () => launch('rank'));
+practice.addEventListener('click', () => launch('practice'));
+document.querySelector('header a').addEventListener('click', event => {
+  event.preventDefault();
+  document.getElementById('guide').scrollIntoView();
+});
+window.addEventListener('popstate', showCurrentPage);
+window.addEventListener('pageshow', showCurrentPage);
+window.addEventListener('message', event => {
+  if (!game || returning || event.origin !== location.origin ||
+      event.source !== game.contentWindow || event.data !== 'dopa:home') return;
+  returning = true;
+  history.back();
+});
+
+const requested = new URLSearchParams(location.search).get('mode');
+if (validMode(requested)) {
+  history.replaceState(null, '', location.pathname);
+  launch(requested);
+} else {
+  showCurrentPage();
+}
 </script>
 </body>
 </html>
