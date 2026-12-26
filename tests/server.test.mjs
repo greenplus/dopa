@@ -546,3 +546,166 @@ test('review CLI reads and updates only the selected data folder', async t => {
   assert.equal((await a()).cpus.gold, 1589);
   assert.equal((await a()).cpus.max, Math.round(INITIAL_RATINGS.max));
 });
+
+test('anonymous lobby counts distinct visitors and expires individual tabs at 12 seconds', async t => {
+  const { a, b, advance, url, dataDir } = await fixture(t);
+  const publicCount = await fetch(url + '/api/online');
+  assert.equal(publicCount.headers.get('set-cookie'), null);
+  assert.deepEqual(await publicCount.json(), {online:0});
+  await a('presence', {tab:'short', open:true}, 400);
+  await a('presence', {tab:'abcdefgh', open:'true'}, 400);
+  await a('join', {tab:'bad'}, 400);
+  const first = {tab:'abcdefgh', open:true}, second = {tab:'ijklmnop', open:true};
+  assert.deepEqual(await a('presence', first), {online:1});
+  assert.deepEqual(await a('presence', second), {online:1});
+  assert.deepEqual(await b('presence', first), {online:2});
+  assert.deepEqual(await a('presence', {...first, open:false}), {online:2});
+  advance(6000);
+  await a('presence', second);
+  advance(5999);
+  assert.deepEqual(await b('online'), {online:2});
+  advance(1);
+  assert.deepEqual(await b('online'), {online:1});
+  advance(6000);
+  assert.deepEqual(await a('online'), {online:0});
+  const db = new DatabaseSync(join(dataDir, DATABASE), {readOnly:true});
+  try {
+    assert.equal(db.prepare('SELECT count(*) AS n FROM players').get().n, 0);
+  } finally { db.close(); }
+});
+
+test('issuing and restoring a code keeps one person across tabs, including immediate CPU matching', async t => {
+  const { a, b } = await fixture(t);
+  const one = 'tab-one-1', two = 'tab-two-2', three = 'mobile-33';
+  await a('presence', {tab:one, open:true});
+  await a('presence', {tab:two, open:true});
+  const {code} = await a('code', {});
+  assert.equal((await b('presence', {tab:three, open:true})).online, 2);
+  assert.equal((await b('restore', {code, tab:three})).online, 1);
+  assert.deepEqual(await b('presence', {tab:three, open:true}), {online:1});
+  const start = await a('join', {name:'同じ人', tab:one});
+  assert.equal(start.online, 1);
+  assert.equal(start.status, 'playing');
+  assert.ok(start.match.opponent.cpu);
+  assert.equal((await b('join', {tab:three})).match.gameId, start.match.gameId);
+  await a('presence', {tab:one, open:false});
+  assert.equal((await a('presence', {tab:two, open:false})).online, 1);
+  assert.equal((await b('presence', {tab:three, open:false})).online, 0);
+});
+
+test('a lone rated visitor joins a CPU immediately, while clients without a tab still wait', async t => {
+  const { a, b, advance } = await fixture(t);
+  const tab = 'startup-1';
+  await b('presence', {tab, open:true});
+  advance(12000);
+  const current = await a('join', {name:'ひとり', tab});
+  assert.equal(current.status, 'playing');
+  assert.ok(current.match.opponent.cpu);
+  assert.equal(current.online, 1);
+  assert.equal(current.match.remainingMs, 15000);
+  await a('resign', ref(current.match));
+  await a('leave', {});
+  const legacy = await a('join', {name:'旧版'});
+  assert.equal(legacy.status, 'waiting');
+  assert.equal(legacy.waitMs, 10000);
+  advance(10000);
+  assert.ok((await a()).match.opponent.cpu);
+});
+
+test('two visitors can match at 9999 ms or fall back to a CPU at 10000 ms', async t => {
+  const { a, b, advance } = await fixture(t);
+  const tab = 'rated-tab';
+  await b('presence', {tab, open:true});
+  const wait = await a('join', {tab, name:'A'});
+  assert.equal(wait.online, 2);
+  assert.equal(wait.status, 'waiting');
+  assert.equal(wait.waitMs, 10000);
+  advance(9999);
+  assert.equal((await a()).waitMs, 1);
+  const human = await b('join', {tab, name:'B'});
+  assert.equal(human.match.opponent.cpu, null);
+  assert.equal(human.match.opponent.name, 'A');
+  assert.equal((await a()).match.gameId, human.match.gameId);
+  await b('resign', ref(human.match));
+  await a('leave', {});
+  await b('leave', {});
+  assert.equal((await a('join', {tab})).status, 'waiting');
+  advance(9999);
+  assert.equal((await a()).status, 'waiting');
+  advance(1);
+  const fallback = await a();
+  assert.equal(fallback.status, 'playing');
+  assert.ok(fallback.match.opponent.cpu);
+});
+
+test('ranking counts all CPUs and only active players, with shared cross-page places and no private fields', async t => {
+  const { a, browser, restart } = await fixture(t, {
+    fixedCpuRatings:{gold:1600, strategic:1508, max:1400, balanced:1300},
+  });
+  await a('code', {});
+  await a('join', {name:'未対局'});
+  await a('cancel', {});
+  const empty = await a('ranking?page=1');
+  assert.equal(empty.total, 4);
+  assert.equal(empty.myRank, null);
+  assert.equal(empty.myPage, null);
+  assert.deepEqual(empty.items.map(p => p.name), ['ドパゴールド','戦略派','MAX好き','バランス']);
+  assert.ok(empty.items.every(p => p.cpu && !p.self && p.wins === 0 && p.losses === 0));
+  let last;
+  for (let i = 1; i <= 5; ++i) {
+    const winner = browser(), loser = browser();
+    await winner('join', {name:'勝' + i});
+    const {match} = await loser('join', {name:'負' + i});
+    assert.equal((await a('ranking')).total, 4 + 2*(i-1));
+    await loser('resign', ref(match));
+    last = loser;
+  }
+  await restart();
+  const first = await last('ranking?page=1'), second = await last('ranking?page=2');
+  assert.deepEqual(Object.keys(first).sort(), ['items','myPage','myRank','page','pages','total']);
+  assert.deepEqual([first.total, first.pages, first.page, first.items.length], [14,2,1,10]);
+  assert.deepEqual([second.page, second.items.length], [2,4]);
+  assert.deepEqual([first.myRank,first.myPage,second.myRank,second.myPage], [8,2,8,2]);
+  const rows = [...first.items,...second.items];
+  assert.deepEqual(rows.map(p => p.place), [1,2,2,2,2,2,2,8,8,8,8,8,13,14]);
+  assert.ok(rows.every((p,i) => !i || rows[i-1].rating >= p.rating));
+  assert.equal(new Set(rows.map(p => p.name)).size,14);
+  assert.deepEqual(rows.filter(p => p.self), [
+    {place:8,name:'負5',cpu:false,rating:1492,wins:0,losses:1,self:true},
+  ]);
+  for (const p of rows) {
+    assert.deepEqual(Object.keys(p).sort(), ['cpu','losses','name','place','rating','self','wins']);
+    if (p.cpu) assert.equal(p.wins + p.losses, 0);
+  }
+  assert.deepEqual(await last('ranking?page=999'),second);
+  assert.deepEqual(await last('ranking?page=0'),first);
+  assert.equal((await a('ranking')).myRank,null);
+});
+
+test('ranking updates human and CPU records only after a rated result', async t => {
+  const { a, b } = await fixture(t, {
+    fixedCpuRatings:{gold:1700, strategic:1600, max:1500, balanced:1300},
+    gameFactory:rng => {
+      const game = createGame(rng);
+      game.hands[0].push(...game.deck.splice(0,15));
+      return game;
+    },
+  });
+  const body = {tab:'cpu-rank-1', name:'ゲスト'};
+  const loss = await a('join', body);
+  assert.equal(loss.match.opponent.cpu, 'max');
+  await a('resign',ref(loss.match));
+  await a('leave',{});
+  const next = await a('join', body);
+  const record = async () => (await b('ranking')).items.map(p => [p.name,p.wins,p.losses]);
+  assert.deepEqual(await record(), [
+    ['ドパゴールド',0,0],['戦略派',0,0],['MAX好き',1,0],['ゲスト',0,1],['バランス',0,0],
+  ]);
+  await a('action', {...ref(next.match),type:'draw'});
+  const ranked = await a('ranking');
+  assert.deepEqual(ranked.items.filter(p => p.place===3).map(p => [p.name,p.cpu,p.self,p.wins,p.losses]), [
+    ['MAX好き',true,false,1,1], ['ゲスト',false,true,1,1],
+  ]);
+  assert.equal(ranked.myRank,3);
+  assert.equal(ranked.items.at(-1).place,5);
+});

@@ -46,6 +46,7 @@ export function sfx(type='tap') {
   if(!audioEnabled || !ctx) return;
   const [from,to,duration]=({
     tap:[600,870,.065],pass:[390,180,.14],draw:[310,970,.17],
+    countdown:[900,900,.085],lastSecond:[1250,1250,.14],
     play:[500,1350,.19],power:[160,1300,.28],win:[145,2400,.62],
     lose:[460,105,.38],penalty:[190,1630,.36]
   })[type] || [400,970,.14];

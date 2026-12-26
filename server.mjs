@@ -11,6 +11,7 @@ import { defaultDataDir, openAccounts } from './accounts.mjs';
 const PUBLIC = realpathSync(join(import.meta.dirname, 'public'));
 const CPU_KEYS = Object.keys(CPU_NAMES);
 const WAIT_MS = 10_000, TURN_MS = 15_000, ABSENCE_MS = 60_000;
+const ONLINE_MS = 12_000;
 const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
@@ -139,6 +140,32 @@ export function createDopaServer({
   const limit = transferLimiter();
   const matches = new Map(); // account -> match, shared by all connected devices
   const active = new Set();
+  // One entry per open rated tab. Multiple tabs/devices of a player count once.
+  // Anonymous players don't get a database record just for looking at the lobby.
+  const visitors = new Map();
+  function markPresence(hash, id, tab, time, open = true) {
+    if (typeof tab !== 'string' || !/^[\w-]{8,64}$/.test(tab)) {
+      throw new ApiError(400, '画面の識別情報が不正です。');
+    }
+    const key = hash + ':' + tab;
+    if (open) visitors.set(key, {hash, id, seen:time});
+    else visitors.delete(key);
+  }
+  function bindVisitor(hash, id) {
+    for (const [key, v] of visitors) {
+      if (v.hash !== hash) continue;
+      if (id === null) visitors.delete(key);
+      else v.id = id;
+    }
+  }
+  function online(time) {
+    const people = new Set();
+    for (const [key, v] of visitors) {
+      if (time-v.seen >= ONLINE_MS) visitors.delete(key);
+      else people.add(v.id ?? v.hash);
+    }
+    return people.size;
+  }
   let nextSweep = 0;
   let waiting = null;
 
@@ -204,6 +231,7 @@ export function createDopaServer({
 
   function advance(time) {
     if (time >= nextSweep) {
+      online(time);
       // Ratings and history are already committed. Keep a reconnect window for the results screen.
       for (const [id, match] of matches) {
         if (match.finishedAt != null && time-match.finishedAt >= 3600000) matches.delete(id);
@@ -231,7 +259,7 @@ export function createDopaServer({
 
   function state(id, time) {
     const cpus = Object.fromEntries(Object.entries(db.cpus()).map(([key, n]) => [key, Math.round(n)]));
-    const base = { me: db.player(id), cpus };
+    const base = { me: db.player(id), cpus, online: online(time) };
     if (waiting?.id === id) {
       waiting.seen = time;
       return { ...base, status: 'waiting', waitMs: waiting.until - time };
@@ -270,26 +298,47 @@ export function createDopaServer({
     advance(time);
     const m = matches.get(id);
     if (path === '/api/history') return db.history(id, Number(url.searchParams.get('page')));
+    if (path === '/api/ranking') return db.ranking(id, Number(url.searchParams.get('page')));
+    if (path === '/api/presence') {
+      if (typeof body.open !== 'boolean') throw new ApiError(400, '画面の状態が不正です。');
+      markPresence(hash,id,body.tab,time,body.open);
+      return { online:online(time) };
+    }
     if (path === '/api/code' || path === '/api/restore') {
       if (waiting?.id === id || active.has(m)) throw new ApiError(409, '対戦中や待機中は引き継ぎ操作ができません。');
       limit('ip:' + req.socket.remoteAddress, 60, time);
       limit(path + ':' + hash, 6, time);
-      if (path === '/api/code') return { code: db.issue(hash) };
+      if (path === '/api/code') {
+        const code = db.issue(hash);
+        bindVisitor(hash, db.getId(hash));
+        return { code };
+      }
       const current = db.player(id);
       if ((current.name || current.hasCode || current.wins || current.losses) && body.confirm !== true) {
         throw new ApiError(409, '現在のプレイヤーから切り替えるには確認が必要です。成績は合算されません。');
       }
       const target = db.findCode(body.code);
       if (!target) throw new ApiError(400, '引き継ぎコードが正しくないか、再発行されています。');
-      if (target !== id) db.switchTo(hash, identity(true), target);
+      if (target !== id) {
+        const next = identity(true);
+        db.switchTo(hash, next, target);
+        bindVisitor(hash, null);
+        if (typeof body.tab === 'string' && /^[\w-]{8,64}$/.test(body.tab)) markPresence(next,target,body.tab,time);
+      }
       return state(target, time);
     } else if (path === '/api/join') {
+      if (body.tab !== undefined) markPresence(hash,id,body.tab,time);
       if (m || waiting?.id === id) return state(id, time);
       const name = typeof body.name === 'string' ? body.name.trim() : '';
       if ([...name].length > 20 || /[\x00-\x1f\x7f]/.test(name)) throw new ApiError(400, '名前は20文字以内で入力してください。');
       id = db.rename(hash, name || 'ゲスト');
+      bindVisitor(hash,id);
       if (waiting) start(id, time);
-      else waiting = { id, until: time + WAIT_MS, seen: time };
+      else {
+        waiting = { id, until: time + WAIT_MS, seen: time };
+        // Older clients without a lobby heartbeat keep the previous wait.
+        if (body.tab !== undefined && online(time) === 1) start(null, time);
+      }
     } else if (path === '/api/cancel') {
       if (waiting?.id === id) waiting = null;
     } else if (path === '/api/leave') {
@@ -327,9 +376,10 @@ export function createDopaServer({
         res.statusCode = 204;
         return res.end();
       }
-      const readOnly = ['/api/state', '/api/health', '/api/history'].includes(path);
+      const readOnly = ['/api/state', '/api/health', '/api/history', '/api/online', '/api/ranking'].includes(path);
       if (req.method !== (readOnly ? 'GET' : 'POST')) throw new ApiError(405, 'この操作はできません。');
       if (path === '/api/health') return res.end('{"ok":true}');
+      if (path === '/api/online') return res.end(JSON.stringify({online:online(now())}));
       const body = req.method === 'POST' ? await readBody(req) : {};
       const result = handle(url, body, req, res, now(), pages);
       res.end(JSON.stringify(result));

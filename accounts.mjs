@@ -140,6 +140,36 @@ export function openAccounts(dir, fixed = fixedRatings()) {
       .map(({ key, rating }) => [key, fixed[key] ?? rating]));
   }
 
+  // Rank the whole field before paging. CPU win/loss counts refer only to
+  // finished rated games against people. Rank by the same rounded R shown in play.
+  const leaderboard = db.prepare(`WITH pool AS (
+    SELECT id, name, NULL AS cpu, rating, wins, losses FROM players WHERE wins+losses>0
+    UNION ALL
+    SELECT NULL, NULL, c.key, c.value,
+           count(r.id) FILTER (WHERE winner=1), count(r.id) FILTER (WHERE winner=0)
+      FROM json_each(?) AS c LEFT JOIN results r ON r.cpu=c.key GROUP BY c.key
+  ), ranked AS (
+    SELECT name, cpu, rating, wins, losses, coalesce(id=?,0) AS self,
+           rank() OVER (ORDER BY rating DESC) AS place,
+           row_number() OVER (ORDER BY rating DESC, id, cpu) AS pos FROM pool
+  )
+  SELECT * FROM ranked WHERE pos BETWEEN ? AND ? OR self ORDER BY pos`);
+  const eligible = db.prepare('SELECT count(*) AS n FROM players WHERE wins+losses>0');
+  function ranking(id, requested) {
+    const total = eligible.get().n + CPU_KEYS.length;
+    const pages = Math.ceil(total / 10);
+    const page = Number.isSafeInteger(requested) ? Math.max(1, Math.min(requested, pages)) : 1;
+    const start = 10 * (page - 1) + 1;
+    const scores = Object.fromEntries(Object.entries(cpus()).map(([key,r]) => [key,Math.round(r)]));
+    const rows = leaderboard.all(JSON.stringify(scores), id, start, start + 9);
+    const mine = rows.find(row => row.self);
+    return { page, pages, total, myRank: mine?.place ?? null, myPage: mine ? Math.ceil(mine.pos / 10) : null,
+      items: rows.filter(row => row.pos >= start && row.pos < start + 10)
+        .map(({place,name,cpu,rating,wins,losses,self})=>({
+          place, name: cpu ? CPU_NAMES[cpu] : name, cpu: Boolean(cpu), rating, wins, losses, self: Boolean(self)
+        })) };
+  }
+
   function history(id, requested) {
     const total = db.prepare('SELECT count(*) AS n FROM results WHERE p0=? OR p1=?').get(id, id).n;
     const pages = Math.max(1, Math.ceil(total / 10));
@@ -182,7 +212,7 @@ export function openAccounts(dir, fixed = fixedRatings()) {
   }
 
   return {
-    player, cpus, getId, history, settle, close: () => db.close(),
+    player, cpus, getId, history, ranking, settle, close: () => db.close(),
     rename(hash, name) {
       return transaction(db, () => {
         const id = ensure(hash);

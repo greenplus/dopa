@@ -103,8 +103,18 @@ main { margin-top:var(--gap) }
 .rail {flex-direction:column;align-items:flex-start;gap:7px}
 .rail.end {align-items:flex-end}
 .turn-info {font:900 italic 13px var(--wide);color:#bea6ec;gap:10px;white-space:nowrap;letter-spacing:.05em}
-#timer {font-size:19px;color:var(--yellow)}
-#timer.urgent {color:#ff84ad}
+#time-gauge {position:absolute;top:0;left:2%;right:2%;height:clamp(7px,1.1vh,12px);border-radius:0 0 8px 8px;background:#0f0a2b;overflow:hidden;z-index:2;pointer-events:none;--tone:#55fff3}
+#time-gauge i {display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 65%,#6246ff),var(--tone));transform-origin:left;transform:scaleX(var(--remaining));transition:transform .11s linear}
+#time-gauge:after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100% / 15 - 2px),#18102e99 calc(100% / 15 - 2px) calc(100% / 15))}
+#time-gauge.theirs {--tone:#c4abff}
+#time-gauge.urgent {--tone:#ff4773}
+#table #timer {font:900 clamp(19px,2.3vw,28px)/1 var(--type);letter-spacing:-.035em;color:var(--sky);font-variant-numeric:tabular-nums}
+#table #timer.urgent {color:#ff87a6;text-shadow:0 0 12px #ff205c66}
+.turn-info {flex-wrap:wrap;row-gap:3px}
+@media(max-width:680px) {
+  #table #timer {font-size:clamp(14px,4.5vw,18px)}
+  #time-gauge {height:5px;left:4%;right:4%}
+}
 #history,#restart {font-size:13px; color:#d5cbe9;padding:7px 10px; background:#150e383d; border:1px solid #a993db44;border-radius:10px}
 #field {min-width:0;display:flex;flex-direction:column;align-items:center; justify-content:center; gap:7px;position:relative;text-align:center}
 #field:before,#field:after { content:""; position:absolute;width:83%;height:85%;min-height:68px;z-index:-1; border-radius:50%; border:1px solid #b49dff34; transform:rotate(-3deg); mask-image:linear-gradient(90deg,#000,transparent 32%,transparent 68%,#000) }
@@ -530,7 +540,45 @@ body.detox {background:#111933}
 #table[data-winner] .field-note {overflow-wrap:anywhere}
 .account-nav {display:flex;gap:9px;margin:15px 0 18px}
 .account-nav button,#copy-code {flex:1;gap:4px;background:#3a2b67;border-radius:10px;padding:10px 3px;border:1px solid #796ac2;color:#fff;font-size:14px}
-.account-nav button:last-child {flex:1.45}
+.account-nav button:last-child {flex:1.42}
+.account-nav button {white-space:nowrap;letter-spacing:-.04em}
+.lobby-stats {display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:13px}
+#body .lobby-stats .score {font-size:29px}
+.online {display:inline-flex;align-items:center;white-space:nowrap;font-size:12px;letter-spacing:0;font-weight:800;color:#97ffdc;gap:1px}
+.online:before {content:"";width:7px;height:7px;border-radius:50%;margin-right:4px;background:#54efbb;box-shadow:0 0 7px #25ffbb70}
+.lobby-stats .online {margin-left:auto}
+#queue-note {font-weight:800;color:var(--sky);font-size:14px}
+.rank-table {width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.rank-table th,.rank-table td {padding:9px 4px;border-bottom:1px solid #7863a755;text-align:right;white-space:nowrap}
+.rank-table thead th {font-size:12px;color:#b3abcf}
+.rank-table th:nth-child(2) {white-space:normal;text-align:left}
+.rank-table tbody td:nth-child(3) {font:900 16px Arial;color:white}
+.rank-table tbody td:first-child {color:var(--sky);text-align:center}
+.rank-table .leader td:first-child {color:var(--yellow)}
+.rank-table .is-me {background:#56448d;color:white}
+.rank-cpu,.rank-you {display:inline-block;padding:1px 4px;font:bold 10px/1.4 var(--type);border-radius:4px;color:#231341;background:#f9cb68;margin-right:4px;vertical-align:1px}
+.rank-you {background:var(--sky)}
+.rank-meta,.rank-summary {display:flex;align-items:center;justify-content:space-between;gap:5px}
+.rank-summary {color:var(--sky);margin-bottom:8px;font-size:14px}
+.rank-meta {margin-top:11px}
+#my-rank {font-size:12px;color:#fff;text-decoration:underline;padding-block:5px}
+@media(max-width:890px) {
+  #rank .online {font-size:11px}
+  #rank .online:before {width:6px;height:6px;margin-right:2px}
+}
+@media(max-width:490px){
+  .account-nav {gap:5px;margin-block:10px 14px}
+  .account-nav button .icon {display:none}
+  .rank-table {font-size:12px}
+  .rank-table td,.rank-table th {padding:8px 3px}
+  .rank-table tbody td:nth-child(3) {font-size:14px}
+}
+@media(max-width:370px) {
+  #rank .icon {display:none}
+  #body .lobby-stats .score {font-size:22px}
+  .lobby-stats,.lobby-stats .online {font-size:11px}
+  #body .account-nav button {font-size:11px}
+}
 .account-nav .icon {color:var(--sky);width:1.15em}
 .code-output {background:#171333;border-radius:12px;border:1px solid #7359b9;margin:13px 0;padding:12px}
 #secret {display:block;color:var(--yellow);font:bold clamp(16px,3.9vw,19px)/1.5 monospace;user-select:all;text-align:center;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -559,4 +607,70 @@ body.detox {background:#111933}
   #reveal .digits,#reveal .digits.wrap {font-size:25px}
   #reveal .explain {margin:4px auto}
   #reveal .verdict {font-size:16px}
+}
+
+/* Tablet boards keep the play controls and both suggestion groups together.
+   Reserve the available short viewport for the hand before reducing card size. */
+@media (min-width:681px) and (max-width:1440px) and (max-height:1120px) {
+  :root {--margin:clamp(14px,2.5vw,40px);--gap:clamp(6px,1svh,12px)}
+  .top-in {min-height:clamp(56px,8.4svh,80px)}
+  #table {padding:0 clamp(15px,2vw,30px) clamp(12px,1.8svh,21px)}
+  .opponent {height:clamp(84px,13svh,144px);padding-top:6px}
+  .portrait {max-width:14svh}
+  #backs {--bw:min(4.3vw,6.6svh,60px)}
+  .arena {height:clamp(76px,11.8svh,130px);grid-template-columns:16% 1fr 16%}
+  .rail {gap:4px}
+  .turn-info {gap:6px;flex-wrap:nowrap;letter-spacing:0}
+  #history,#restart {min-height:40px}
+  #clear {width:38px;height:38px;right:8px}
+  #field {gap:4px}
+  #tray {min-height:clamp(62px,9.5svh,102px);padding-block:4px;gap:12px}
+  #selection {--cw:clamp(36px,5.75svh,58px)}
+  #selection.many {--cw:min(5.75svh,calc((100cqi - 196px) / var(--total) - 2px));gap:2px;max-width:calc(100% - 196px)}
+  .preview {line-height:1.2}
+  .preview .warn {font-size:12px}
+  .player-head {min-height:clamp(42px,6.5svh,70px)}
+  #hand {
+    --columns:var(--cols);
+    --limit:clamp(64px,10.6svh,88px);
+    --space:clamp(5px,.72vw,10px);
+    max-width:calc((var(--limit) + var(--space)) * var(--columns) - var(--space));
+    margin-inline:auto;
+    gap:12px var(--space);
+  }
+  #hand .pc {--cw:min(var(--limit),calc((100cqi + var(--space)) / var(--columns) - var(--space) - .05px))}
+  #hand:not(:has(>:nth-child(13))) {padding-top:11px}
+  #hand:has(>:nth-child(13)) {--limit:clamp(46px,min(8.45svh,21svh - 81px),84px)}
+  #hand:has(>:nth-child(25)) {--columns:13}
+  #hand:has(>:nth-child(13)) .selected:after {top:-5px;right:-2px;font-size:clamp(11px,1.84svh,15px)}
+  .actions {margin-top:clamp(9px,1.45svh,19px)}
+  .actions button {min-height:clamp(47px,7.4svh,68px)}
+  .assist {padding-block:clamp(7px,1.1svh,14px)}
+  .suggestions button {padding-block:3px}
+  footer {padding-block:8px;font-size:12px}
+}
+/* Landscape has room beside NEXT for the deck count. */
+@media (min-width:681px) and (max-width:1440px) {
+  .suggestions button {min-height:44px}
+}
+@media (min-width:891px) and (max-width:1440px) and (max-height:880px) {
+  .next {width:auto;display:flex;align-items:center;gap:10px;padding:6px 10px}
+  .next-head {flex-direction:column;gap:2px;margin:0}
+  #next {gap:5px;height:auto}
+  #next .pc:first-child {--cw:clamp(41px,6.45svh,48px)}
+  #next .pc:not(:first-child) {--cw:clamp(29px,4.45svh,33px)}
+}
+@media (min-width:681px) and (max-width:890px) and (max-height:1120px) {
+  #backs {--bw:min(4vw,6.4svh)}
+  .arena {grid-template-columns:18% 1fr 18%}
+  .turn-info {gap:4px}
+  #selection.many {--cw:min(5.6svh,calc((100cqi - 154px) / var(--total) - 2px));max-width:calc(100% - 154px)}
+  #selection.packed {--cw:clamp(23px,3svh,30px)}
+  .preview {font-size:13px}
+  .preview strong {font-size:14px}
+  .preview .warn {font-size:12px}
+}
+/* In portrait, three rows of nine keep a full hand comfortable to tap. */
+@media (min-width:681px) and (max-width:890px) and (min-height:850px) and (max-height:1120px) {
+  #hand:has(>:nth-child(25)) {--columns:9;--limit:clamp(46px,calc(12svh - 58px),82px)}
 }

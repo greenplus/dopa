@@ -30,13 +30,16 @@ function serveDocs(api) {
     const type = mime[path.extname(name)];
     const source = path.join(docs, name);
     if (!type || !fs.existsSync(source)) return res.writeHead(404).end();
-    const content = name === 'play.html' ? play.replaceAll(production, api() + '/') : fs.readFileSync(source);
+    const content = name === 'play.html' ? play.replaceAll(production, api() + '/') :
+      name === 'online.json' ? JSON.stringify({url:api()+'/'}) : fs.readFileSync(source);
     res.writeHead(200, { 'Content-Type': type + '; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(content);
   });
 }
 
 const wait = (surface, selector) => surface.locator(selector).first().waitFor({ state: 'visible' });
+const count = (surface, n, id = '#online-count') => surface.locator(id)
+  .filter({hasText:new RegExp('^'+n+'$')}).waitFor({state:'attached',timeout:18000});
 const press = (surface, name) => surface.getByRole('button', { name, exact: true }).click();
 const frame = page => page.frameLocator('iframe#game');
 const playing = '#rank[aria-pressed="true"]';
@@ -61,9 +64,10 @@ async function reopen(page, ready) {
   assert.equal(page.url(), url);
 }
 
-async function pair(a, b, left, right) {
+async function pair(a, b, left, right, players = 2) {
   await a.locator('#name').fill(left);
   await b.locator('#name').fill(right);
+  await Promise.all([count(a,players,'#lobby-count'),count(b,players,'#lobby-count')]);
   await press(a, '対戦相手を探す');
   await wait(a, '#seconds');
   await press(b, '対戦相手を探す');
@@ -71,6 +75,7 @@ async function pair(a, b, left, right) {
   assert.equal(await a.locator('#op-name').innerText(), right);
   assert.equal(await b.locator('#op-name').innerText(), left);
   assert.equal(await b.locator('#op-type').innerText(), '対人');
+  await wait(a,'#pass:enabled');
 }
 
 async function finish(winner, loser) {
@@ -130,7 +135,16 @@ async function history(surface, expected, name) {
         return route.abort();
       });
       const page = await context.newPage();
-      page.setDefaultTimeout(7000);
+      page.setDefaultTimeout(12000);
+      // Keep the practice UI interactive until the player opens a dialog.
+      await page.addInitScript(() => {
+        const random = Math.random;
+        let initial = 54;
+        Math.random = () => {
+          if (--initial === 0) Math.random = random;
+          return random() * 0.5;
+        };
+      });
       page.on('pageerror', err => errors.push(err.message));
       page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
       page.on('download', () => errors.push('Unexpected download'));
@@ -139,9 +153,11 @@ async function history(surface, expected, name) {
     }
 
     const a = await newPage(home, 390);
+    await count(a,0);
     assert.equal(await a.locator('[download]').count(), 0);
     assert.doesNotMatch(await a.locator('body').innerText(), /ダウンロード/);
     const practice = await openGame(a, '#practice', '#modal [data-cpu]');
+    await count(practice,0);
     assert.equal(await practice.locator('#modal [data-cpu]').count(), 4);
     await practice.locator('[data-cpu="gold"]').click();
     assert.equal(await practice.locator('#op-name').innerText(), 'ドパゴールド');
@@ -156,6 +172,20 @@ async function history(surface, expected, name) {
 
     const b = await newPage();
     const left = await openGame(a, '#online', '#name');
+    await count(left,1,'#lobby-count');
+    await count(b,1); // The cover observes the first participant without joining.
+    const [solo] = await Promise.all([
+      a.waitForResponse(r=>r.url()===apiOrigin+'/api/join'&&r.request().method()==='POST'),
+      press(left,'対戦相手を探す')
+    ]);
+    assert.equal((await solo.json()).status, 'playing');
+    await wait(left,playing);
+    assert.equal(await left.locator('#op-type').innerText(),'CPU');
+    await left.locator('#restart').click();
+    await press(left,'降参する');
+    await wait(left,'#logs');
+    await press(left,'次のレート戦');
+    console.log('Cover, practice and lobby counts, immediate CPU match passed');
     const right = await openGame(b, '#online', '#name');
     await pair(left, right, 'ページA', 'ページB');
     await left.locator('#draw').click();
@@ -167,7 +197,12 @@ async function history(surface, expected, name) {
     assert.equal(await left.locator('#count').innerText(), '12');
     assert.equal(await left.locator('#op-name').innerText(), 'ページB');
     await finish(left, right);
-    await history(left, 1, 'ページB');
+    await history(left, 2, 'ページB');
+    await left.locator('#ranking').click();
+    await wait(left,'.ranking-row.is-me');
+    assert.equal(await left.locator('.ranking-row').count(),6);
+    assert.ok((await left.locator('.ranking-row.is-me').innerText()).includes('ページA'));
+    await press(left,'戻る');
     await reopen(b, '#name');
     assert.equal(await right.locator('#name').inputValue(), 'ページB');
     await history(right, 1, 'ページA');
@@ -176,11 +211,11 @@ async function history(surface, expected, name) {
     const direct = await newPage(apiOrigin + '/');
     await wait(direct, '#rate:not(:empty)');
     await direct.locator('#rank').click();
-    await pair(direct, left, '直通C', 'ページA');
+    await pair(direct, left, '直通C', 'ページA',3);
     await direct.locator('#pass').click();
     await wait(left, '#pass:enabled');
     await finish(direct, left);
-    await history(left, 2, '直通C');
+    await history(left, 3, '直通C');
     await direct.locator('#transfer').click();
     await direct.locator('#issue').click();
     const code = await direct.locator('#secret').innerText();
@@ -189,17 +224,19 @@ async function history(surface, expected, name) {
 
     const linked = await newPage(home, 390);
     const target = await openGame(linked, '#online', '#name');
+    await count(target,4,'#lobby-count');
     await target.locator('#transfer').click();
     await target.locator('#input-code').click();
     await target.locator('#restore-code').fill(code);
     await press(target, '復元する');
     await wait(target, '#records');
     assert.equal(await target.locator('#name').inputValue(), '直通C');
+    await count(target,3,'#lobby-count');
     await linked.context().clearCookies();
     await reopen(linked, '#name');
     assert.equal(await target.locator('#name').inputValue(), '直通C');
     await history(target, 1, 'ページA');
-    await pair(target, right, '直通C', 'ページB');
+    await pair(target, right, '直通C', 'ページB',3);
     await direct.reload();
     await wait(direct, playing);
     assert.equal(await direct.locator('#op-name').innerText(), 'ページB');

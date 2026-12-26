@@ -14,8 +14,8 @@ const {pathToFileURL}=require('node:url');
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||
     (process.platform==='win32'?'C:/Program Files/Google/Chrome/Application/chrome.exe':undefined)});
   let nextDeal=null;
-  function deal() {
-    const g=createGame();
+  function deal(rng) {
+    const g=createGame(rng);
     if(!nextDeal) return g;
     const deck=makeDeck();
     g.hands=nextDeal.map(ranks=>ranks.map(rank=>deck.splice(deck.findIndex(c=>c.rank===rank),1)[0]));
@@ -27,7 +27,21 @@ const {pathToFileURL}=require('node:url');
   const url='http://127.0.0.1:'+server.address().port+'/';
   const makePage=async (width=1280,height=800,href=url)=>{
     const p=await browser.newPage({viewport:{width,height}});
-    p.setDefaultTimeout(5000);
+    p.setDefaultTimeout(12000);
+    // Keep the unattended practice board from starting a random CPU reveal
+    // while the next ranked dialog is opening. Rated play uses the server RNG.
+    await p.addInitScript(()=>{
+      const random=Math.random;
+      let initial=54;
+      Math.random=()=>{
+        if(!--initial) Math.random=random;
+        return random()*0.5;
+      };
+    });
+    await p.route(target=>target.protocol!=='file:'&&target.origin!==new URL(url).origin,route=>{
+      errors.push('Blocked an unexpected external request');
+      return route.abort();
+    });
     p.on('pageerror',e=>errors.push(String(e)));
     p.on('console',msg=>{if(msg.type()==='error') errors.push(msg.text());});
     await p.goto(href);
@@ -36,15 +50,32 @@ const {pathToFileURL}=require('node:url');
     return p;
   };
   const press=(p,title)=>p.getByRole('button',{name:title,exact:true}).click();
+  const count=(p,n,id='#online-count')=>p.locator(id).filter({hasText:new RegExp('^'+n+'$')})
+    .waitFor({state:'attached',timeout:18000});
+  const lobby=async p=>{
+    if(!await p.locator('#name').isVisible()) await p.locator('#rank').click();
+    await p.waitForSelector('#name');
+  };
+  const enterBoth=async(a,b,n=2)=>{
+    await Promise.all([lobby(a),lobby(b)]);
+    await Promise.all([count(a,n,'#lobby-count'),count(b,n,'#lobby-count')]);
+  };
   const join=async(p,name)=>{
-    await p.locator('#rank').click();
-    await p.fill('#name',name);await press(p,'対戦相手を探す');
+    await p.fill('#name',name);
+    const [reply]=await Promise.all([p.waitForResponse(url+'api/join'),press(p,'対戦相手を探す')]);
+    assert.ok(reply.ok());
+    return reply.json();
   };
   const paired=async(a,b)=>{
-    await join(a,'プレイヤーA');
+    await enterBoth(a,b);
+    assert.equal((await join(a,'プレイヤーA')).status,'waiting');
     await a.waitForSelector('#seconds');
-    await join(b,'プレイヤーB');
-    for(const p of [a,b]) await p.waitForSelector('#rank[aria-pressed="true"]');
+    assert.equal((await join(b,'プレイヤーB')).status,'playing');
+    for(const p of [a,b]) {
+      await p.waitForSelector('#rank[aria-pressed="true"]');
+      assert.equal(await p.locator('#op-type').innerText(),'対人');
+    }
+    await a.waitForSelector('#pass:enabled');
   };
   const close=p=>p.locator('#close').click();
   const shot=async (p,name)=>{
@@ -69,7 +100,14 @@ const {pathToFileURL}=require('node:url');
     console.log('Single-file practice, CPU choice, sound and detox settings passed');
 
     const a=await makePage(390,844), b=await makePage();
-    await join(a,'仮名');await press(a,'キャンセル');await a.waitForSelector('#modal',{state:'hidden'});
+    await count(a,0);
+    await count(b,0);
+    await lobby(a);
+    await count(a,1,'#lobby-count');
+    await count(b,1); // Practice observes the lobby without being counted.
+    await enterBoth(a,b);
+    assert.equal((await join(a,'仮名')).status,'waiting');
+    await press(a,'キャンセル');await a.waitForSelector('#modal',{state:'hidden'});
     nextDeal=[[2,2,2,2],[3,7,9,13,0,0,6,8,10,11,12]];
     await paired(a,b);
     assert.equal(await a.locator('#next .hidden-card').count(),4);
@@ -146,9 +184,11 @@ const {pathToFileURL}=require('node:url');
     await a.locator('#play').click();
     await b.waitForSelector('#reveal .gain');
     assert.equal(await b.locator('#timer').textContent(),'');
+    assert.ok(await b.isHidden('#time-gauge'));
     assert.equal(await b.locator('#pass').isDisabled(),true);
     await b.waitForSelector('#pass:enabled');
-    assert.equal(await b.locator('#timer').textContent(),'15秒');
+    await b.locator('#timer').filter({hasText:/^15秒$/}).waitFor({timeout:1600});
+    assert.ok(await b.isVisible('#time-gauge'));
     await b.locator('#restart').click();await press(b,'降参する');
     for(const p of [a,b]) {await press(p,'練習に戻る');await p.waitForSelector('#rank[aria-pressed="false"]');}
     console.log('Rated clock and controls waited for the reveal');
@@ -165,7 +205,15 @@ const {pathToFileURL}=require('node:url');
     await shot(a,'zero');
     for(const p of [a,b]) {await press(p,'練習に戻る');await p.waitForSelector('#rank[aria-pressed="false"]');}
     console.log('MAX bonus digit and winning number passed');
-    await a.locator('#rank').click();
+    await lobby(a);
+    await shot(a,'ranked-lobby');
+    await a.locator('#ranking').click();
+    await a.waitForSelector('.ranking-row.is-me');
+    assert.equal(await a.locator('.ranking-row').count(),6);
+    assert.match(await a.locator('.ranking-row.is-me').innerText(),/プレイヤーA/);
+    await shot(a,'ranking');
+    assert.ok(await a.locator('#modal').evaluate(el=>el.scrollWidth<=el.clientWidth));
+    await press(a,'戻る');
     await a.locator('#records').click();
     await a.waitForSelector('.match-row');
     assert.equal(await a.locator('.match-row').count(),4);
@@ -197,16 +245,38 @@ const {pathToFileURL}=require('node:url');
     await press(b,'復元する');
     await b.waitForSelector('#records');
     assert.equal(await b.inputValue('#name'),'プレイヤーA');
-    await close(b);
     console.log('Persistent history, recovery on second browser and after cookie loss, account switching passed');
     nextDeal=[[2,3],[1,2,3,4,5,6,7,8,9,10,11]];
-    await join(a,'テスト');
-    await a.waitForSelector('#rank[aria-pressed="true"]',{timeout:13500});
-    await a.locator('#split button').first().click();
-    await a.locator('#play').click();
-    await a.waitForSelector('#logs');
-    assert.match(await a.locator('#body').innerText(),/あがり（0枚）/);
-    console.log('10-second CPU fallback and zero-card win passed');
+    const finishCpu=async()=>{
+      await a.waitForSelector('#rank[aria-pressed="true"]',{timeout:15000});
+      assert.equal(await a.locator('#op-type').innerText(),'CPU');
+      await a.locator('#split button').first().click();
+      await a.locator('#play').click();
+      await a.waitForSelector('#logs');
+      assert.match(await a.locator('#body').innerText(),/あがり（0枚）/);
+    };
+    // A and B now use the same account. Even two open lobbies count as one.
+    await enterBoth(a,b,1);
+    const immediate=await join(a,'テスト');
+    assert.equal(immediate.status,'playing');
+    assert.ok(immediate.match.opponent.cpu);
+    await finishCpu();
+    await b.close();
+    await press(a,'次のレート戦');
+    const guest=await makePage();
+    await enterBoth(a,guest);
+    await guest.locator('#transfer').click();
+    await guest.waitForSelector('#issue');
+    const start=Date.now();
+    const waiting=await join(a,'テスト');
+    assert.equal(waiting.status,'waiting');
+    assert.equal(waiting.waitMs,10000);
+    await a.waitForSelector('#seconds');
+    await a.waitForSelector('#rank[aria-pressed="true"]',{timeout:15000});
+    assert.ok(Date.now()-start>=9800,'CPU joined before the 10-second waiting period finished');
+    await count(a,2); // The other player kept the transfer dialog open.
+    await finishCpu();
+    console.log('Ranking, unique player count, immediate CPU, 10-second fallback and zero-card win passed');
     assert.deepEqual(errors,[]);
   } finally {
     await browser.close();

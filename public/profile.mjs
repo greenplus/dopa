@@ -5,6 +5,28 @@ const dateFormat=new Intl.DateTimeFormat('ja-JP',{
 });
 
 export function makeAccountMenu({dialog,request,rankDialog,me,esc,toast}) {
+  function ranking(page=1) {
+    return request('ranking?page='+page,undefined,({items,total,pages,page:shown,myRank,myPage})=>{
+      const buttons=[['戻る',rankDialog]];
+      if(shown>1) buttons.push(['前へ',()=>ranking(shown-1)]);
+      if(shown<pages) buttons.push(['次へ',()=>ranking(shown+1)]);
+      const rows=items.map(item=>{
+        const marker=item.cpu?'<span class="rank-cpu">CPU</span>':item.self?'<span class="rank-you">自分</span>':'';
+        return '<tr class="ranking-row'+(item.self?' is-me':'')+(item.place===1?' leader':'')+'"><td>'+item.place+'位</td>'+
+          '<th scope="row">'+marker+esc(item.name)+'</th><td>'+item.rating+'</td>'+
+          '<td>'+item.wins+'勝 '+item.losses+'敗</td></tr>';
+      }).join('');
+      const own=myRank?'<b>あなたは '+myRank+'位</b>':'1局終えると順位がつきます';
+      const jump=myPage&&myPage!==shown?'<button id="my-rank">自分の順位へ</button>':'';
+      dialog('ranking','レートランキング',
+        '<div class="rank-summary">'+own+jump+'</div>'+
+        '<table class="rank-table"><thead><tr><th>順位</th><th>プレイヤー</th><th>レート</th><th>勝敗</th></tr></thead>'+
+        '<tbody>'+rows+'</tbody></table><div class="rank-meta"><small>プレイヤー '+(total-4)+'人・CPU 4種</small>'+
+        '<small>'+shown+' / '+pages+'ページ</small></div>',buttons);
+      if(jump) $('my-rank').onclick=()=>ranking(myPage);
+    });
+  }
+
   function records(page=1) {
     return request('history?page='+page,undefined,({items,total,pages})=>{
       const buttons=[['戻る',rankDialog]];
@@ -85,5 +107,5 @@ export function makeAccountMenu({dialog,request,rankDialog,me,esc,toast}) {
       }
     }
   }
-  return {transfer,records};
+  return {transfer,records,ranking};
 }

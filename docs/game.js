@@ -968,6 +968,7 @@ function sfx(type='tap') {
   if(!audioEnabled || !ctx) return;
   const [from,to,duration]=({
     tap:[600,870,.065],pass:[390,180,.14],draw:[310,970,.17],
+    countdown:[900,900,.085],lastSecond:[1250,1250,.14],
     play:[500,1350,.19],power:[160,1300,.28],win:[145,2400,.62],
     lose:[460,105,.38],penalty:[190,1630,.36]
   })[type] || [400,970,.14];
@@ -1108,6 +1109,28 @@ const dateFormat=new Intl.DateTimeFormat('ja-JP',{
 });
 
 function makeAccountMenu({dialog,request,rankDialog,me,esc,toast}) {
+  function ranking(page=1) {
+    return request('ranking?page='+page,undefined,({items,total,pages,page:shown,myRank,myPage})=>{
+      const buttons=[['戻る',rankDialog]];
+      if(shown>1) buttons.push(['前へ',()=>ranking(shown-1)]);
+      if(shown<pages) buttons.push(['次へ',()=>ranking(shown+1)]);
+      const rows=items.map(item=>{
+        const marker=item.cpu?'<span class="rank-cpu">CPU</span>':item.self?'<span class="rank-you">自分</span>':'';
+        return '<tr class="ranking-row'+(item.self?' is-me':'')+(item.place===1?' leader':'')+'"><td>'+item.place+'位</td>'+
+          '<th scope="row">'+marker+esc(item.name)+'</th><td>'+item.rating+'</td>'+
+          '<td>'+item.wins+'勝 '+item.losses+'敗</td></tr>';
+      }).join('');
+      const own=myRank?'<b>あなたは '+myRank+'位</b>':'1局終えると順位がつきます';
+      const jump=myPage&&myPage!==shown?'<button id="my-rank">自分の順位へ</button>':'';
+      dialog('ranking','レートランキング',
+        '<div class="rank-summary">'+own+jump+'</div>'+
+        '<table class="rank-table"><thead><tr><th>順位</th><th>プレイヤー</th><th>レート</th><th>勝敗</th></tr></thead>'+
+        '<tbody>'+rows+'</tbody></table><div class="rank-meta"><small>プレイヤー '+(total-4)+'人・CPU 4種</small>'+
+        '<small>'+shown+' / '+pages+'ページ</small></div>',buttons);
+      if(jump) $('my-rank').onclick=()=>ranking(myPage);
+    });
+  }
+
   function records(page=1) {
     return request('history?page='+page,undefined,({items,total,pages})=>{
       const buttons=[['戻る',rankDialog]];
@@ -1188,7 +1211,7 @@ function makeAccountMenu({dialog,request,rankDialog,me,esc,toast}) {
       }
     }
   }
-  return {transfer,records};
+  return {transfer,records,ranking};
 }
 
 return {makeAccountMenu: makeAccountMenu};
@@ -1215,6 +1238,7 @@ function gameConnection(server) {
     if(session) headers['X-Dopa-Session']=session;
     const res=await fetch(new URL(path,base),{
       method:body?'POST':'GET',cache:'no-store',redirect:'error',headers,
+      keepalive:path==='presence' && body?.open===false,
       credentials:!remote?'same-origin':session?'omit':'include',
       body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(6500)
     });
@@ -1259,6 +1283,60 @@ function gameConnection(server) {
 
 return {gameConnection: gameConnection};
 })();
+__dopaModules["lobby.mjs"] = (() => {
+// The cover and practice board read the count only. A lease belongs to one
+// open rated view, so closing a tab won't sign out another tab of the player.
+function createLobby(connection, server) {
+  const $=id=>document.getElementById(id);
+  const tab=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('');
+  let active=false, serial=0, timer, current=null;
+  const url=new URL('api/online',server||location.href);
+  function display(count=current) {
+    current=Number.isSafeInteger(count)?count:null;
+    for(const id of ['online-count','lobby-count']) {
+      const label=$(id);
+      if(label) label.textContent=current??'–';
+    }
+    if($('queue-note')) $('queue-note').textContent=current===1 ?
+      '今は待ち時間なしでCPUと対戦できます。' :
+      '相手を最大10秒待ち、見つからなければCPU戦になります。';
+  }
+  async function refresh(leave=false,stop=false) {
+    const task=++serial;
+    clearTimeout(timer);
+    try {
+      const res=active||leave ? await connection.request('presence',{tab,open:active}) :
+        await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6000)});
+      if(!res.ok) throw new Error('presence');
+      const json=await res.json();
+      if(task===serial) display(json.online);
+    } catch {
+      if(task===serial) display(null);
+    } finally {
+      if(task===serial&&!stop) timer=setTimeout(()=>refresh(),active?4000:10000);
+    }
+  }
+  function toggle(open) {
+    if(active===open) return;
+    active=open;
+    return refresh(!open);
+  }
+  window.addEventListener('pagehide',()=>{
+    const leave=active;
+    active=false;
+    clearTimeout(timer);
+    if(leave) {
+      refresh(true,true);
+      active=true; // restored by the back/forward cache
+    } else ++serial;
+  });
+  window.addEventListener('pageshow',event=>{ if(event.persisted) refresh(); });
+  timer=setTimeout(()=>refresh(),10000);
+  return {tab,display,toggle,refresh};
+}
+
+return {createLobby: createLobby};
+})();
 const {createGame, applyAction, preview, gauge} = __dopaModules["engine.mjs"];
 
 const {assists, cpuAction, CPU_NAMES} = __dopaModules["assist.mjs"];
@@ -1273,6 +1351,8 @@ const {makeAccountMenu} = __dopaModules["profile.mjs"];
 
 const {gameConnection} = __dopaModules["connection.mjs"];
 
+const {createLobby} = __dopaModules["lobby.mjs"];
+
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value).replace(/[&<>"']/g, c=>'&#'+c.charCodeAt(0)+';');
@@ -1281,6 +1361,7 @@ const save = (key,val) => { try { localStorage.setItem('dopa.'+key,val); } catch
 const localOnly = location.protocol==='file:' || document.documentElement.hasAttribute('data-practice');
 const server = document.documentElement.dataset.server;
 const connection = localOnly?null:gameConnection(server);
+const lobby = connection && createLobby(connection,server);
 const mode = server && new URLSearchParams(location.search).get('mode');
 const modal = $('modal');
 let cpu = Object.hasOwn(CPU_NAMES,saved('cpu')) ? saved('cpu') : 'balanced';
@@ -1288,6 +1369,7 @@ let sound = saved('sound')==='on', detox = saved('detox')==='on';
 let board, practiceGame, rated=false, pending=false, selection=[], hints, first, cpuTimer, endTimer;
 let presenting=false, pausedUntil=0;
 let account=null, clockEnd=0, polling, req=0, showing='', toastTimer, waiting=false, connected=false;
+let clockTurn='', nextWarning=5;
 const mine = () => board.turn===board.seat;
 const live = () => board.winner===null;
 const active = () => mine() && live() && !pending && !waiting && !presenting && Date.now()>=pausedUntil;
@@ -1529,7 +1611,7 @@ function refresh(next,reset=false) {
   if(event?.attempts && !next.reason && remaining>0) {
     if(modal.open) closeDialog();
     lockPresentation(true);
-    $('timer').textContent='';
+    updateClock();
     reveal(event,nameOf(event.player),remaining,()=>{
       lockPresentation(false);
       paintBoard(false);
@@ -1566,6 +1648,7 @@ function practiceView(seat) {
 function startPractice() {
   clearTimeout(cpuTimer);clearTimeout(polling);
   closeDialog();waiting=false;rated=false;pending=false;pausedUntil=0;
+  lobby?.toggle(false);
   practiceGame=createGame();
   practiceGame.events=[];
   refresh(practiceView(0),true);
@@ -1695,27 +1778,41 @@ function rankDialog() {
     return;
   }
   const me=account.me;
+  lobby.toggle(true);
   dialog('rank','レート戦',`
-    <div class="result"><div class="score">R ${me.rating}</div>${me.wins}勝　${me.losses}敗</div>
+    <div class="lobby-stats">
+      <div class="score">R ${me.rating}</div>
+      <span>${me.wins}勝　${me.losses}敗</span>
+      <span class="online">オンライン <b id="lobby-count">–</b>人</span>
+    </div>
     ${connection.notice()?'<p class="alert">'+connection.notice()+'</p>':''}
     <div class="account-nav">
+      <button id="ranking">${icon('cup')}ランキング</button>
       <button id="records">${icon('history')}対戦履歴</button>
       <button id="transfer">${icon('lock')}引き継ぎコード</button>
     </div>
     ${server&&!me.name&&!me.hasCode?'<p><small>以前の<a href="'+esc(server)+'" target="_blank" rel="noopener">対戦版</a>の戦績を使うには、そちらで引き継ぎコードを発行し、ここで入力してください。</small></p>':''}
     <label>プレイヤー名<input id="name" maxlength="20" autocomplete="nickname" value="${esc(me.name)}" placeholder="ゲスト"></label>
-    <p>1手<strong>15秒</strong>。時間切れで自動パス。チャレンジの演出中は時計が止まります。10秒待って相手がいなければ、レートの近いCPUと対戦します。</p>
-    <p><small>CPU戦も成績に入ります。降参や60秒間の切断は負けです。端末変更やデータ消去に備えてコードを控えておきましょう。</small></p>
-  `,[['戻る',closeDialog],['対戦相手を探す',()=>request('join',{name:$('name').value}),'primary']]);
+    <p id="queue-note"></p>
+    <p><small>1手<strong>15秒</strong>。時間切れで自動パス。効果音オンで残り5秒から音が鳴ります。演出中は時計が止まります。</small></p>
+    <p><small>CPU戦も成績に含みます。降参・60秒間の切断は負けです。対局後は名前・レート・勝敗がランキングに公開されます。</small></p>
+  `,[['戻る',closeDialog],['対戦相手を探す',joinRated,'primary']]);
+  lobby.display();
+  $('ranking').onclick=()=>profile.ranking();
   $('records').onclick=()=>profile.records();
   $('transfer').onclick=profile.transfer;
-  $('name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing) request('join',{name:$('name').value});};
+  $('name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing) joinRated();};
 }
 
+function joinRated() {
+  unlockAudio();
+  return request('join',{name:$('name').value,tab:lobby.tab});
+}
 async function openRank() {
-  if(connected||localOnly||rated) return rankDialog();
+  if(localOnly||rated) return rankDialog();
   dialog('connecting','レート戦','<p>対戦サーバーに接続しています…</p>');
-  await request('state');
+  if(!connected) await request('state');
+  if(connected&&showing==='connecting') await lobby.toggle(true);
   if(showing==='connecting'&&!waiting&&!rated) rankDialog();
 }
 
@@ -1725,11 +1822,27 @@ function updateClock() {
     pausedUntil=0;
     if(!presenting) renderSelection();
   }
-  $('timer').textContent=rated && live() && !presenting?clockText(clockEnd-Date.now()):'';
-  $('timer').classList.toggle('urgent',rated&&clockEnd-Date.now()<5000);
+  const show=rated && live() && !presenting && !waiting && !pausedUntil;
+  const gauge=$('time-gauge'), timer=$('timer');
+  gauge.hidden=!show;
+  if(!show) { timer.textContent='';return; }
+  const ms=Math.min(15000,Math.max(0,clockEnd-Date.now()));
+  const seconds=Math.ceil(ms/1000);
+  timer.textContent=clockText(ms);
+  timer.classList.toggle('urgent',seconds<=5);
+  gauge.classList.toggle('urgent',seconds<=5);
+  gauge.classList.toggle('theirs',!mine());
+  gauge.style.setProperty('--remaining',ms/15000);
+  gauge.setAttribute('aria-valuenow',seconds);
+  gauge.setAttribute('aria-valuetext',seconds+'秒');
+  if(mine() && seconds>0 && seconds<=nextWarning) {
+    nextWarning=seconds-1;
+    sfx(seconds===1?'lastSecond':'countdown');
+  }
 }
 function sync(state) {
   account=state;
+  lobby.display(state.online);
   if(state.status!=='finished') $('rate').textContent=state.me.rating;
   if(state.status==='idle') {
     if(rated) startPractice();
@@ -1737,6 +1850,7 @@ function sync(state) {
     return;
   }
   clearTimeout(cpuTimer);
+  lobby.toggle(true);
   if(state.status==='waiting') {
     waiting=true;clockEnd=Date.now()+state.waitMs;
     if(showing!=='waiting') dialog('waiting','対戦相手を探しています','<div id="seconds" class="score"></div><p>待ち時間が終わるとCPU戦が始まります。</p>',
@@ -1747,7 +1861,13 @@ function sync(state) {
   const fresh=!rated||board.gameId!==m.gameId;
   const wasPaused=pausedUntil>0;
   pausedUntil=m.pauseMs?Date.now()+m.pauseMs:0;
-  clockEnd=(pausedUntil||Date.now())+m.remainingMs;
+  const turn=m.gameId+':'+m.turnNo;
+  const expires=(pausedUntil||Date.now())+m.remainingMs;
+  if(clockTurn!==turn) {
+    clockTurn=turn;
+    nextWarning=5;
+    clockEnd=expires;
+  } else clockEnd=Math.min(clockEnd,expires);
   waiting=false;rated=true;
   if(fresh||m.version!==board.version) {
     if(fresh||state.status==='finished') closeDialog();
@@ -1765,7 +1885,7 @@ async function request(path,body,custom) {
     for(const el of modal.querySelectorAll('button')) el.disabled=true;
   }
   try {
-    const res=await connection.request(path,body);
+    const res=await connection.request(path,path==='restore'?{...body,tab:lobby.tab}:body);
     const json=await res.json();
     if(key!==req) return false;
     if(!res.ok) throw Object.assign(new Error(json.error||'対戦情報の取得に失敗しました。'),{http:res.status});
@@ -1798,7 +1918,9 @@ async function request(path,body,custom) {
 
 const profile=makeAccountMenu({dialog,request,rankDialog,me:()=>account.me,esc,toast});
 insertIcons();settings(sound,detox);
+if(lobby) $('online-count').parentElement.hidden=false;
 window.addEventListener('pointerdown',unlockAudio,{passive:true});
+window.addEventListener('keydown',unlockAudio);
 $('sound').onclick=()=>{sound=!sound;save('sound',sound?'on':'off');settings(sound,detox);unlockAudio();sfx('draw');};
 $('detox').onclick=()=>{detox=!detox;save('detox',detox?'on':'off');settings(sound,detox);toast('デトックスモード '+(detox?'ON':'OFF'));};
 $('close').onclick=closeDialog;
@@ -1807,7 +1929,7 @@ modal.onclose=()=>{
   // Keep a recovery code out of the document once its dialog is dismissed.
   if(modal.open) return;
   $('body').replaceChildren();$('foot').replaceChildren();
-  if(!rated) scheduleCpu();
+  if(!rated&&!waiting) {lobby?.toggle(false);scheduleCpu();}
 };
 $('help').onclick=help;
 $('cpu').onclick=chooseCpu;
@@ -1844,7 +1966,7 @@ window.addEventListener('keydown',e=>{
 });
 matchMedia('(max-width:680px)').addEventListener('change',renderHand);
 startPractice();
-setInterval(updateClock,150);
+setInterval(updateClock,100);
 if(mode==='rank') openRank();
 else {
   if(mode==='practice') chooseCpu();

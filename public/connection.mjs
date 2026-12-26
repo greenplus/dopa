@@ -19,6 +19,7 @@ export function gameConnection(server) {
     if(session) headers['X-Dopa-Session']=session;
     const res=await fetch(new URL(path,base),{
       method:body?'POST':'GET',cache:'no-store',redirect:'error',headers,
+      keepalive:path==='presence' && body?.open===false,
       credentials:!remote?'same-origin':session?'omit':'include',
       body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(6500)
     });

@@ -24,8 +24,10 @@ node --test tests/*.test.mjs
 node build.mjs
 node tests/browser.cjs
 node tests/pages.cjs
+node tests/clock.cjs
+node tests/tablet.cjs
 ```
 
-最後の2つのテストはPlaywrightとChromeがある環境で、一時的なDBを使って実行します。サーバー更新で進行中の対局と待機列はリセットされます。対局のない時間を選び、更新後に戦績・コード復元を確認してください。CPU評価と集計、バックアップの詳細は[アカウント管理](accounts.md)にあります。
+最後の4つのテストはPlaywrightとChromeがある環境で、ローカルで実行します。サーバー更新で進行中の対局と待機列はリセットされます。対局のない時間を選び、更新後に戦績・コード復元を確認してください。CPU評価と集計、バックアップの詳細は[アカウント管理](accounts.md)にあります。
 
 [Railwayの永続ボリューム](https://docs.railway.com/volumes)・[ヘルスチェック](https://docs.railway.com/deployments/healthchecks)
