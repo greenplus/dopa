@@ -3,7 +3,7 @@
 ## 公開範囲
 
 - [GitHub Pages](https://greenplus.github.io/dopa/) は `main` ブランチの `/docs` を配信します。案内とCPU練習は、対戦版のメンテナンス中も利用できます。
-- Railwayの独立サービスで対戦画面とAPIを同じホストから配信します。コードの発行・復元には同じ対戦サーバーを使用してください。
+- Railwayの専用プロジェクト `dopa` で[対戦版](https://dopa-production-e566159d.up.railway.app/)と[API](https://dopa-production-e566159d.up.railway.app/api/health)を同じホストから配信します。コードの発行・復元には同じ対戦サーバーを使用してください。
 - プレイヤーの情報はGitの管理対象外です。引き継ぎコード、DB、セッション情報、対戦ログは公開しないでください。
 
 ## Railway
@@ -14,6 +14,8 @@
 4. 公開ドメインを `docs/online.json` の `url` にHTTPSで設定し、`node build.mjs` を実行します。変更をコミットし、Pagesの「対戦版を開く」と練習用HTMLからのリンクを確認します。空文字の間はPagesの入口に準備中と表示されます。
 
 ## 更新時の確認
+
+初回は公開リポジトリのURLを指定して接続しました。対戦サーバーを更新する際は、Railwayの `dopa` サービスで Settings → Source → Upstream Repo → Check for updates を確認し、Deployments で対象の変更が反映されたことを確認してください。Pagesのファイルだけを更新する場合は対戦サーバーの再起動は不要です。
 
 ```sh
 node --test tests/*.test.mjs
