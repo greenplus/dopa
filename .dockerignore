@@ -1,0 +1,8 @@
+**
+!package.json
+!server.mjs
+!accounts.mjs
+!public
+!public/**
+!scripts
+!scripts/cpu-review.mjs

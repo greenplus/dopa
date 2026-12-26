@@ -1,0 +1,181 @@
+{
+  "seed": "dopa-v1-initial-35b2a301",
+  "deals": 1000,
+  "games": 12000,
+  "bootstrap": 5000,
+  "firstWins": 6521,
+  "firstInterval": [
+    0.53025,
+    0.5566666666666666
+  ],
+  "zero": 11531,
+  "full": 469,
+  "players": [
+    {
+      "key": "max",
+      "name": "MAX好き",
+      "estimate": 1472.3089074668933,
+      "interval": [
+        1464.110113788409,
+        1480.1265538211362
+      ],
+      "rating": 1472,
+      "games": 6000,
+      "wins": 2701,
+      "zero": 2434,
+      "full": 267,
+      "firstWins": 1501
+    },
+    {
+      "key": "balanced",
+      "name": "バランス",
+      "estimate": 1410.811230295413,
+      "interval": [
+        1403.829939872138,
+        1417.765325163789
+      ],
+      "rating": 1411,
+      "games": 6000,
+      "wins": 2040,
+      "zero": 2034,
+      "full": 6,
+      "firstWins": 1110
+    },
+    {
+      "key": "strategic",
+      "name": "戦略派",
+      "estimate": 1502.3797879059036,
+      "interval": [
+        1495.6498534631917,
+        1509.0092566794026
+      ],
+      "rating": 1502,
+      "games": 6000,
+      "wins": 3032,
+      "zero": 2978,
+      "full": 54,
+      "firstWins": 1610
+    },
+    {
+      "key": "gold",
+      "name": "ドパゴールド",
+      "estimate": 1614.5000743317903,
+      "interval": [
+        1606.9448449526276,
+        1622.4074076835595
+      ],
+      "rating": 1615,
+      "games": 6000,
+      "wins": 4227,
+      "zero": 4085,
+      "full": 142,
+      "firstWins": 2300
+    }
+  ],
+  "pairs": [
+    {
+      "a": "max",
+      "b": "balanced",
+      "wins": 1185,
+      "games": 2000,
+      "interval": [
+        0.572,
+        0.6135
+      ],
+      "expected": 0.5875894332306741,
+      "split": [
+        341,
+        503,
+        156
+      ]
+    },
+    {
+      "a": "max",
+      "b": "strategic",
+      "wins": 918,
+      "games": 2000,
+      "interval": [
+        0.4375,
+        0.48
+      ],
+      "expected": 0.4568322613719871,
+      "split": [
+        197,
+        524,
+        279
+      ]
+    },
+    {
+      "a": "max",
+      "b": "gold",
+      "wins": 598,
+      "games": 2000,
+      "interval": [
+        0.279,
+        0.318
+      ],
+      "expected": 0.3060783053979635,
+      "split": [
+        81,
+        436,
+        483
+      ]
+    },
+    {
+      "a": "balanced",
+      "b": "strategic",
+      "wins": 739,
+      "games": 2000,
+      "interval": [
+        0.3505,
+        0.389
+      ],
+      "expected": 0.3711909555845138,
+      "split": [
+        91,
+        557,
+        352
+      ]
+    },
+    {
+      "a": "balanced",
+      "b": "gold",
+      "wins": 486,
+      "games": 2000,
+      "interval": [
+        0.2255,
+        0.2605
+      ],
+      "expected": 0.23639847764807526,
+      "split": [
+        30,
+        426,
+        544
+      ]
+    },
+    {
+      "a": "strategic",
+      "b": "gold",
+      "wins": 689,
+      "games": 2000,
+      "interval": [
+        0.3265,
+        0.3625124999999998
+      ],
+      "expected": 0.3440232169567356,
+      "split": [
+        61,
+        567,
+        372
+      ]
+    }
+  ],
+  "sourceSHA256": {
+    "public/engine.mjs": "664b8e5ccd0f367e51dce10554084110f8bf897db7f62a4bded7a35396d055f6",
+    "public/hnp.mjs": "256a0112158e4a96baea0a73101005c92423e02272876dae37a76ba756c8cb1c",
+    "public/assist.mjs": "13b04869011bdfdbe94f9320b70b9dd781ce77c53fe095fe8ce845ad7df64864",
+    "public/gold.mjs": "2eb085c95064da85a3a3c32b3dc2d3e5b54caeb08a1e3dcc569717f81f7e1c96",
+    "scripts/selfplay.mjs": "a6ed3cc375e0f2c1ead123c6e587b89f2ed4cfd42810716f549aad2044b27d46"
+  },
+  "resultsSHA256": "8f46dc09f322a7eb2a7dd3d5e37c41836667e2c2a1fb4b962acd533c0cac3df1"
+}

@@ -1,0 +1,51 @@
+<svg viewBox="0 0 208 166" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="shell" x1="0" y1="0" x2=".37" y2="1">
+   <stop stop-color="white"/><stop offset=".42" stop-color="#c3cfff"/><stop offset=".7" stop-color="#9385ff"/><stop offset="1" stop-color="#5543d8"/>
+  </linearGradient>
+  <linearGradient id="band" x1="0" y1="0" x2=".65" y2="1">
+   <stop stop-color="#ffcdff"/><stop offset=".26" stop-color="#ff66f1"/><stop offset=".79" stop-color="#ff247b"/><stop offset="1" stop-color="#8c1c78"/>
+  </linearGradient>
+  <linearGradient id="glass" x1=".4" y1="0" x2=".55" y2="1">
+   <stop stop-color="#2e276a"/><stop offset=".48" stop-color="#100b30"/><stop offset="1" stop-color="#171754"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#fffac0"/><stop offset=".3" stop-color="#fffb39"/><stop offset="1" stop-color="#ff9000"/>
+  </linearGradient>
+  <path id="spark" d="M0-12Q2-2 10 0 2 1 0 12-2 2-10 0-2-2 0-12Z" fill="#fff783"/>
+  <path id="flash" d="M-5-14H9L1-3H10L-7 16-3 3H-10Z"/>
+ </defs>
+ <use href="#spark" transform="translate(29 46) scale(1.1)"/>
+ <use href="#spark" transform="translate(19 63) scale(.48)"/>
+ <use href="#spark" transform="translate(188 66) scale(.7)"/>
+ <use href="#spark" transform="translate(176 18) scale(.6)"/>
+ <g stroke="#10082d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-8 99 80)">
+  <path fill="#393094" d="M52 152Q58 114 101 110Q145 114 151 154Z"/>
+  <path fill="url(#shell)" d="M73 156V129H128V156"/>
+  <path fill="#211445" d="M78 130L100 156 127 130"/>
+  <path d="M143 32Q103 1 65 32" stroke-width="14"/>
+  <path d="M143 32Q103 1 65 32" stroke="url(#band)" stroke-width="6"/>
+  <path fill="url(#shell)" d="M40 73L45 15Q46 6 55 11L89 34Q110 30 123 35L159 15Q169 9 168 22L166 78Z"/>
+  <path fill="url(#band)" stroke-width="3.5" d="M54 56L54 24 79 42ZM134 45L159 27 156 55Z"/>
+  <rect x="29" y="64" width="37" height="55" rx="16" fill="url(#band)"/>
+  <rect x="149" y="65" width="34" height="52" rx="16" fill="url(#band)"/>
+  <path fill="url(#shell)" d="M47 63Q56 34 99 33Q148 30 163 62Q175 86 161 111Q147 132 106 134Q65 134 48 116Q28 93 47 63Z"/>
+  <path d="M59 55Q80 35 116 41" stroke="white" stroke-width="5"/>
+  <path fill="url(#glass)" stroke-width="4" d="M56 84Q57 56 111 56Q165 55 163 88Q164 118 112 120Q53 121 56 84Z"/>
+  <path d="M70 71Q95 58 140 66" stroke="#5c51af" stroke-width="3"/>
+  <path d="M81 79L94 87 80 93M144 79L131 87 143 93" stroke="#59fff1" stroke-width="8"/>
+  <path d="M102 98Q113 112 124 98" stroke="#5affff" stroke-width="4"/>
+  <path d="M72 98L71 102M79 99L78 103M147 98L146 102M154 98L153 102" stroke="#ff57be" stroke-width="3"/>
+  <path fill="url(#band)" d="M44 62Q54 61 55 74V106Q53 119 41 117L34 116Q24 113 24 92Q24 68 34 65Z"/>
+  <path d="M34 76L33 98" stroke="#ffbbff" stroke-width="4"/>
+  <path d="M43 111Q43 135 82 127" stroke-width="7"/>
+  <rect x="73" y="119" width="25" height="15" rx="7" fill="#fc51b9"/>
+  <use href="#flash" transform="translate(110 42) scale(1.22)" fill="url(#gold)" stroke-width="3"/>
+  <g fill="url(#shell)" stroke-width="4">
+   <path d="M40 150C31 151 26 145 30 137Q36 125 52 128Q67 130 66 145Q64 153 56 153Q53 156 45 153Z"/>
+   <path d="M141 151Q133 146 139 135Q148 123 166 133Q177 143 171 150Q164 155 159 152Q150 157 141 151Z"/>
+  </g>
+  <path d="M42 151L43 144M53 153L54 146M150 153L150 145M161 153L160 145" stroke-width="3"/>
+ </g>
+ <use href="#flash" transform="translate(183 42) rotate(13) scale(1.03)" stroke="#ff952c" stroke-width="1.6" fill="url(#gold)"/>
+</svg>

@@ -1,0 +1,26 @@
+# ドパ素数大富豪の公開手順
+
+## 公開範囲
+
+- [GitHub Pages](https://greenplus.github.io/dopa/) は `main` ブランチの `/docs` を配信します。案内とCPU練習は、対戦版のメンテナンス中も利用できます。
+- Railwayの独立サービスで対戦画面とAPIを同じホストから配信します。コードの発行・復元には同じ対戦サーバーを使用してください。
+- プレイヤーの情報はGitの管理対象外です。引き継ぎコード、DB、セッション情報、対戦ログは公開しないでください。
+
+## Railway
+
+1. 新規プロジェクトのサービスに `greenplus/dopa` の `main` を接続します。ルートはリポジトリ直下です。DockerfileがNode.js 24で `node server.mjs` を起動します。ポートはRailwayの `PORT` を使用します。
+2. 専用Volumeをサービスに追加し、マウント先を `/app/data` とします。アプリは `RAILWAY_VOLUME_MOUNT_PATH` を自動で読みます。独自に指定する場合は `DOPA_DATA_DIR=/app/data` を同じ場所に合わせてください。公開前に必ず永続化を確認します。
+3. 1プロセスで運用します。ヘルスチェックは `/api/health` です。Settings の Networking から公開ドメインを生成します。対戦画面、ヘルスチェック、4種のCPUが取得できることを確認します。
+4. 公開ドメインを `docs/online.json` の `url` にHTTPSで設定し、`node build.mjs` を実行します。変更をコミットし、Pagesの「対戦版を開く」と練習用HTMLからのリンクを確認します。空文字の間はPagesの入口に準備中と表示されます。
+
+## 更新時の確認
+
+```sh
+node --test tests/*.test.mjs
+node build.mjs
+node tests/browser.cjs
+```
+
+最後のテストはPlaywrightとChromeがある環境で、一時的なDBを使って実行します。サーバー更新で進行中の対局と待機列はリセットされます。対局のない時間を選び、更新後に戦績・コード復元を確認してください。CPU評価と集計、バックアップの詳細は[アカウント管理](accounts.md)にあります。
+
+[Railwayの永続ボリューム](https://docs.railway.com/volumes)・[ヘルスチェック](https://docs.railway.com/deployments/healthchecks)

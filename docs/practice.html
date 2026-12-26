@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="ja" data-practice data-online="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d27">
+<title>ドパ素数大富豪</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjA4IDE2NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hlbGwiIHgxPSIwIiB5MT0iMCIgeDI9Ii4zNyIgeTI9IjEiPgogICA8c3RvcCBzdG9wLWNvbG9yPSJ3aGl0ZSIvPjxzdG9wIG9mZnNldD0iLjQyIiBzdG9wLWNvbG9yPSIjYzNjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iIzkzODVmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU1NDNkOCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJiYW5kIiB4MT0iMCIgeTE9IjAiIHgyPSIuNjUiIHkyPSIxIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmY2RmZiIvPjxzdG9wIG9mZnNldD0iLjI2IiBzdG9wLWNvbG9yPSIjZmY2NmYxIi8+PHN0b3Agb2Zmc2V0PSIuNzkiIHN0b3AtY29sb3I9IiNmZjI0N2IiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YzFjNzgiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2xhc3MiIHgxPSIuNCIgeTE9IjAiIHgyPSIuNTUiIHkyPSIxIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0iIzJlMjc2YSIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjMTAwYjMwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxNzU0Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmFjMCIvPjxzdG9wIG9mZnNldD0iLjMiIHN0b3AtY29sb3I9IiNmZmZiMzkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkwMDAiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMTJRMi0yIDEwIDAgMiAxIDAgMTItMiAyLTEwIDAtMi0yIDAtMTJaIiBmaWxsPSIjZmZmNzgzIi8+CiAgPHBhdGggaWQ9ImZsYXNoIiBkPSJNLTUtMTRIOUwxLTNIMTBMLTcgMTYtMyAzSC0xMFoiLz4KIDwvZGVmcz4KIDx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOSA0Nikgc2NhbGUoMS4xKSIvPgogPHVzZSBocmVmPSIjc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5IDYzKSBzY2FsZSguNDgpIi8+CiA8dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTg4IDY2KSBzY2FsZSguNykiLz4KIDx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzYgMTgpIHNjYWxlKC42KSIvPgogPGcgc3Ryb2tlPSIjMTAwODJkIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTggOTkgODApIj4KICA8cGF0aCBmaWxsPSIjMzkzMDk0IiBkPSJNNTIgMTUyUTU4IDExNCAxMDEgMTEwUTE0NSAxMTQgMTUxIDE1NFoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI3NoZWxsKSIgZD0iTTczIDE1NlYxMjlIMTI4VjE1NiIvPgogIDxwYXRoIGZpbGw9IiMyMTE0NDUiIGQ9Ik03OCAxMzBMMTAwIDE1NiAxMjcgMTMwIi8+CiAgPHBhdGggZD0iTTE0MyAzMlExMDMgMSA2NSAzMiIgc3Ryb2tlLXdpZHRoPSIxNCIvPgogIDxwYXRoIGQ9Ik0xNDMgMzJRMTAzIDEgNjUgMzIiIHN0cm9rZT0idXJsKCNiYW5kKSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZmlsbD0idXJsKCNzaGVsbCkiIGQ9Ik00MCA3M0w0NSAxNVE0NiA2IDU1IDExTDg5IDM0UTExMCAzMCAxMjMgMzVMMTU5IDE1UTE2OSA5IDE2OCAyMkwxNjYgNzhaIi8+CiAgPHBhdGggZmlsbD0idXJsKCNiYW5kKSIgc3Ryb2tlLXdpZHRoPSIzLjUiIGQ9Ik01NCA1Nkw1NCAyNCA3OSA0MlpNMTM0IDQ1TDE1OSAyNyAxNTYgNTVaIi8+CiAgPHJlY3QgeD0iMjkiIHk9IjY0IiB3aWR0aD0iMzciIGhlaWdodD0iNTUiIHJ4PSIxNiIgZmlsbD0idXJsKCNiYW5kKSIvPgogIDxyZWN0IHg9IjE0OSIgeT0iNjUiIHdpZHRoPSIzNCIgaGVpZ2h0PSI1MiIgcng9IjE2IiBmaWxsPSJ1cmwoI2JhbmQpIi8+CiAgPHBhdGggZmlsbD0idXJsKCNzaGVsbCkiIGQ9Ik00NyA2M1E1NiAzNCA5OSAzM1ExNDggMzAgMTYzIDYyUTE3NSA4NiAxNjEgMTExUTE0NyAxMzIgMTA2IDEzNFE2NSAxMzQgNDggMTE2UTI4IDkzIDQ3IDYzWiIvPgogIDxwYXRoIGQ9Ik01OSA1NVE4MCAzNSAxMTYgNDEiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxwYXRoIGZpbGw9InVybCgjZ2xhc3MpIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik01NiA4NFE1NyA1NiAxMTEgNTZRMTY1IDU1IDE2MyA4OFExNjQgMTE4IDExMiAxMjBRNTMgMTIxIDU2IDg0WiIvPgogIDxwYXRoIGQ9Ik03MCA3MVE5NSA1OCAxNDAgNjYiIHN0cm9rZT0iIzVjNTFhZiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTgxIDc5TDk0IDg3IDgwIDkzTTE0NCA3OUwxMzEgODcgMTQzIDkzIiBzdHJva2U9IiM1OWZmZjEiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik0xMDIgOThRMTEzIDExMiAxMjQgOTgiIHN0cm9rZT0iIzVhZmZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPHBhdGggZD0iTTcyIDk4TDcxIDEwMk03OSA5OUw3OCAxMDNNMTQ3IDk4TDE0NiAxMDJNMTU0IDk4TDE1MyAxMDIiIHN0cm9rZT0iI2ZmNTdiZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZmlsbD0idXJsKCNiYW5kKSIgZD0iTTQ0IDYyUTU0IDYxIDU1IDc0VjEwNlE1MyAxMTkgNDEgMTE3TDM0IDExNlEyNCAxMTMgMjQgOTJRMjQgNjggMzQgNjVaIi8+CiAgPHBhdGggZD0iTTM0IDc2TDMzIDk4IiBzdHJva2U9IiNmZmJiZmYiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGQ9Ik00MyAxMTFRNDMgMTM1IDgyIDEyNyIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgPHJlY3QgeD0iNzMiIHk9IjExOSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjE1IiByeD0iNyIgZmlsbD0iI2ZjNTFiOSIvPgogIDx1c2UgaHJlZj0iI2ZsYXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTAgNDIpIHNjYWxlKDEuMjIpIiBmaWxsPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8ZyBmaWxsPSJ1cmwoI3NoZWxsKSIgc3Ryb2tlLXdpZHRoPSI0Ij4KICAgPHBhdGggZD0iTTQwIDE1MEMzMSAxNTEgMjYgMTQ1IDMwIDEzN1EzNiAxMjUgNTIgMTI4UTY3IDEzMCA2NiAxNDVRNjQgMTUzIDU2IDE1M1E1MyAxNTYgNDUgMTUzWiIvPgogICA8cGF0aCBkPSJNMTQxIDE1MVExMzMgMTQ2IDEzOSAxMzVRMTQ4IDEyMyAxNjYgMTMzUTE3NyAxNDMgMTcxIDE1MFExNjQgMTU1IDE1OSAxNTJRMTUwIDE1NyAxNDEgMTUxWiIvPgogIDwvZz4KICA8cGF0aCBkPSJNNDIgMTUxTDQzIDE0NE01MyAxNTNMNTQgMTQ2TTE1MCAxNTNMMTUwIDE0NU0xNjEgMTUzTDE2MCAxNDUiIHN0cm9rZS13aWR0aD0iMyIvPgogPC9nPgogPHVzZSBocmVmPSIjZmxhc2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4MyA0Mikgcm90YXRlKDEzKSBzY2FsZSgxLjAzKSIgc3Ryb2tlPSIjZmY5NTJjIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0idXJsKCNnb2xkKSIvPgo8L3N2Zz4K">
+<style>
+* { box-sizing:border-box }
+:root {
+  color-scheme:dark;
+  --sky:#58f6ff; --yellow:#fff45e; --dim:#c0bce4; --pink:#ff65c0;
+  --ink:#110e2c; --margin:clamp(16px,4vw,64px);
+  --table-width:1120px; --gap:clamp(12px,2vh,24px);
+  --wide:"Arial Black","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  --type:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  font:700 16px/1.45 var(--type); color:#fff;
+  background:#0d0a20;
+}
+body { margin:0; min-height:100svh; isolation:isolate; padding-bottom:env(safe-area-inset-bottom); background:radial-gradient(ellipse at 48% 20%,#46206980,transparent 72%),linear-gradient(125deg,#130c28,transparent 53%,#120c29) }
+body:before,body:after {content:""; position:fixed; inset:0; z-index:-1;pointer-events:none}
+body:before {background:radial-gradient(#7460bc 1px,transparent 1.6px) 0 0 / 8px 8px; opacity:.21;mask-image:linear-gradient(115deg,#000,transparent 30%,transparent 70%,#000)}
+body:after {background:linear-gradient(119deg,transparent 11%,#8049ff0c 11% 14%,transparent 14% 15%,#8049ff0c 15% 16%,transparent 16% 84%,#1986ff0a 84% 85%,transparent 85% 87%,#1986ff0a 87% 92%,transparent 92%)}
+[hidden] { display:none!important }
+button,input { font:inherit; color:inherit; accent-color:var(--sky) }
+button { cursor:pointer; border:0; background:transparent; padding:0; display:inline-flex; justify-content:center; align-items:center; gap:7px; transition:filter .14s,background-color .14s,transform .14s,box-shadow .14s; user-select:none; -webkit-user-select:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+button:disabled { cursor:default }
+button:focus-visible, input:focus-visible { outline:3px solid var(--yellow);outline-offset:3px }
+button:active:enabled { transform:translateY(2px) scale(.985) }
+@media(hover:hover) {
+  button:enabled:hover { filter:brightness(1.16); }
+  .round:hover,#history:hover,#restart:hover { background:#ffffff15 }
+}
+i[data-icon] {display:inline-flex}
+.icon {width:1.3em; height:1.3em; flex:none; vertical-align:-.26em}
+strong,b,h1,h2,h3,em { font-weight:900 }
+h1,h2,h3,p { margin:0 }
+.top { background:#100e24e8; border-bottom:1px solid #49396d }
+.top-in,main { width:min(calc(100% - var(--margin)*2),var(--table-width)); margin:auto }
+.top-in { min-height:clamp(68px,8.3vh,86px); display:flex; align-items:center; justify-content:space-between; gap:14px }
+h1 { display:flex; align-items:center; position:relative; white-space:nowrap; font-size:clamp(21px,2.2vw,30px); letter-spacing:-.065em; line-height:1; transform:skew(-10deg); text-shadow:1px 3px 0 #7136d8,2px 5px 0 #321461 }
+h1 em { font-style:normal; font-size:1.2em; color:var(--yellow); margin-right:.06em; text-shadow:1px 3px 0 #ed4270,2px 5px 0 #6b0e44 }
+.logoicon { width:1.26em; height:1.36em; transform:rotate(-9deg); margin-right:.32em; display:grid; place-items:center; background:linear-gradient(140deg,#ff99f0,#ff3499 52%,#cb1262); border-radius:.22em; border:2px solid #ffacef; box-shadow:-4px 3px #8e4fff,-6px 5px #3b1c96 }
+.logoicon .icon { width:1.24em; height:1.25em; color:#fff63b; filter:drop-shadow(1px 2px 0 #892450);transform:rotate(6deg) }
+.modes { display:flex; padding:4px; border:1px solid #3e365a; border-radius:14px; background:#08081a; gap:3px }
+.modes button {padding:9px clamp(10px,1.5vw,22px);font-size:14px;font-weight:800;border-radius:10px;color:#c8c4de;white-space:nowrap}
+.modes button[aria-pressed=true] {color:#fff; background:linear-gradient(#8552fd,#5f36d8); box-shadow:inset 0 1px 0 #b299ff,0 2px 8px #784afe30}
+.modes .icon {font-size:16px}
+#rank .icon { color:var(--yellow) }
+#rate { font:800 13px Arial; color:var(--yellow) }
+#rate:empty { display:none }
+.settings { display:flex; align-items:center; gap:10px }
+.round { border-radius:50%; color:#ece9ff; background:#292343; width:38px;height:38px; border:1px solid #4c4265 }
+#detox { font-size:13px; color:#cbc7e5; gap:5px; margin-right:8px }
+#detox span {margin-left:-5px}
+#detox .icon { color:#9ae5ce }
+.switch {margin-left:4px; display:inline-block; width:31px; height:18px; border-radius:15px; background:#4a4268; padding:3px}
+.switch:after {content:""; display:block; width:12px; height:12px; border-radius:50%; background:#f0edff; transition:transform .2s}
+[aria-pressed=true] .switch { background:#0da482 }
+[aria-pressed=true] .switch:after {transform:translateX(13px)}
+#sound[aria-pressed=true] {color:var(--sky)}
+main { margin-top:var(--gap) }
+#table { border-radius:26px; isolation:isolate; position:relative; overflow:hidden; background:linear-gradient(160deg,#281856 0%,#171539 58%,#12132f 100%); border:1px solid #644699; box-shadow:0 18px 60px #05031b5c, inset 0 1px 0 #ba91ff30; padding:0 2.6% 24px; padding-inline:clamp(22px,2.6vw,36px) }
+.sky,.sky:before,.sky:after { position:absolute; inset:0; z-index:-1; pointer-events:none; content:"" }
+.sky {bottom:34%; background:
+  radial-gradient(ellipse 50% 49% at 50% 46%,#7d30e659,transparent),
+  radial-gradient(ellipse 60% 65% at 10% -8%,#a23fffd4,transparent),
+  radial-gradient(ellipse 66% 92% at 98% 2%,#692eda99,transparent),
+  linear-gradient(160deg,#3a1d77,#221a5d 55%,#14224f);
+  mask-image:linear-gradient(#000 69%,transparent) }
+.sky:before {opacity:.54; background:repeating-conic-gradient(from 9deg at 50% 48%,#b671ff21 0 3deg,transparent 3deg 9deg,#995dff13 9deg 10deg,transparent 10deg 18deg); mask-image:radial-gradient(ellipse 49% 64%,transparent 24%,#000)}
+.sky:after {background:radial-gradient(#d9a1ff 1px,transparent 1.45px) 0 0 / 6px 6px;opacity:.24;mask-image:linear-gradient(105deg,#000,transparent 26%,transparent 66%,#000)}
+.opponent { display:flex; align-items:center; justify-content:space-between; position:relative;height:clamp(121px,15.5vh,166px);padding-top:10px }
+.op-info,.nameplate,.you,.player-head,.count,.next-head,.rail,.turn-info {display:flex;align-items:center}
+.portrait {position:relative; width:clamp(108px,12vw,166px); margin-left:-12px; margin-right:4px; transform:rotate(4deg)}
+.portrait img {display:block;width:100%;filter:drop-shadow(0 5px 0 #12073285) drop-shadow(0 0 16px #bc5fff77); animation:float 4s ease-in-out infinite}
+@keyframes float {50%{transform:translateY(-4px) rotate(-2deg)}}
+.nameplate {gap:8px}
+.badge { font:900 italic 12px Arial,sans-serif; color:#ffdfff; padding:4px 8px; border:1px solid #ef91ff88; background:#aa4ec447; border-radius:6px }
+#cpu { font-size:clamp(14px,1.4vw,18px);font-weight:900;gap:4px }
+#op-name,#my-name {display:inline-block;white-space:nowrap;max-width:8em;text-overflow:ellipsis;overflow:hidden}
+#cpu .icon {font-size:13px;color:#e1d1ff}
+#cpu:disabled .icon {display:none}
+.count {gap:5px;align-items:baseline;font-size:15px}
+.count strong {font:900 italic 34px/1.1 var(--wide);letter-spacing:-.04em}
+#op-count {text-shadow:0 2px 0 #ad33ba}
+.count small,.you small {font-size:12px;color:#c0b8de;margin-left:4px}
+#backs {position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);display:flex;justify-content:center;align-items:center;--bw:clamp(48px,5.1vw,67px)}
+.back { display:inline-grid;place-items:center;color:#fde9ff; position:relative;
+  width:var(--bw); aspect-ratio:.707; border-radius:calc(var(--bw)*.13); border:2px solid #e7bfff;
+  background:linear-gradient(155deg,#f288ff,#8a45ed 48%,#522abb);
+  box-shadow:0 2px 0 #48209d,0 4px 8px #0a03368a,-2px 0 4px #2b12404f;
+  transform:translateY(calc(var(--arc)*var(--bw))) rotate(var(--angle)); }
+.back+.back {margin-left:calc(var(--bw)*var(--overlap))}
+.back:before { content:"";position:absolute; inset:3px; border-radius:inherit; border:1px solid #f9caffb0;
+  background:repeating-linear-gradient(45deg,transparent 0 5px,#ffdbff26 5px 6px),repeating-linear-gradient(-45deg,transparent 0 5px,#ffdbff26 5px 6px),linear-gradient(#9f44ec,#482290) }
+.back i {position:relative;display:grid; place-items:center;background:#702ac2;border:1px solid #f4a2ff; transform:rotate(45deg);width:55%;aspect-ratio:1;border-radius:20%}
+.back .icon {transform:rotate(-45deg);width:92%;height:92%;filter:drop-shadow(0 2px #a662ff)}
+.next {width:206px;border:1px solid #c8a9ff47;background:linear-gradient(#140c36a8,#1f114979);padding:9px 13px 12px;box-shadow:inset 0 0 15px #0d022f65;border-radius:16px}
+.next-head {justify-content:space-between;color:#d1c4ea;font-size:12px;margin-bottom:5px}
+.next-head b {font:900 italic 16px var(--wide);letter-spacing:.06em;color:var(--yellow)}
+.next-head strong {color:white;font-size:14px}
+#next {display:flex; gap:6px;height:68px;align-items:center;justify-content:space-between}
+#next .pc {--cw:33px}
+#next .pc:first-child {--cw:48px; box-shadow:0 0 0 2px var(--yellow),0 0 15px #ffda3c44}
+#next .hidden-card {background:linear-gradient(132deg,#524681,#372961);color:#baa3ee;border-color:#9785cf7a;font:italic 900 calc(var(--cw)*.64) var(--wide);justify-content:center;box-shadow:inset 0 0 0 2px #33215e}
+#next .hidden-card:first-child {box-shadow:inset 0 0 0 2px #36265e;color:#e7defc}
+.arena {position:relative;height:clamp(105px,13.8vh,154px);display:grid;grid-template-columns:14% 1fr 14%;align-items:center}
+.rail {flex-direction:column;align-items:flex-start;gap:7px}
+.rail.end {align-items:flex-end}
+.turn-info {font:900 italic 13px var(--wide);color:#bea6ec;gap:10px;white-space:nowrap;letter-spacing:.05em}
+#timer {font-size:19px;color:var(--yellow)}
+#timer.urgent {color:#ff84ad}
+#history,#restart {font-size:13px; color:#d5cbe9;padding:7px 10px; background:#150e383d; border:1px solid #a993db44;border-radius:10px}
+#field {min-width:0;display:flex;flex-direction:column;align-items:center; justify-content:center; gap:7px;position:relative;text-align:center}
+#field:before,#field:after { content:""; position:absolute;width:83%;height:85%;min-height:68px;z-index:-1; border-radius:50%; border:1px solid #b49dff34; transform:rotate(-3deg); mask-image:linear-gradient(90deg,#000,transparent 32%,transparent 68%,#000) }
+#field:after {width:91%;height:103%;transform:rotate(4deg);border-color:#ae92ff20}
+.headline {display:flex;justify-content:center;align-items:center;gap:16px;line-height:1.25;font-size:clamp(26px,2.8vw,36px);font-weight:900;letter-spacing:.03em;transform:skew(-10deg);text-shadow:0 3px #3a1fc1,0 0 20px #9b7dff}
+.headline .icon {width:.86em;height:1em;color:var(--yellow);filter:drop-shadow(1px 2px 0 #ff7463)}
+.headline .icon:first-child { transform:scaleX(-1) }
+.headline.wait {font-size:24px;color:#e1d7fd}
+.headline.wait .icon {color:#fa7fff}
+.field-note {font-size:14px;color:#d8ceed;max-width:100%;overflow-wrap:anywhere}
+.field-note b {color:var(--sky)}
+.field-note em {font-style:normal;color:var(--yellow)}
+.field-note.long {font-size:12px}
+.field-cards {display:flex;justify-content:center;--cw:clamp(39px,5.6vh,55px);gap:4px;max-width:100%}
+#tray {border-radius:16px;border:1.5px dashed #7768aa;background:#100b2b8a;display:flex;position:relative;align-items:center;justify-content:center;gap:18px;padding:8px 14px;min-height:clamp(82px,10.1vh,106px);box-shadow:inset 0 2px 12px #08052233}
+#tray.filled {padding-right:54px;border-style:solid;border-color:#8d79e4;background:#120e32b0}
+#tray.ismax {border-color:#ffed4a;box-shadow:inset 0 0 23px #ffb83819}
+#selection {display:flex;align-items:center;justify-content:center;min-width:0;gap:4px;--cw:clamp(41px,5.9vh,59px)}
+#selection:empty {display:none}
+.placeholder {font-size:15px;color:#b8b0d9;display:flex;align-items:center;gap:10px}
+.placeholder .icon {font-size:19px}
+.preview {text-align:center;max-width:45%;font-size:14px;font-weight:700;color:#d4caf0}
+.preview:only-child,#selection:empty+.preview {max-width:100%}
+.preview b {font-size:22px;color:white;line-height:1.15;overflow-wrap:anywhere}
+.preview strong {font-size:16px;color:var(--sky)}
+.preview .warn {color:#ffabcf;font-size:13px;display:block}
+.preview .gold {color:var(--yellow)}
+#alt {border-radius:7px;color:var(--sky);background:#274262;padding:2px 8px;text-decoration:underline;text-underline-offset:2px;font-size:14px}
+#clear {position:absolute;right:10px;width:34px;height:34px;border:1px solid #8d7ab3;border-radius:50%;color:#d7caf2}
+.player-head {justify-content:space-between;min-height:clamp(54px,6.8vh,72px)}
+.you {gap:10px;font-size:18px;font-weight:900}
+.you>.icon {color:var(--sky)}
+.you .count {margin-left:4px}
+#count {color:var(--sky);font-size:28px}
+#position {padding:3px 8px;border-radius:6px;background:#ffffff11;white-space:nowrap}
+#meter {color:#ede8ff;font-size:14px;gap:6px;font-weight:900}
+#meter>.icon {color:var(--yellow);font-size:17px}
+#meter b {font:italic 900 22px var(--wide);color:var(--yellow)}
+#meter small {margin-left:-3px;color:#aea5d0}
+#bars {display:flex;gap:4px;transform:skew(-16deg);margin:0 6px}
+#bars i {width:21px;height:13px;border-radius:2px;background:#43365e;border:1px solid #625388}
+#bars i.lit {background:linear-gradient(130deg,#fff998,#ffcb23);border-color:#fff64c;box-shadow:0 0 10px #ffd53552}
+#bars i.lit:nth-child(n+4) {background:#ff9f27;border-color:#ffb923}
+#bars i.lit:nth-child(n+6) {background:#ff4994;border-color:#ff77c0;box-shadow:0 0 10px #fd0a6b6e}
+.pc {position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;flex-direction:column;gap:0;width:var(--cw);height:calc(var(--cw)*1.34);font-size:var(--cw);line-height:1;border-radius:.123em;color:#181731;border:1px solid white;
+  background:linear-gradient(150deg,#fff 51%,#e5e4fa);
+  box-shadow:0 .042em 0 #b0aed1,0 .095em .15em #03042075}
+.pc.red { color:#ed2557 }
+.pc.xcard { color:#6412b6; background:linear-gradient(145deg,#fff9cb,#ffecfe 44%,#b8ffff); border-color:#fff67d }
+.pc.virtual { color:var(--yellow);border:1px dashed var(--yellow);background:#403350;box-shadow:0 0 8px #ffe82333 }
+.pc b {font:900 .58em/.99 Arial;letter-spacing:-.045em;padding-right:.04em}
+.pc .suit {font:normal .5em/.93 "Arial","Segoe UI Symbol",sans-serif}
+.pc.xcard .suit {font-size:.43em;line-height:1.08}
+.pc .assigned {color:#6e2193;font:900 .29em/1.5 Arial}
+.pc .icon {width:.36em;height:.36em}
+.pc .mini {position:absolute;left:.44em;top:.36em;font:900 .18em/1 Arial;opacity:.78}
+.pc .mini.bottom {left:auto;top:auto;bottom:.36em;right:.44em;transform:rotate(180deg)}
+#hand {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px clamp(5px,.72vw,10px);padding:3px 0 4px;container-type:inline-size;min-height:30px}
+#hand .pc {--cw:min(calc((100cqi - (var(--cols) - 1) * clamp(5px,.72vw,10px)) / var(--cols)),clamp(68px,9.7vh,88px));transition:filter .16s,box-shadow .16s,transform .16s}
+#hand .pc.selected {transform:translateY(-7%);box-shadow:0 0 0 3px #54faff,0 0 18px #2ee7ffb0;background:#9cddf2}
+#hand .pc.selected:after {content:attr(data-index);position:absolute;right:-.18em;top:-.24em;font:900 max(.26em,13px)/1.4 Arial;border-radius:100%;background:var(--sky);color:#0e1842;min-width:1.4em;box-shadow:0 0 0 2px #151a46}
+#hand .pc.fresh {animation:collect 1.9s ease-out}
+@keyframes collect {0%{transform:translateY(-35px) scale(.65) rotate(8deg)}15%,65%{box-shadow:0 0 20px #ffec26,0 0 0 3px #fff33d}}
+@media(hover:hover) {
+  #hand .pc:not(.selected):enabled:hover {transform:translateY(-7%); box-shadow:0 .045em #918bcb,0 0 15px #9b8aef}
+  #selection .pc:enabled:hover {transform:translateY(-3px)}
+}
+.actions {display:grid;grid-template-columns:1fr .9fr 2.65fr 1.55fr;gap:14px;margin-top:clamp(17px,2.65vh,28px);align-items:stretch}
+.actions button {font-size:clamp(16px,1.51vw,20px);font-weight:900;line-height:1.24;min-height:clamp(55px,7.15vh,72px);border-radius:15px;position:relative}
+.actions button:enabled:active {transform:translateY(4px)}
+#draw {color:#8dffff;border:1.5px solid #4be0fa;background:linear-gradient(180deg,#195274,#153659);box-shadow:0 4px #0b6d90,inset 0 2px #51ffd826}
+#pass {color:#e4ddff;border:1.5px solid #857aaf;background:linear-gradient(#473d6a,#302950);box-shadow:0 4px #251c44,inset 0 2px #ffffff1a}
+#pass .icon {font-size:.92em}
+#max {background:linear-gradient(105deg,#ffb627,#ffef4b 28%,#fff775 48%,#ffea3e 64%,#ffb126);border:2px solid #fff182;box-shadow:inset 0 3px #fff9b3,0 5px 0 #fa7413,0 9px 23px #ff6d1d57; color:#301047; overflow:hidden}
+#max:before,#max:after {content:"";position:absolute;inset:0;pointer-events:none}
+#max:before {background:repeating-conic-gradient(from 0deg,#ff5a162e 0 6deg,transparent 6deg 13deg);mask-image:linear-gradient(90deg,#000,transparent 40%,transparent 60%,#000)}
+#max:after {width:30%;left:-45%;background:linear-gradient(90deg,transparent,#fffee667,transparent);transform:skew(-25deg);animation:shine 4.1s infinite}
+@keyframes shine {26%,100%{left:130%}}
+.max-ink {display:flex;align-items:center;justify-content:center;gap:.16em;font-weight:900;font-size:clamp(19px,2.05vw,28px);letter-spacing:-.055em;transform:skew(-10deg);white-space:nowrap;text-shadow:0 2px #fff89c;z-index:1}
+.max-ink em {font:1000 italic 1.32em/.99 var(--wide);color:#fa2356;letter-spacing:-.07em;margin:0 .16em 0 .02em;text-shadow:1px 1px white,2px 3px #981347}
+.max-ink .icon {font-size:1.1em;color:#fc315a;filter:drop-shadow(1px 2px 0 #950e41)}
+#play,#foot .primary {color:white;background:linear-gradient(#ff65b0,#f32375);box-shadow:inset 0 2px #ffafd4,0 4px #ae164d,0 6px 20px #ed195940;border:1px solid #ff8cbe}
+#play {font-size:clamp(16px,1.7vw,23px)}
+#play[data-kind=challenge],#play[data-kind=max] {font-size:clamp(15px,1.4vw,19px);padding:4px}
+#play[data-kind=penalty] {background:linear-gradient(#a86bff,#7341ec);border-color:#c4b6ff;box-shadow:inset 0 2px #c89fff,0 4px #4e1bb6}
+.actions button:disabled {filter:saturate(.48) brightness(.63)}
+#play:disabled {filter:none;color:#aaa1c7;background:linear-gradient(#514773,#3a3356);box-shadow:0 4px #2a2448;border-color:#696389}
+.assist {display:grid;grid-template-columns:1fr 1fr; margin-top:var(--gap);border:1px solid #42395f;background:#1e1937c4;border-radius:18px;padding:16px 0}
+.assist-block {display:flex;align-items:center;gap:16px;padding:0 4.3%;--accent:var(--sky)}
+.assist-block+.assist-block {border-left:1px solid #4b4069;--accent:#ffb054}
+.assist h2 {color:var(--accent);font-size:15px;display:flex;gap:8px;white-space:nowrap;align-items:center}
+.suggestions {display:flex;gap:9px;align-items:center;flex:1;min-width:0;font-size:13px;color:var(--dim)}
+.suggestions button {background:#322b53;border:1px solid #5d507e; border-radius:11px;min-width:0;flex:1;color:#fff;gap:1px;flex-direction:column;padding:6px 3px;box-shadow:0 2px #0c0827}
+.suggestions button:hover,.suggestions button.active {background:color-mix(in srgb,var(--accent) 15%, #171133);border-color:var(--accent)}
+.suggestions b {font:900 19px/1.05 Arial}
+.suggestions small {font-size:11px;color:#c9bee5;white-space:nowrap}
+.suggestions .rec {color:var(--yellow);border-color:#db9b358c;background:#36283f}
+footer {font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:#b9b0d5;padding:14px 4px 18px}
+footer span:last-child {white-space:nowrap}
+footer b {color:var(--yellow)}
+#status {overflow-wrap:anywhere}
+#particles,#flash,#toast {position:fixed;pointer-events:none;z-index:6}
+#particles {inset:0;width:100%;height:100%}
+#flash {top:34%;left:50%;transform:translate(-50%,-50%);width:min(95%,800px);text-align:center;filter:drop-shadow(0 8px 9px #280549b3)}
+#flash strong,#flash span {display:table;margin:auto;overflow-wrap:anywhere;max-width:100%}
+#flash strong {animation:impact 1.25s both;font-size:clamp(30px,5.7vw,76px);font-weight:900;line-height:1.45;letter-spacing:-.04em;color:#fff245;-webkit-text-stroke:.14em #46134a;paint-order:stroke fill;text-shadow:0 .09em #ff277b}
+#flash span {background:#1b093eef;border:1px solid #9855db;border-radius:10px;padding:6px 14px;font-size:clamp(13px,1.6vw,18px)}
+#flash span:empty {display:none}
+@keyframes impact {0%{transform:scale(.56) rotate(7deg)}18%{transform:scale(1.16) rotate(-5deg)}36%,95%{transform:skew(-9deg) rotate(-3deg)}100%{opacity:0}}
+#toast {bottom:8%;left:50%;transform:translateX(-50%);border-radius:12px;background:#35205cfa;box-shadow:0 4px 16px #1709287a;color:#fff;width:max-content;max-width:88vw;font-size:14px;padding:11px 20px;border:1px solid #9f7bda}
+#toast:empty {display:none}
+dialog {width:min(92vw,474px);border:1px solid #8c6acf;border-radius:23px;background:linear-gradient(#302058,#181530);padding:22px 24px 26px;color:#fff;box-shadow:0 20px 80px #06051a80;max-height:90svh;overscroll-behavior:contain}
+dialog::backdrop {background:#07031bba;backdrop-filter:blur(5px)}
+.modal-head {display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:14px}
+.modal-head h2 {font-size:22px;font-weight:900}
+#body {font-size:15px;line-height:1.7;color:#d7ceea;overflow-wrap:anywhere}
+#body p+p,#body h3 {margin-top:14px}
+#body h3 {font-size:16px;color:var(--sky)}
+#body strong {color:var(--yellow)}
+#body input {width:100%;background:#100d24;color:white;border:1px solid #776692;padding:10px 12px;border-radius:12px;margin:5px 0 12px}
+#body .score {font:italic 900 38px var(--wide);color:var(--yellow);text-align:center}
+#body .result {text-align:center}
+#body .row {display:flex;flex-direction:column;gap:5px;font-size:14px;border-bottom:1px solid #584b7a;padding:9px 0}
+#body small {font-size:13px;line-height:1.4;color:#c4bbdf}
+#body .log {font:700 15px/1.5 Arial,var(--type);color:#fff}
+#body button.choice {width:100%;border-radius:12px;border:1px solid #615188;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 15px;margin-top:12px;background:#ffffff09;gap:4px}
+#body button.choice.active {border-color:var(--sky);background:#1d6c8540}
+#body button.choice b {color:#fff;font-size:17px}
+#body .alert {color:#ffbde0;font-size:14px}
+#foot {display:flex;gap:12px;margin-top:20px}
+#foot:empty {display:none}
+#foot button {border-radius:12px;flex:1;padding:12px 6px;background:#483d6d;font-size:15px}
+#foot button:disabled {opacity:.6}
+#foot button.gold {background:var(--yellow);color:var(--ink);box-shadow:0 3px #ee9225}
+body.detox {background:#111933}
+.detox #table {background:linear-gradient(#242f56,#191e38);border-color:#555e85}
+.detox .sky,.detox:before,.detox:after,.detox #particles,.detox #max:before,.detox #max:after {display:none}
+.detox #flash strong {font-size:24px;color:white;text-shadow:none}
+.detox #flash {top:18%}
+.detox #max {box-shadow:0 3px #b48543;background:#ffe898}
+.detox * {animation:none!important;transition:none!important;text-shadow:none;filter:none}
+@media(prefers-reduced-motion:reduce) {*,*:after,*:before {animation:none!important;transition:none!important}}
+
+
+#tray,.arena {container-type:inline-size}
+#selection.many {--cw:min(5.8vh,calc((66cqi - 3px * var(--total)) / var(--total))); gap:3px}
+#selection.many .pc {font-size:max(18px,var(--cw));width:max(18px,var(--cw));height:max(26px,calc(var(--cw)*1.34))}
+#selection.many .pc b {font-size:max(13px,.57em)}
+.field-cards {--cw:min(5.6vh,calc(64cqi / var(--num,3) - 3px));gap:3px}
+#body a {color:var(--sky)}
+@media(max-height:790px) and (min-width:900px) {
+  :root {--gap:12px}
+  .opponent {height:118px}
+  .portrait {width:128px}
+  .arena {height:104px}
+  .assist {padding-block:12px}
+  .player-head {min-height:48px}
+  .actions {margin-top:18px}
+  #table {padding-bottom:21px}
+  footer {padding-block:9px;font-size:12px}
+}
+@media(max-width:1040px) {
+  :root {--margin:2.5vw}
+  .portrait {width:99px}
+  #detox span {display:none}
+  .assist-block {padding:0 3%;gap:10px}
+  .assist h2 {font-size:13px;gap:5px}
+  #backs {--bw:4.85vw}
+  .suggestions {gap:6px}
+  .suggestions b {font-size:17px}
+  .settings {gap:7px}
+  .next {width:188px;padding:7px 11px 11px}
+  #next {gap:4px;height:63px}
+  #next .pc:first-child {--cw:45px}
+  #next .pc:not(:first-child) {--cw:30px}
+  #table {padding-inline:20px}
+  #op-name {max-width:5em}
+  .nameplate {gap:4px}
+  #selection.many {flex-wrap:wrap;max-width:66%}
+}
+@media(max-width:890px) {
+  .top-in {gap:8px}
+  .modes button {font-size:13px;padding:7px 10px;gap:4px}
+  .round {width:34px;height:34px}
+  .settings {gap:5px}
+  #detox {margin-right:4px;font-size:12px}
+  #detox .icon {display:none}
+  .actions {gap:9px;grid-template-columns:1fr .83fr 2.5fr 1.6fr}
+  .actions button {font-size:15px;border-radius:12px;gap:5px}
+  .max-ink {font-size:2.1vw}
+  .assist {padding:10px 0}
+  .assist-block {flex-direction:column;align-items:stretch;gap:7px}
+  .assist h2 {justify-content:center}
+  .portrait {width:83px}
+  #backs {--bw:4.3vw}
+  .opponent {height:116px}
+  .arena {height:113px}
+  .badge {font-size:10px;padding:3px 4px}
+  .next {width:162px}
+  #next {height:54px}
+  #next .pc:first-child {--cw:40px}
+  #next .pc:not(:first-child) {--cw:27px}
+  #bars i {width:15px}
+  #history,#restart {font-size:12px}
+  .turn-info {font-size:11px;gap:2px;flex-wrap:wrap}
+}
+@media(max-width:680px) {
+  :root {--margin:9px;--gap:9px}
+  .top-in {flex-wrap:wrap;gap:10px;padding:11px 4px 9px}
+  h1 {font-size:clamp(17px,5vw,23px)}
+  .logoicon {margin-left:5px;border-width:1px}
+  .settings {gap:6px}
+  .round {width:31px;height:31px;font-size:13px}
+  #detox {gap:2px;font-size:11px}
+  .switch {width:24px;height:14px;padding:2px}
+  .switch:after {width:10px;height:10px}
+  [aria-pressed=true] .switch:after {transform:translateX(10px)}
+  .modes {order:3;width:100%;padding:2px;border-radius:11px}
+  .modes button {flex:1;padding:6px 3px;gap:6px;font-size:13px;border-radius:9px}
+  .modes .icon {font-size:14px}
+  #table {border-radius:18px; padding:0 10px 15px}
+  .opponent {height:clamp(78px,10.5svh,108px);padding-top:5px}
+  .portrait {width:clamp(49px,15vw,84px);margin-left:-6px;margin-right:0}
+  .nameplate {flex-wrap:wrap;gap:1px}
+  .identity {max-width:18vw}
+  #op-type {display:none}
+  #cpu {font-size:11px;gap:0}
+  #op-name {max-width:4.1em}
+  #cpu .icon {font-size:10px}
+  .count {font-size:11px;gap:3px;flex-wrap:wrap}
+  .count strong {font-size:22px}
+  .count small {font-size:10px;line-height:1;margin:0}
+  .count small:empty {display:none}
+  #backs {--bw:min(6.2vw,36px);left:49%}
+  .back {border-width:1px;box-shadow:0 2px #571899,-1px 0 3px #1d0843}
+  .back:before {inset:1px}
+  .next {width:min(31%,146px);padding:4px 6px 6px;border-radius:10px}
+  .next-head {font-size:9px;line-height:1.15;margin-bottom:3px}
+  .next-head b {font-size:10px}
+  .next-head strong {font-size:10px}
+  #next {gap:2px;height:min(10vw,49px)}
+  #next .pc:first-child {--cw:min(7.3vw,36px);box-shadow:0 0 0 1px var(--yellow),0 0 9px #fff02d5e}
+  #next .pc:not(:first-child) {--cw:min(4.8vw,26px)}
+  #next .pc.hidden-card:first-child {box-shadow:none}
+  .arena {height:clamp(89px,11svh,120px);grid-template-columns:15% 1fr 15%}
+  #field {gap:5px}
+  #field:before,#field:after {display:none}
+  .field-cards {--cw:min(34px,calc(65cqi / var(--num,3) - 2px));gap:2px}
+  .field-note {font-size:11px}
+  .field-note.long {font-size:10px}
+  .headline,.headline.wait {font-size:clamp(19px,5.6vw,26px);gap:6px}
+  .headline.wait {font-size:18px}
+  #history,#restart {font-size:10px;gap:3px;padding:6px 4px;border-radius:8px}
+  #restart {flex-direction:column;min-width:42px}
+  #restart .icon {font-size:12px}
+  .turn-info {font-size:9px;letter-spacing:0}
+  #timer {font-size:14px}
+  .rail {gap:5px}
+  #tray {min-height:69px;gap:7px;border-radius:11px;padding:7px 5px}
+  #tray.filled {padding-right:36px}
+  .placeholder {font-size:13px}
+  #selection {--cw:34px;gap:3px}
+  #selection.many {--cw:clamp(21px,calc(62cqi / var(--total) - 2px),34px);gap:3px;flex-wrap:wrap;max-width:64%}
+  #selection .pc {min-width:20px}
+  #clear {height:26px;width:26px;right:5px;font-size:13px}
+  .preview {font-size:11px;min-width:85px}
+  .preview b {font-size:16px}
+  .preview strong {font-size:12px}
+  #alt {font-size:11px;padding:2px 5px}
+  .preview .warn {font-size:10px}
+  .player-head {min-height:44px}
+  .you {font-size:13px;gap:5px}
+  .you .count {margin:0}
+  .you small {font-size:10px;margin:0}
+  #count {font-size:20px}
+  #position {padding:2px 5px}
+  #my-name {max-width:4em}
+  #meter {font-size:11px;gap:2px}
+  #meter>.icon {font-size:12px}
+  #meter b {font-size:16px}
+  #meter small {margin:0}
+  #bars {gap:2px;margin:0 4px}
+  #bars i {width:clamp(7px,2.2vw,13px);height:10px}
+  #hand {gap:8px 5px;padding:3px 0}
+  #hand .pc {--cw:min(calc((100cqi - (var(--cols) - 1)*5px) / var(--cols)),clamp(45px,6.6svh,69px))}
+  .actions {margin-top:15px;grid-template-columns:1fr 1fr 1.75fr;gap:10px 7px}
+  .actions button {min-height:42px;font-size:14px;gap:4px;border-radius:11px}
+  #max {grid-row:1;grid-column:1/-1;min-height:45px}
+  .max-ink {font-size:19px}
+  #play {font-size:15px}
+  #play[data-kind=max],#play[data-kind=challenge] {font-size:12px;letter-spacing:-.055em}
+  .assist {border-radius:13px}
+  .assist-block {gap:6px}
+  .assist h2 {font-size:12px}
+  .suggestions {font-size:11px;gap:4px;justify-content:center}
+  .suggestions b {font-size:clamp(12px,3.4vw,17px);letter-spacing:-.035em}
+  .suggestions button {border-radius:8px;padding:6px 1px;min-height:40px}
+  .suggestions small {font-size:9px;letter-spacing:-.04em}
+  .suggestions .rec {font-size:11px}
+  footer {font-size:10px;gap:8px;padding:10px 2px 14px}
+  footer span:last-child {white-space:normal;min-width:115px;text-align:right}
+  dialog {padding:17px}
+}
+@media(max-width:440px) {
+  #backs {--bw:5vw}
+  .suggestions small {font-size:0}
+  .suggestions small:before {content:attr(data-short);font-size:9px}
+}
+@media(max-width:369px) {
+  #position,.you>.icon {display:none}
+  .settings {gap:3px}
+  #detox {font-size:10px;margin-right:0}
+  .portrait {width:41px}
+  #cpu {font-size:10px}
+  #backs {--bw:4.6vw}
+  .next {padding-inline:4px}
+  .max-ink {font-size:17px}
+  #history .icon {display:none}
+  #selection {--cw:28px}
+  .suggestions b {font-size:11px}
+  #meter {font-size:10px}
+}
+
+
+/* Leave room for the opponent's name when their hand fans out. */
+#backs {pointer-events:none}
+#meter i[data-icon] {color:var(--yellow)}
+@media(min-width:681px) {
+  #backs {--bw:clamp(25px,4.5vw,60px)}
+  #op-name {max-width:5.5em}
+  .op-info {max-width:32%}
+  .portrait {flex-shrink:1;min-width:0}
+  .identity {flex:none}
+  .nameplate {gap:5px}
+}
+@media(min-width:681px) and (max-width:895px) {
+  #backs {--bw:4vw}
+  #op-name {max-width:4.5em}
+  #restart {padding:6px}
+  .top-in {gap:5px}
+  .settings {gap:3px}
+  .modes button {padding-inline:7px}
+  #rate {font-size:11px}
+}
+@media(max-width:680px) {
+  .portrait {max-width:14vw}
+  .top-in {column-gap:4px}
+  .settings {gap:4px}
+  .next {width:min(31.7%,146px)}
+  #backs {--bw:min(4.7vw,32px);left:49.5%}
+  #restart {padding:6px 1px;min-width:39px}
+  #restart span {white-space:nowrap}
+  #selection.packed {--cw:clamp(19px,4.85vw,29px);gap:3px}
+  #selection.packed .pc {min-width:0}
+  #hand.dense .pc.selected:after {font-size:10px;right:-2px;top:-5px;box-shadow:0 0 0 1px #06273c}
+  #hand.dense .pc.selected {transform:none}
+  #hand.dense .mini {display:none}
+  #hand.dense .pc.selected b {margin-top:4px}
+  #hand.dense .pc.selected .suit {font-size:.445em}
+  #next .pc:not(:first-child) {--cw:min(4.62vw,26px)}
+  .assist {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .assist-block {min-width:0}
+  .suggestions button {font-variant-numeric:tabular-nums}
+  footer {flex-wrap:wrap;justify-content:center;text-align:center}
+  footer span:last-child {white-space:nowrap}
+  #status {max-width:100%}
+  .field-cards:has(:nth-child(11)) {flex-wrap:wrap;max-width:100%;--cw:18px}
+}
+@media(max-width:380px) {
+  .top-in {padding-inline:0}
+  #detox .switch {display:none}
+  #detox[aria-pressed=true] {color:#80ffdc}
+  #detox {font-size:10px}
+  h1 {font-size:16px}
+  #restart {font-size:9px}
+  #history {font-size:9px;padding:6px 3px}
+  .suggestions b {font-size:3.15vw}
+  #next .pc:not(:first-child) {--cw:4.3vw}
+  .nameplate {max-width:16vw}
+  .turn-info {letter-spacing:-.04em}
+  .max-ink {font-size:17px}
+}
+@media(max-height:745px) and (max-width:680px) {
+  .top-in {padding-block:6px;row-gap:6px}
+  .opponent {height:72px}
+  .arena {height:78px}
+  #tray {min-height:60px}
+  .player-head {min-height:39px}
+  .actions {margin-top:11px;row-gap:8px}
+  #max {min-height:43px}
+  .assist {padding-block:7px}
+  #table {padding-bottom:12px}
+}
+
+
+/* The number stays still throughout the reading phase, including reduced motion. */
+#reveal {position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:12px;background:#080422ae;backdrop-filter:blur(3px)}
+#reveal section {position:relative;container-type:inline-size;text-align:center;overflow:hidden;isolation:isolate;--tone:#fff15b;
+  width:min(790px,100%);padding:28px 18px 32px;border-radius:26px;border:2px solid var(--tone);
+  background:radial-gradient(ellipse at 50% -10%,#7141ce87,transparent 70%),#161334;
+  box-shadow:0 15px 80px #10062bc9,inset 0 0 60px #41226380}
+#reveal section.success {--tone:#62ffed}
+#reveal section.gain {--tone:#ff96ca}
+#reveal section:before {content:"";position:absolute;inset:0;z-index:-1;opacity:.25;background:repeating-conic-gradient(from 12deg,#b67aff40 0 3deg,transparent 3deg 15deg);mask-image:radial-gradient(transparent 35%,#000)}
+#reveal .actor {font-size:clamp(13px,2.3vw,20px);font-weight:900;overflow-wrap:anywhere;color:#e8e1ff}
+#reveal h2 {margin:3px auto 14px;transform:skew(-8deg);font-size:clamp(23px,4vw,39px);color:var(--tone);text-shadow:1px 3px #371068}
+#reveal .digits {font:900 min(68px,calc(142cqi / var(--length)))/1.18 Arial;text-wrap:balance;min-height:1.25em;overflow-wrap:anywhere;text-shadow:0 2px 8px #04021e}
+#reveal .digits.wrap {font-size:min(46px,calc(142cqi / var(--length)))}
+#reveal .digits span {display:inline-block}
+#op-name.gold-name {font-size:.88em;max-width:6.2em}
+@media(max-width:895px) {#op-name.gold-name {white-space:normal;max-width:4em;line-height:1.18;text-align:left}}
+#reveal .ace {color:var(--yellow)}
+#reveal .wild {color:var(--sky)}
+#reveal .explain {font-size:clamp(13px,2vw,17px);margin:11px 0 15px;color:#dbceef}
+#reveal .verdict {font-weight:900;display:inline-block;border-radius:11px;background:var(--tone);color:var(--ink);padding:6px 17px;font-size:clamp(16px,3vw,24px)}
+#reveal .progress {position:absolute;bottom:0;left:0;right:0;height:5px;background:var(--tone);transform-origin:left;animation:time-left var(--duration) linear forwards}
+@keyframes time-left {to{transform:scaleX(0)}}
+.detox #reveal section {background:#242d49;box-shadow:none;border:1px solid #a3b3df}
+.detox #reveal section:before,.detox #reveal .progress {display:none}
+.headline.victory {color:var(--yellow);letter-spacing:-.035em}
+#table[data-winner="you"] #count,#table[data-winner="opponent"] #op-count {color:var(--yellow);text-shadow:0 0 15px #ffc341ad}
+.final-number {overflow-wrap:anywhere;font:900 18px/1.2 Arial;color:white}
+#table[data-winner] .field-note {overflow-wrap:anywhere}
+.account-nav {display:flex;gap:9px;margin:15px 0 18px}
+.account-nav button,#copy-code {flex:1;gap:4px;background:#3a2b67;border-radius:10px;padding:10px 3px;border:1px solid #796ac2;color:#fff;font-size:14px}
+.account-nav button:last-child {flex:1.45}
+.account-nav .icon {color:var(--sky);width:1.15em}
+.code-output {background:#171333;border-radius:12px;border:1px solid #7359b9;margin:13px 0;padding:12px}
+#secret {display:block;color:var(--yellow);font:bold clamp(16px,3.9vw,19px)/1.5 monospace;user-select:all;text-align:center;overflow-wrap:anywhere;white-space:pre-wrap}
+#copy-code {width:100%;margin-top:10px}
+#copy-status {color:var(--sky);font-size:13px}
+#body .confirm {display:flex;gap:10px;align-items:center;font-size:14px;margin-top:14px}
+#body .confirm input {flex:none;width:20px;height:20px;margin:0}
+#body .match-row {border-bottom:1px solid #7361a3aa;padding:10px 0}
+.match-row div {display:flex;align-items:baseline;gap:9px}
+.match-row div:last-child {justify-content:space-between;font-size:14px}
+.match-row .plus {color:var(--sky)}
+.match-row .minus {color:#ff9fd6}
+@media(max-width:680px) {
+  #reveal section {padding:22px 9px 26px;border-radius:19px}
+  #reveal .digits {font-size:min(41px,calc(142cqi / var(--length)))}
+  #reveal .digits.wrap {font-size:min(30px,calc(142cqi / var(--length)))}
+  .headline.victory {font-size:4.55vw;gap:3px}
+  .headline.victory .icon {display:none}
+  .final-number {font-size:13px}
+  .account-nav button {font-size:12px}
+  .account-nav button:last-child {flex:1.33}
+}
+@media(max-height:440px) {
+  #reveal section {padding-block:12px}
+  #reveal h2 {font-size:20px;margin:3px 0}
+  #reveal .digits,#reveal .digits.wrap {font-size:25px}
+  #reveal .explain {margin:4px auto}
+  #reveal .verdict {font-size:16px}
+}
+
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <h1 aria-label="ドパ素数大富豪"><span class="logoicon"><i data-icon="bolt"></i></span><em>ドパ</em>素数大富豪</h1>
+    <nav class="modes" aria-label="対戦モード">
+      <button id="practice" aria-pressed="true"><i data-icon="game"></i>CPU練習</button>
+      <button id="rank" aria-pressed="false"><i data-icon="cup"></i>レート戦 <b id="rate"></b></button>
+    </nav>
+    <div class="settings">
+      <button id="detox" aria-pressed="false"><i data-icon="leaf"></i>デトックス<span>モード</span><b class="switch"></b></button>
+      <button id="sound" class="round" aria-label="効果音" title="効果音"><i data-icon="mute"></i></button>
+      <button id="help" class="round" aria-label="遊び方" title="遊び方"><i data-icon="help"></i></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="table" aria-label="対戦卓">
+    <div class="sky"></div>
+    <div class="opponent">
+      <div class="op-info">
+        <div class="portrait"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjA4IDE2NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hlbGwiIHgxPSIwIiB5MT0iMCIgeDI9Ii4zNyIgeTI9IjEiPgogICA8c3RvcCBzdG9wLWNvbG9yPSJ3aGl0ZSIvPjxzdG9wIG9mZnNldD0iLjQyIiBzdG9wLWNvbG9yPSIjYzNjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iIzkzODVmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU1NDNkOCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJiYW5kIiB4MT0iMCIgeTE9IjAiIHgyPSIuNjUiIHkyPSIxIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmY2RmZiIvPjxzdG9wIG9mZnNldD0iLjI2IiBzdG9wLWNvbG9yPSIjZmY2NmYxIi8+PHN0b3Agb2Zmc2V0PSIuNzkiIHN0b3AtY29sb3I9IiNmZjI0N2IiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YzFjNzgiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2xhc3MiIHgxPSIuNCIgeTE9IjAiIHgyPSIuNTUiIHkyPSIxIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0iIzJlMjc2YSIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjMTAwYjMwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxNzU0Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmFjMCIvPjxzdG9wIG9mZnNldD0iLjMiIHN0b3AtY29sb3I9IiNmZmZiMzkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkwMDAiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMTJRMi0yIDEwIDAgMiAxIDAgMTItMiAyLTEwIDAtMi0yIDAtMTJaIiBmaWxsPSIjZmZmNzgzIi8+CiAgPHBhdGggaWQ9ImZsYXNoIiBkPSJNLTUtMTRIOUwxLTNIMTBMLTcgMTYtMyAzSC0xMFoiLz4KIDwvZGVmcz4KIDx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOSA0Nikgc2NhbGUoMS4xKSIvPgogPHVzZSBocmVmPSIjc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5IDYzKSBzY2FsZSguNDgpIi8+CiA8dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTg4IDY2KSBzY2FsZSguNykiLz4KIDx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzYgMTgpIHNjYWxlKC42KSIvPgogPGcgc3Ryb2tlPSIjMTAwODJkIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTggOTkgODApIj4KICA8cGF0aCBmaWxsPSIjMzkzMDk0IiBkPSJNNTIgMTUyUTU4IDExNCAxMDEgMTEwUTE0NSAxMTQgMTUxIDE1NFoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI3NoZWxsKSIgZD0iTTczIDE1NlYxMjlIMTI4VjE1NiIvPgogIDxwYXRoIGZpbGw9IiMyMTE0NDUiIGQ9Ik03OCAxMzBMMTAwIDE1NiAxMjcgMTMwIi8+CiAgPHBhdGggZD0iTTE0MyAzMlExMDMgMSA2NSAzMiIgc3Ryb2tlLXdpZHRoPSIxNCIvPgogIDxwYXRoIGQ9Ik0xNDMgMzJRMTAzIDEgNjUgMzIiIHN0cm9rZT0idXJsKCNiYW5kKSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZmlsbD0idXJsKCNzaGVsbCkiIGQ9Ik00MCA3M0w0NSAxNVE0NiA2IDU1IDExTDg5IDM0UTExMCAzMCAxMjMgMzVMMTU5IDE1UTE2OSA5IDE2OCAyMkwxNjYgNzhaIi8+CiAgPHBhdGggZmlsbD0idXJsKCNiYW5kKSIgc3Ryb2tlLXdpZHRoPSIzLjUiIGQ9Ik01NCA1Nkw1NCAyNCA3OSA0MlpNMTM0IDQ1TDE1OSAyNyAxNTYgNTVaIi8+CiAgPHJlY3QgeD0iMjkiIHk9IjY0IiB3aWR0aD0iMzciIGhlaWdodD0iNTUiIHJ4PSIxNiIgZmlsbD0idXJsKCNiYW5kKSIvPgogIDxyZWN0IHg9IjE0OSIgeT0iNjUiIHdpZHRoPSIzNCIgaGVpZ2h0PSI1MiIgcng9IjE2IiBmaWxsPSJ1cmwoI2JhbmQpIi8+CiAgPHBhdGggZmlsbD0idXJsKCNzaGVsbCkiIGQ9Ik00NyA2M1E1NiAzNCA5OSAzM1ExNDggMzAgMTYzIDYyUTE3NSA4NiAxNjEgMTExUTE0NyAxMzIgMTA2IDEzNFE2NSAxMzQgNDggMTE2UTI4IDkzIDQ3IDYzWiIvPgogIDxwYXRoIGQ9Ik01OSA1NVE4MCAzNSAxMTYgNDEiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxwYXRoIGZpbGw9InVybCgjZ2xhc3MpIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik01NiA4NFE1NyA1NiAxMTEgNTZRMTY1IDU1IDE2MyA4OFExNjQgMTE4IDExMiAxMjBRNTMgMTIxIDU2IDg0WiIvPgogIDxwYXRoIGQ9Ik03MCA3MVE5NSA1OCAxNDAgNjYiIHN0cm9rZT0iIzVjNTFhZiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTgxIDc5TDk0IDg3IDgwIDkzTTE0NCA3OUwxMzEgODcgMTQzIDkzIiBzdHJva2U9IiM1OWZmZjEiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik0xMDIgOThRMTEzIDExMiAxMjQgOTgiIHN0cm9rZT0iIzVhZmZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPHBhdGggZD0iTTcyIDk4TDcxIDEwMk03OSA5OUw3OCAxMDNNMTQ3IDk4TDE0NiAxMDJNMTU0IDk4TDE1MyAxMDIiIHN0cm9rZT0iI2ZmNTdiZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZmlsbD0idXJsKCNiYW5kKSIgZD0iTTQ0IDYyUTU0IDYxIDU1IDc0VjEwNlE1MyAxMTkgNDEgMTE3TDM0IDExNlEyNCAxMTMgMjQgOTJRMjQgNjggMzQgNjVaIi8+CiAgPHBhdGggZD0iTTM0IDc2TDMzIDk4IiBzdHJva2U9IiNmZmJiZmYiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGQ9Ik00MyAxMTFRNDMgMTM1IDgyIDEyNyIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgPHJlY3QgeD0iNzMiIHk9IjExOSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjE1IiByeD0iNyIgZmlsbD0iI2ZjNTFiOSIvPgogIDx1c2UgaHJlZj0iI2ZsYXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTAgNDIpIHNjYWxlKDEuMjIpIiBmaWxsPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8ZyBmaWxsPSJ1cmwoI3NoZWxsKSIgc3Ryb2tlLXdpZHRoPSI0Ij4KICAgPHBhdGggZD0iTTQwIDE1MEMzMSAxNTEgMjYgMTQ1IDMwIDEzN1EzNiAxMjUgNTIgMTI4UTY3IDEzMCA2NiAxNDVRNjQgMTUzIDU2IDE1M1E1MyAxNTYgNDUgMTUzWiIvPgogICA8cGF0aCBkPSJNMTQxIDE1MVExMzMgMTQ2IDEzOSAxMzVRMTQ4IDEyMyAxNjYgMTMzUTE3NyAxNDMgMTcxIDE1MFExNjQgMTU1IDE1OSAxNTJRMTUwIDE1NyAxNDEgMTUxWiIvPgogIDwvZz4KICA8cGF0aCBkPSJNNDIgMTUxTDQzIDE0NE01MyAxNTNMNTQgMTQ2TTE1MCAxNTNMMTUwIDE0NU0xNjEgMTUzTDE2MCAxNDUiIHN0cm9rZS13aWR0aD0iMyIvPgogPC9nPgogPHVzZSBocmVmPSIjZmxhc2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4MyA0Mikgcm90YXRlKDEzKSBzY2FsZSgxLjAzKSIgc3Ryb2tlPSIjZmY5NTJjIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0idXJsKCNnb2xkKSIvPgo8L3N2Zz4K" alt=""></div>
+        <div class="identity">
+          <div class="nameplate"><span class="badge" id="op-type">CPU</span><button id="cpu" title="対戦相手を選ぶ"><b id="op-name">バランス</b><i data-icon="down"></i></button></div>
+          <div class="count"><strong id="op-count"></strong> 枚 <small id="op-rating"></small></div>
+        </div>
+      </div>
+      <div id="backs" aria-hidden="true"></div>
+      <div class="next">
+        <div class="next-head"><b>NEXT</b><span>山札 <strong id="deck-count"></strong>枚</span></div>
+        <div id="next"></div>
+      </div>
+    </div>
+    <div class="arena">
+      <div class="rail">
+        <div class="turn-info"><span id="turn"></span><b id="timer"></b></div>
+        <button id="history"><i data-icon="history"></i>履歴</button>
+      </div>
+      <div id="field" aria-live="polite"></div>
+      <div class="rail end"><button id="restart"><i data-icon="reset"></i><span>やり直す</span></button></div>
+    </div>
+    <div id="tray">
+      <div id="selection"></div>
+      <div class="preview" id="preview" aria-live="polite"></div>
+      <button id="clear" title="選択をすべて戻す" aria-label="選択をすべて戻す" hidden><i data-icon="x"></i></button>
+    </div>
+    <div class="player">
+      <div class="player-head">
+        <div class="you"><i data-icon="user"></i><span id="my-name">あなた</span><div class="count"><strong id="count"></strong> 枚</div><small id="position"></small></div>
+        <button id="meter" title="ドパゲージの説明"><i data-icon="bolt"></i>ドパゲージ<span id="bars"></span><b id="power"></b><small>/7</small></button>
+      </div>
+      <div id="hand" aria-label="手札"></div>
+      <div class="actions">
+        <button id="draw"><i data-icon="draw"></i>ドロー</button>
+        <button id="pass">パス<i data-icon="pass"></i></button>
+        <button id="max"><span class="max-ink"><i data-icon="bolt"></i>ドパチャレンジ <em>MAX</em></span></button>
+        <button id="play"><span>出す</span><i data-icon="go"></i></button>
+      </div>
+    </div>
+  </section>
+  <section class="assist" aria-label="アシスト">
+    <div class="assist-block" id="split-area">
+      <h2><i data-icon="branch"></i>分け切り</h2><div id="split" class="suggestions"></div>
+    </div>
+    <div class="assist-block">
+      <h2><i data-icon="flame"></i>大きい素数</h2><div id="big" class="suggestions"></div>
+    </div>
+  </section>
+  <footer><span id="status"></span><span>0枚で<b>あがり</b>　27枚で<b>ドパミネーション</b></span></footer>
+</main>
+<div id="reveal" hidden role="status" aria-live="polite"></div>
+<div id="flash" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+<dialog id="modal">
+  <div class="modal-head"><h2 id="heading"></h2><button id="close" class="round" aria-label="閉じる"><i data-icon="x"></i></button></div>
+  <div id="body"></div>
+  <div id="foot"></div>
+</dialog>
+<script type="module">
+const __dopaModules = Object.create(null);
+__dopaModules["hnp.mjs"] = (() => {
+// HNP shuffles physical cards. The bonus aces participate in the number only.
+function tokensFor(cards, assigned, bonus) {
+  let x = 0;
+  const tokens = cards.map(card => ({
+    card,
+    text: String(card.rank || assigned[x++]),
+  }));
+  for (let i = 0; i < bonus; ++i) tokens.push({card: null, text: '1'});
+  return tokens;
+}
+
+function* substitutions(cards) {
+  const jokers = cards.filter(card => !card.rank).length;
+  if (!jokers) {
+    // A non-MAX challenge is permitted even when divisible by 3.
+    yield [];
+    return;
+  }
+  const sum = cards.reduce((total, card) => total + card.rank, 0);
+  for (let i = 0; i <= 13; ++i) {
+    if (jokers === 1) {
+      if ((sum + i) % 3) yield [i];
+    } else {
+      // After shuffling, X=2,3 and X=3,2 represent the same choice.
+      for (let j = i; j <= 13; ++j) {
+        if ((sum + i + j) % 3) yield [i, j];
+      }
+    }
+  }
+}
+
+function canBeat(cards, assigned, bonus, field) {
+  if (!field) return true;
+  const texts = tokensFor(cards, assigned, bonus).map(t => t.text);
+  // The maximum concatenation is enough for a feasibility check.
+  texts.sort((a, b) => (a + b === b + a ? 0 : a + b > b + a ? -1 : 1));
+  const max = texts.join('');
+  return max.length !== field.number.length
+    ? max.length > field.number.length
+    : max > field.number;
+}
+
+function canChallenge(cards, bonus, field) {
+  for (const values of substitutions(cards)) {
+    if (canBeat(cards, values, bonus, field)) return true;
+  }
+  return false;
+}
+
+// Rejection sampling allows more than 2^53 distinct orders in a large hand.
+function randomBelow(size, rng) {
+  if (size === 1n) return 0n;
+  const bits = (size - 1n).toString(2).length;
+  for (let round = 0; ; ++round) {
+    let pick = 0n;
+    for (let n = bits; n > 0; n -= 32) {
+      const k = Math.min(32, n);
+      pick = (pick << BigInt(k)) + BigInt(Math.floor(rng() * 2 ** k));
+    }
+    // Reflection preserves the uniform distribution. It also makes a
+    // constant RNG supplied by a test succeed on the second draw at latest.
+    if (round % 2) pick = (1n << BigInt(bits)) - 1n - pick;
+    if (pick < size) return pick;
+  }
+}
+
+const factorial = [1n];
+for (let i = 1; i <= 28; ++i) factorial.push(factorial[i - 1] * BigInt(i));
+const safeLast = token => '1379'.includes(token.text.at(-1));
+
+// Count the completions of each prefix, then unrank a uniformly chosen
+// physical permutation. Only prefixes tied with the field need recursion.
+function legalOrders(tokens, fieldNumber = '') {
+  const digits = tokens.reduce((n, t) => n + t.text.length, 0);
+  const memo = new Map();
+  let preferSafe = true;
+
+  function count(pool, prefix) {
+    const target = fieldNumber.slice(0, prefix.length);
+    const cmp = digits - fieldNumber.length || (prefix === target ? 0 : prefix > target ? 1 : -1);
+    if (cmp < 0) return 0n;
+    if (pool.length === 0) return cmp > 0 ? 1n : 0n;
+    if (cmp > 0 && prefix.length) {
+      if (!preferSafe) return factorial[pool.length];
+      return BigInt(pool.filter(safeLast).length) * factorial[pool.length - 1];
+    }
+    // Identical suffix multisets share a count even if they contain
+    // different copies of the same physical rank.
+    const key = pool.map(t => t.text).sort().join(',');
+    if (memo.has(key)) return memo.get(key);
+    let total = 0n;
+    for (const branch of branches(pool, prefix)) total += branch.size;
+    memo.set(key, total);
+    return total;
+  }
+
+  function* branches(pool, prefix) {
+    for (const token of pool) {
+      if (!prefix && token.text === '0') continue;
+      if (pool.length === 1 && preferSafe && !safeLast(token)) continue;
+      const rest = pool.filter(t => t !== token);
+      const text = prefix + token.text;
+      const size = count(rest, text);
+      if (size) yield {token, rest, text, size};
+    }
+  }
+
+  let size = count(tokens, '');
+  if (!size) {
+    preferSafe = false;
+    memo.clear();
+    size = count(tokens, '');
+  }
+  function at(index) {
+    if (index < 0n || index >= size) throw new RangeError('並びの番号が範囲外です。');
+    const ordered = [];
+    let pool = tokens;
+    let prefix = '';
+    while (pool.length) {
+      for (const branch of branches(pool, prefix)) {
+        if (index < branch.size) {
+          ordered.push(branch.token);
+          pool = branch.rest;
+          prefix = branch.text;
+          break;
+        }
+        index -= branch.size;
+      }
+    }
+    return ordered;
+  }
+  return {size, at};
+}
+
+function challenge(cards, bonus, field, limit, isPrime, rng) {
+  const choices = [...substitutions(cards)].filter(a => canBeat(cards, a, bonus, field));
+  let best = null;
+  const trials = [];
+  while (trials.length < limit && choices.length) {
+    const index = Number(randomBelow(BigInt(choices.length), rng));
+    const [assigned] = choices.splice(index, 1);
+    const orders = legalOrders(tokensFor(cards, assigned, bonus), field?.number);
+    const order = orders.at(randomBelow(orders.size, rng));
+    const number = order.map(t => t.text).join('');
+    const prime = isPrime(BigInt(number));
+    trials.push({number, prime});
+    if (!best || (prime && !best.prime) ||
+        (prime === best.prime && BigInt(number) > BigInt(best.number))) {
+      best = {
+        number, prime,
+        cards: order.filter(t => t.card).map(t => t.card),
+        assigned: order.filter(t => t.card?.rank === 0).map(t => Number(t.text)),
+        bonusIndices: order.flatMap((t, i) => t.card ? [] : [i]),
+      };
+    }
+  }
+  return {...best, attempts: trials.length, trials};
+}
+
+return {canChallenge: canChallenge, legalOrders: legalOrders, challenge: challenge};
+})();
+__dopaModules["engine.mjs"] = (() => {
+const {canChallenge, challenge} = __dopaModules["hnp.mjs"];
+
+
+// The largest three-card number is KKK. Exact lookup keeps the assist fast.
+const composite = new Uint8Array(131314);
+composite[0] = composite[1] = 1;
+for (let p = 2; p * p < composite.length; ++p) {
+  if (!composite[p]) {
+    for (let i = p * p; i < composite.length; i += p) composite[i] = 1;
+  }
+}
+
+// Miller–Rabin as a game rule. The first 12 prime bases suffice below
+// 2^64. Larger challenges use 24 bases and yield a probable-prime result.
+const bases = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n,
+  41n, 43n, 47n, 53n, 59n, 61n, 67n, 71n, 73n, 79n, 83n, 89n];
+
+function isPrime(value) {
+  const n = BigInt(value);
+  if (n < 2n) return false;
+  if (n < composite.length) return !composite[Number(n)];
+  for (const p of bases) if (n % p === 0n) return false;
+  let d = n - 1n, s = 0;
+  while ((d & 1n) === 0n) {
+    d >>= 1n;
+    ++s;
+  }
+  const rounds = n < 2n ** 64n ? 12 : bases.length;
+  for (let i = 0; i < rounds; ++i) {
+    let x = 1n, a = bases[i];
+    for (let k = d; k; k >>= 1n) {
+      if (k & 1n) x = x * a % n;
+      a = a * a % n;
+    }
+    if (x === 1n || x === n - 1n) continue;
+    for (let r = 1; r < s && x !== n - 1n; ++r) x = x * x % n;
+    if (x !== n - 1n) return false;
+  }
+  return true;
+}
+
+function makeDeck() {
+  return Array.from({length: 54}, (_, id) => ({
+    id, rank: id < 52 ? id % 13 + 1 : 0, suit: 'SHDCX'[Math.floor(id / 13)],
+  }));
+}
+
+function sortHand(cards) {
+  return cards.sort((a, b) => (a.rank || 14) - (b.rank || 14) || a.id - b.id);
+}
+
+function createGame(rng = Math.random) {
+  const deck = makeDeck();
+  for (let i = deck.length - 1; i > 0; --i) {
+    const j = Math.floor(rng() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return {
+    hands: [sortHand(deck.splice(0, 11)), sortHand(deck.splice(0, 11))],
+    deck, reserve: [], field: null, turn: Math.floor(rng() * 2), turnNo: 1,
+    drawn: false, failures: [0, 0], winner: null, last: null,
+  };
+}
+
+function gauge(opponentCount, ownFailures) {
+  const distance = Math.min(opponentCount, 27 - opponentCount);
+  const pressure = Number(distance <= 9) + Number(distance <= 6) + Number(distance <= 3);
+  return Math.min(7, 1 + ownFailures + pressure);
+}
+
+function resolveSmall(ranks) {
+  if (ranks.length === 1 && ranks[0] === 0) {
+    return {kind: 'joker', number: '∞', assigned: []};
+  }
+  if (ranks.length === 2 && ranks[0] === 5 && ranks[1] === 7) {
+    return {kind: 'cut', number: '57', assigned: []};
+  }
+  let prime = 0, max = 0, assigned = [];
+  const values = [];
+  function visit(i, number) {
+    if (i === ranks.length) {
+      if (!composite[number] && number > prime) {
+        prime = number;
+        assigned = values.slice();
+      } else if (!prime && number > max) {
+        max = number;
+        assigned = values.slice();
+      }
+      return;
+    }
+    const rank = ranks[i];
+    if (rank) {
+      visit(i + 1, number * (rank < 10 ? 10 : 100) + rank);
+    } else {
+      for (let x = i === 0 ? 1 : 0; x <= 13; ++x) {
+        values.push(x);
+        visit(i + 1, number * (x < 10 ? 10 : 100) + x);
+        values.pop();
+      }
+    }
+  }
+  visit(0, 0);
+  return {kind: prime ? 'prime' : 'penalty', number: String(prime || max), assigned};
+}
+
+const smallCache = new Map();
+function evaluateSmall(ranks) {
+  if (ranks.length < 1 || ranks.length > 3) throw new Error('1〜3枚の札を指定してください。');
+  const key = ranks.join(',');
+  if (!smallCache.has(key)) {
+    const result = resolveSmall(ranks);
+    Object.freeze(result.assigned);
+    smallCache.set(key, Object.freeze(result));
+  }
+  return smallCache.get(key);
+}
+
+function alternativeFor(cards) {
+  let best = null;
+  function visit(order, remaining) {
+    if (!remaining.length) {
+      const {kind, number, assigned} = evaluateSmall(order.map(c => c.rank));
+      if (kind === 'prime' && (!best || Number(number) > Number(best.number))) {
+        best = {ids: order.map(c => c.id), number, assigned};
+      }
+      return;
+    }
+    for (const card of remaining) {
+      visit([...order, card], remaining.filter(c => c !== card));
+    }
+  }
+  visit([], cards);
+  return best;
+}
+
+function bonusAces(cards) {
+  if (cards.some(card => !card.rank)) return 0;
+  const sum = cards.reduce((n, card) => n + card.rank, 0);
+  if (sum % 3 && !cards.every(card => [2, 4, 5, 6, 8, 10, 12].includes(card.rank))) return 0;
+  return (sum + 1) % 3 === 0 ? 2 : 1;
+}
+
+function preview(cards, handSize, field = null) {
+  const out = {
+    legal: false, reason: '', kind: 'empty', number: '', assigned: [],
+    bonus: 0, alternative: null,
+  };
+  if (!cards.length) return {...out, reason: '札を選んでください。'};
+  const n = cards.length;
+  if (n > handSize || new Set(cards.map(c => c.id)).size !== n) {
+    return {...out, reason: '手札の選択を確認してください。'};
+  }
+  if (n <= 3) {
+    Object.assign(out, evaluateSmall(cards.map(c => c.rank)));
+    if (out.kind === 'penalty') out.alternative = alternativeFor(cards);
+  } else {
+    out.kind = n === handSize ? 'max' : 'challenge';
+    if (out.kind === 'max') out.bonus = bonusAces(cards);
+  }
+  if (field && field.cards.length !== n) {
+    out.reason = '場と同じ' + field.cards.length + '枚で出してください。';
+  } else if (n >= 4 && !canChallenge(cards, out.bonus, field)) {
+    out.reason = '場より大きくなる並びがありません。';
+  } else if (n <= 3 && field && out.kind !== 'joker' && BigInt(out.number) <= BigInt(field.number)) {
+    out.reason = '場より大きい数を出してください。';
+  } else {
+    out.legal = true;
+  }
+  return out;
+}
+
+function clearField(game) {
+  game.deck.push(...game.reserve);
+  game.reserve = [];
+  game.field = null;
+}
+
+function draw(game, event, count) {
+  const hand = game.hands[event.player];
+  for (let i = 0; i < count && game.deck.length; ++i) {
+    const card = game.deck.shift();
+    event.draws.push(card);
+    hand.push(card);
+    if (hand.length === 27) {
+      game.winner = event.player;
+      break;
+    }
+  }
+  sortHand(hand);
+}
+
+function play(game, ids, event, rng) {
+  const player = event.player;
+  const hand = game.hands[player];
+  if (!Array.isArray(ids) || !ids.length || ids.length > hand.length) {
+    throw new Error('出す札を選んでください。');
+  }
+  const cards = ids.map(id => hand.find(card => card.id === id));
+  if (cards.includes(undefined)) throw new Error('手札にない札が含まれています。');
+  const result = preview(cards, hand.length, game.field);
+  if (!result.legal) throw new Error(result.reason);
+  event.max = result.kind === 'max';
+  event.bonus = result.bonus;
+  if (cards.length >= 4) {
+    const limit = gauge(game.hands[1 - player].length, game.failures[player]);
+    const {prime, ...outcome} = challenge(cards, result.bonus, game.field, limit, isPrime, rng);
+    Object.assign(event, outcome);
+    game.failures[player] = prime ? 0 : game.failures[player] + 1;
+    if (!prime) event.type = 'penalty';
+  } else {
+    event.cards = cards;
+    event.number = result.number;
+    event.assigned = result.assigned;
+    if (result.kind !== 'prime') event.type = result.kind;
+  }
+
+  if (event.type === 'penalty') {
+    // Draw before returning the old field to the bottom of the deck.
+    draw(game, event, Math.min(cards.length, 3));
+    clearField(game);
+    return;
+  }
+  game.hands[player] = hand.filter(c => !ids.includes(c.id));
+  game.reserve.push(...event.cards);
+  if (event.type === 'cut' || event.type === 'joker') {
+    clearField(game);
+  } else {
+    game.field = {cards: event.cards, number: event.number, assigned: event.assigned};
+  }
+  if (!game.hands[player].length) game.winner = player;
+}
+
+function applyAction(game, action, rng = Math.random) {
+  if (game.winner !== null) throw new Error('対局は終了しています。');
+  const event = {
+    type: action?.type, player: game.turn, cards: [], number: '', assigned: [],
+    draws: [], max: false, bonus: 0, bonusIndices: [], attempts: 0,
+  };
+  switch (event.type) {
+    case 'draw':
+      if (game.drawn) throw new Error('この手番ではすでにドローしました。');
+      if (!game.deck.length) throw new Error('山札がありません。');
+      draw(game, event, 1);
+      game.drawn = true;
+      break;
+    case 'pass':
+      clearField(game);
+      break;
+    case 'play':
+      play(game, action.ids, event, rng);
+      break;
+    default:
+      throw new Error('操作が正しくありません。');
+  }
+  if (event.type !== 'draw' && game.winner === null) {
+    if (event.type !== 'cut' && event.type !== 'joker') game.turn = 1 - game.turn;
+    game.turnNo++;
+    game.drawn = false;
+  }
+  game.last = event;
+  return event;
+}
+
+return {isPrime: isPrime, makeDeck: makeDeck, createGame: createGame, gauge: gauge, evaluateSmall: evaluateSmall, preview: preview, applyAction: applyAction};
+})();
+__dopaModules["gold.mjs"] = (() => {
+const {gauge, preview} = __dopaModules["engine.mjs"];
+
+
+// A turn is evaluated from scratch. No saved plan can override the current field or draw.
+const play = ids => ({type: 'play', ids});
+const draw = () => ({type: 'draw'});
+const pass = () => ({type: 'pass'});
+const power = Array.from({length: 14}, (_, r) => 5 ** r);
+const limit = 1800;
+const cut = m => m.kind === 'joker' || m.kind === 'cut';
+const beats = (m, field) => !field || (m.ranks.length === field.cards.length &&
+  (m.kind === 'joker' || Number(m.number) > Number(field.number)));
+
+// Heuristics for holding the lead. They are not win probabilities. No composites are legal.
+function control(m) {
+  if (cut(m)) return 110;
+  const x = Number(m.number);
+  if (m.ranks.length === 1) return x === 13 ? 86 : x === 11 ? 60 : x * 4;
+  if (m.ranks.length === 2) return x === 1213 ? 100 : x > 1000 ? 82 :
+    x >= 800 ? 62 : x >= 400 ? 48 : x > 100 ? 33 : x / 5;
+  return x === 131311 ? 100 : x >= 131213 ? 95 : x >= 131011 ? 87 :
+    x >= 100000 ? 76 : x >= 70000 ? 62 : x >= 40000 ? 52 :
+      x >= 10000 ? 36 : x >= 5000 ? 25 : x >= 1000 ? 16 : 8;
+}
+
+// Giving the rival a reply of this width might enable either kind of finish.
+function danger(m, rival, deck) {
+  if (cut(m)) return 0;
+  const width = m.ranks.length;
+  const exact = control(m) === 100;
+  if (rival === width || (deck > 0 && rival + 1 === width)) {
+    return exact ? 0 : (rival === width ? 78 : 55);
+  }
+  const need = 27 - rival;
+  if (deck >= need && need <= width + 1) {
+    // No one-card penalty can beat K. A higher composite can still beat QK or KKJ.
+    if (width === 1 && m.number === '13' && need > 1) return 0;
+    return exact ? 190 : 230;
+  }
+  return 0;
+}
+
+function plan(hand, field, rival, deck, analyse) {
+  const n = hand.length;
+  const a = analyse(hand, null);
+  const counts = new Uint8Array(14);
+  let code = 0;
+  for (const c of hand) {
+    counts[c.rank]++;
+    code += power[c.rank];
+  }
+  const parts = new Map();
+  for (const m of a.moves) if (!parts.has(m.code)) parts.set(m.code, m);
+  const x = parts.get(power[0]), gc = parts.get(power[5] + power[7]);
+  const moves = [...parts.values()];
+  const tails = new Set();
+  let maxTail = 3, win;
+
+  // A tail consists of zero or more field-clearing moves and a one-to-three-card finish.
+  for (let i = 0; i <= counts[0]; ++i) {
+    for (let j = 0; j <= Math.min(counts[5], counts[7]); ++j) {
+      const extra = i + j * (power[5] + power[7]);
+      maxTail = Math.max(maxTail, i + 2*j + 3);
+      for (const m of moves) {
+        if (i || j) {
+          let ok = true;
+          for (let p = 0; p < m.ranks.length; p++) {
+            const r = m.ranks[p];
+            const used = r === 0 ? i : r === 5 || r === 7 ? j : 0;
+            if (m.offsets[p] + used >= counts[r]) { ok = false; break; }
+          }
+          if (!ok) continue;
+        }
+        const tail = extra + m.code;
+        tails.add(tail);
+        if (tail === code) {
+          if (!extra && beats(m, field)) win = m;
+          else if (i && beats(x, field)) win ??= x;
+          else if (j && beats(gc, field)) win ??= gc;
+        }
+      }
+    }
+  }
+  if (win) return {action: play(a.ids(win)), won: true, score: Infinity};
+
+  const legal = moves.filter(m => beats(m, field));
+  let best, score = -Infinity;
+  function offer(m, value) {
+    const adjusted = value - danger(m, rival, deck);
+    if (adjusted > score) {
+      score = adjusted;
+      best = m;
+    }
+  }
+
+  // Gold searches backwards: reserve a strong final rally play, then find cheaper
+  // moves of the same width. The smallest such move is the one played now.
+  for (const width of [3,2,1]) {
+    if (field && field.cards.length !== width || n - maxTail > width * 4) continue;
+    const pool = legal.filter(m => m.kind === 'prime' && m.ranks.length === width);
+    let checked = 0;
+    function visit(start, remaining, size, depth, trump, supporting) {
+      for (let i = start; i < pool.length; ++i) {
+        if (++checked > limit) return;
+        const m = pool[i];
+        let fits = true;
+        for (let j = 0; j < width; ++j) {
+          if (counts[m.ranks[j]] <= m.offsets[j]) { fits = false; break; }
+        }
+        if (!fits) continue;
+        const rest = remaining - m.code;
+        const strength = control(m);
+        const high = depth === 0 ? strength : trump;
+        if (tails.has(rest)) {
+          offer(m, 140 - depth * 27 + high * 0.68 + supporting + strength * 0.1);
+        }
+        if (size > width * 2 && depth < 3) {
+          for (const r of m.ranks) counts[r]--;
+          let next = i + 1;
+          while (pool[next]?.number === m.number) ++next;
+          visit(next, rest, size - width, depth + 1, high, supporting + (depth ? strength * 0.11 : 0));
+          for (const r of m.ranks) counts[r]++;
+          if (checked > limit) return;
+        }
+      }
+    }
+    visit(0, code, n, 0, 0, 0);
+  }
+
+  // If this field cannot start a full rally, look for a useful way to take control.
+  const split = a.solve() !== null;
+  for (const m of legal) {
+    const width = m.ranks.length;
+    const complete = split && a.after(m);
+    const residual = tails.has(code - m.code);
+    offer(m, 12 * width + control(m) * 0.55 + (complete ? 30 : 0)
+      + (residual ? 38 : 0) - (m.ranks.includes(0) ? 7 : 0));
+  }
+  return {action: best ? play(a.ids(best)) : null, score, split};
+}
+
+function goldAction(view, analyse, longReply) {
+  const {hand, field, opponentCount: rival, deckCount: deck, drawn, next = [], failures = 0} = view;
+  const n = hand.length;
+  const canDraw = !drawn && deck > 0;
+  const need = 27 - n;
+  const all = () => play(hand.map(c => c.id));
+  const canMax = n >= 4 && (!field || field.cards.length === n && preview(hand,n,field).legal);
+  if (canDraw && n === 26) return draw();
+  if (need <= 3 && deck >= need) {
+    if (canMax) return all();
+    if (!field || field.cards.length <= 3) {
+      const a = analyse(hand, field);
+      const hit = a.miss(need);
+      if (hit) return play(a.ids(hit));
+    }
+  }
+  if (canDraw && need <= 4 && deck >= need) return draw();
+  if (field && field.cards.length >= 4) {
+    if (canMax) return all();
+    if (canDraw && (n < field.cards.length || n >= 13 || next[0]?.rank === 0)) return draw();
+    return longReply(hand, field, n >= 13) || (canDraw ? draw() : pass());
+  }
+  if (n <= 12) {
+    const now = plan(hand, field, rival, deck, analyse);
+    if (now.won) return now.action;
+    if (canDraw && next.length && n < 12) {
+      const later = plan([...hand, next[0]], field, rival, deck - 1, analyse);
+      if (later.won || later.score > now.score + 15) return draw();
+    }
+    if (rival === 26 && deck) {
+      if (canDraw && (n === 3 || (canMax && next[0]?.rank === 0))) return draw();
+      if (canMax) return all();
+    }
+    const boost = hand.some(c => c.rank === 0) ? gauge(rival, failures) : 1;
+    if (canMax && (now.score < 0 || (rival < 23 &&
+        ((!now.split && n > 6) || (boost >= 4 && now.score < 145))))) {
+      return canDraw && n >= 10 ? draw() : all();
+    }
+    if (now.action) return now.action;
+    if (canDraw) return draw();
+    if (n < 10) return pass();
+  }
+
+  if (canMax && rival === 26 && deck && !(canDraw && next[0]?.rank === 0)) return all();
+  if (canDraw) return draw();
+  if (canMax && rival < 23) return all();
+  const a = analyse(hand, field);
+  if (rival >= 23 && deck >= 27 - rival) {
+    const safe = a.moves.find(m => !cut(m) && danger(m, rival, deck) === 0);
+    if (safe) return play(a.ids(safe));
+    const reset = a.moves.find(cut);
+    if (reset && field) return play(a.ids(reset));
+  }
+  if (canMax) return all();
+  const miss = a.miss(field?.cards.length ?? 1);
+  if (miss && deck > 0 && rival >= 4 && rival < 23) return play(a.ids(miss));
+  return a.moves.length ? play(a.ids(a.moves[0])) : pass();
+}
+
+return {goldAction: goldAction};
+})();
+__dopaModules["assist.mjs"] = (() => {
+const {evaluateSmall, gauge, preview} = __dopaModules["engine.mjs"];
+
+const {goldAction} = __dopaModules["gold.mjs"];
+
+
+const CPU_NAMES = Object.freeze({
+  max: 'MAX好き', balanced: 'バランス', strategic: '戦略派', gold: 'ドパゴールド',
+});
+
+// At most four copies per rank. One base-5 digit per rank fits in a JS safe integer.
+const powers = Array.from({ length: 14 }, (_, i) => 5 ** i);
+const solo = new Set([0, 2, 3, 5, 7, 11, 13]);
+const endings = new Set([0, 1, 3, 7, 9, 11, 13]);
+const hard = [4, 6, 8, 10, 12]; // cannot go last, even as a single
+const strength = p => p.kind === 'joker' ? Infinity : Number(p.number);
+let catalogue;
+
+// All orders matter for a reply. Only the multiset matters for partitioning the rest.
+function makeCatalogue() {
+  const legal = [], misses = [], parts = new Map();
+  function visit(ranks, offsets, code) {
+    if (ranks.length) {
+      const move = { ...evaluateSmall(ranks), ranks, offsets, code };
+      if (move.kind === 'penalty') {
+        misses.push(move);
+      } else {
+        legal.push(move);
+        if (!parts.has(code) || strength(move) > strength(parts.get(code))) parts.set(code, move);
+      }
+    }
+    if (ranks.length === 3) return;
+    for (let r = 0; r < 14; r++) {
+      const offset = ranks.filter(x => x === r).length;
+      if (r === 0 && offset >= 2) continue;
+      visit([...ranks, r], [...offsets, offset], code + powers[r]);
+    }
+  }
+  visit([], [], 0);
+  legal.sort((a, b) => strength(b) - strength(a));
+  const priority = p => p.ranks.reduce((s, r) => s + (hard.includes(r) ? 8 : solo.has(r) ? 0 : 4), 0)
+    + p.ranks.length - (p.ranks.includes(0) ? 1 : 0);
+  return { legal, misses, parts: [...parts.values()].sort((a,b) => priority(b) - priority(a)) };
+}
+
+function fits(move, counts) {
+  for (let i = 0; i < move.ranks.length; ++i) {
+    if (counts[move.ranks[i]] <= move.offsets[i]) return false;
+  }
+  return true;
+}
+
+function fieldAllows(move, field) {
+  return !field || (move.ranks.length === field.cards.length && strength(move) > Number(field.number));
+}
+
+function analyse(hand, field) {
+  const cards = Array.from({ length: 14 }, () => []);
+  const counts = new Uint8Array(14);
+  let code = 0;
+  for (const card of hand) {
+    cards[card.rank].push(card.id);
+    counts[card.rank]++;
+    code += powers[card.rank];
+  }
+  const ids = move => move.ranks.map((r,i) => cards[r][move.offsets[i]]);
+  const table = catalogue ??= makeCatalogue();
+  const allowed = move => fieldAllows(move, field) && fits(move, counts);
+  const moves = !field || field.cards.length <= 3 ? table.legal.filter(allowed) : [];
+  let byRank;
+  const memo = new Map([[0, []]]);
+
+  function after(move, remaining = code) {
+    for (const r of move.ranks) counts[r]--;
+    const solution = solve(remaining - move.code);
+    for (const r of move.ranks) counts[r]++;
+    return solution;
+  }
+
+  function solve(remaining = code) {
+    if (memo.has(remaining)) return memo.get(remaining);
+    if (!byRank) {
+      byRank = Array.from({ length: 14 }, () => []);
+      for (const part of table.parts) {
+        if (fits(part, counts)) for (const r of new Set(part.ranks)) byRank[r].push(part);
+      }
+    }
+    let pivot = -1, hardCount = 0, terminalCount = 0;
+    for (let r = 0; r < 14; r++) {
+      if (!counts[r]) continue;
+      if (endings.has(r)) terminalCount += counts[r];
+      else if (!solo.has(r)) hardCount += counts[r];
+      if (!solo.has(r) && (pivot < 0 || byRank[r].length < byRank[pivot].length)) pivot = r;
+    }
+    let answer = null;
+    if (pivot < 0) {
+      answer = [];
+      for (let r = 0; r < 14; r++) {
+        for (let n = 0; n < counts[r]; n++) answer.push(r ? String(r) : '∞');
+      }
+    } else if (hardCount <= 2 * terminalCount) {
+      // Every decomposition must include one group containing this unplayable single.
+      for (const part of byRank[pivot]) {
+        if (!fits(part, counts)) continue;
+        const rest = after(part, remaining);
+        if (rest) {
+          answer = [part.number, ...rest];
+          break;
+        }
+      }
+    }
+    memo.set(remaining, answer);
+    return answer;
+  }
+  const miss = minimum => table.misses.find(m => m.ranks.length >= minimum && allowed(m));
+  return { moves, ids, solve, after, miss };
+}
+
+function suggestion(move, analysis) {
+  return {
+    ids: analysis.ids(move), number: move.number, assigned: [...move.assigned], kind: move.kind,
+  };
+}
+
+/** A partition certificate concerns the remaining cards only, not future control of the field. */
+function assists(hand, field = null) {
+  const analysis = analyse(hand, field);
+  const canSplit = analysis.solve() !== null;
+  const big = [], split = [];
+  for (const m of analysis.moves) {
+    if (m.kind !== 'prime' || big.some(s => s.number === m.number)) continue;
+    big.push(suggestion(m, analysis));
+    if (big.length === 3) break;
+  }
+  if (canSplit) {
+    const distinct = new Set(), candidates = [], otherOrders = [];
+    for (const m of analysis.moves) {
+      (distinct.has(m.code) ? otherOrders : candidates).push(m);
+      distinct.add(m.code);
+    }
+    // Lead with an immediate finish. Otherwise try shedding awkward cards and preserving X.
+    const order = m => (m.ranks.length === hand.length ? 100 : 0)
+      + 5 * m.ranks.length + 3 * m.ranks.filter(r => !solo.has(r)).length
+      + (m.kind === 'cut' ? 10 : 0) - (m.ranks.includes(0) ? 6 : 0);
+    candidates.sort((a,b) => order(b) - order(a));
+    candidates.push(...otherOrders);
+    for (const m of candidates) {
+      if (split.some(s => s.number === m.number)) continue;
+      const rest = analysis.after(m);
+      if (rest) split.push({ ...suggestion(m, analysis), rest: rest.slice() });
+      if (split.length === 3) break;
+    }
+  }
+  return { split, big, canSplit };
+}
+
+const draw = () => ({ type: 'draw' });
+const play = ids => ({ type: 'play', ids });
+
+// For a long reply, try a high-value subset and exchanges of one card.
+// No search peeks at a future shuffle or a primality result.
+function longReply(hand, field, collect) {
+  const count = field.cards.length;
+  if (count > hand.length) return null;
+  const sorted = [...hand].sort((a,b) => (b.rank || 14) - (a.rank || 14));
+  const subset = sorted.slice(0, count);
+  let backup = null;
+  const tried = new Set();
+  function consider() {
+    const key = subset.reduce((sum,c) => sum + powers[c.rank], 0);
+    if (tried.has(key)) return null;
+    tried.add(key);
+    const hasX = subset.some(c => !c.rank);
+    const dead = !hasX && (subset.every(c => !endings.has(c.rank)) ||
+      subset.reduce((sum,c) => sum + c.rank, 0) % 3 === 0);
+    if (backup && dead !== collect) return null;
+    if (!preview(subset, hand.length, field).legal) return null;
+    const action = play(subset.map(c => c.id));
+    if (count === hand.length || dead === collect) return action;
+    backup = action;
+    return null;
+  }
+  const primary = consider();
+  if (primary) return primary;
+  for (let i = count - 1; i >= 0; --i) {
+    for (let j = count; j < sorted.length; ++j) {
+      subset[i] = sorted[j];
+      const found = consider();
+      if (found) return found;
+    }
+    subset[i] = sorted[i];
+  }
+  return backup;
+}
+
+/** view contains only the CPU's own hand and public information, never the deck or rival's hand. */
+function cpuAction(view, profile = 'balanced', rng = Math.random) {
+  if (profile === 'gold') return goldAction(view, analyse, longReply);
+  const { hand, field, opponentCount: rival, deckCount, drawn, next = [], failures = 0 } = view;
+  const n = hand.length, need = 27 - n;
+  const canDraw = !drawn && deckCount > 0;
+  const strategic = profile === 'strategic';
+  const canMax = n >= 4 && (!field || field.cards.length === n);
+  const all = () => play(hand.map(c => c.id));
+  const collect = n >= (strategic ? 14 : 18);
+  if (canDraw && need === 1) return draw();
+  // With 24+ cards and enough cards in the deck, both MAX outcomes win immediately.
+  if (canMax && need <= 3 && deckCount >= need && (!field || preview(hand, n, field).legal)) return all();
+  if (canDraw && need <= 4 && deckCount >= need) return draw();
+  if (field && field.cards.length >= 4) {
+    const reply = longReply(hand, field, collect);
+    if (reply) return reply;
+    return canDraw && (collect || n <= field.cards.length || next[0]?.rank === 0)
+      ? draw() : { type: 'pass' };
+  }
+
+  const analysis = analyse(hand, field);
+  const { moves, ids } = analysis;
+  if (n <= 3) {
+    const finish = moves.find(m => m.ranks.length === n);
+    if (finish) return play(ids(finish));
+  }
+  if (need <= 3 && deckCount >= need) {
+    const forced = analysis.miss(need);
+    if (forced) return play(ids(forced));
+  }
+  if (canDraw && (collect || (next[0]?.rank === 0 && n >= 4))) return draw();
+  if (canDraw && next[0] && n < 3) {
+    if (analyse([...hand, next[0]], field).moves.some(m => m.ranks.length === n + 1)) return draw();
+  }
+  const hasX = hand.some(c => !c.rank);
+  const shots = hasX ? gauge(rival, failures) : 1;
+  if (canMax && (profile === 'max' || collect || (shots >= 4 && n > 6))) return all();
+
+  if (strategic && collect && deckCount > 0) {
+    const gain = analysis.miss(Math.min(3, field?.cards.length ?? 3));
+    if (gain) return play(ids(gain));
+  }
+  const split = analysis.solve() !== null;
+  if (canMax && (!split || (!strategic && rng() < 0.18 * shots))) return all();
+  if (!moves.length) {
+    if (canDraw) return draw();
+    const gain = deckCount > 0 && analysis.miss(1);
+    if (gain && (collect || !field || (strategic && next[0]?.rank === 0))) return play(ids(gain));
+    return { type: 'pass' };
+  }
+
+  let best = null, score = -Infinity;
+  const seen = new Set();
+  for (const move of moves) {
+    if (seen.has(move.code)) continue;
+    seen.add(move.code);
+    const k = move.ranks.length, remain = n - k;
+    const cut = move.kind === 'joker' || move.kind === 'cut';
+    const rest = split ? analysis.after(move) : null;
+    const finishNext = rest && remain <= 3 && evaluateFinisher(hand, ids(move));
+    let value = (rest ? 80 : 0) + 8 * k + (cut ? 12 : Math.log10(strength(move)) * 3);
+    if (finishNext) value += cut ? 250 : 40;
+    if (strategic) {
+      if (!cut && (k === rival || k === rival + 1)) value -= 150;
+      if (!cut && rival >= 23 && deckCount >= 27 - rival) value -= 20 * k;
+      if (move.ranks.includes(0)) value -= 12;
+      value += 4 * move.ranks.filter(r => !solo.has(r)).length;
+    }
+    if (value > score) {
+      best = move;
+      score = value;
+    }
+  }
+  return play(ids(best));
+}
+
+function evaluateFinisher(hand, used) {
+  const left = hand.filter(card => !used.includes(card.id));
+  return analyse(left, null).moves.some(m => m.ranks.length === left.length);
+}
+
+return {CPU_NAMES: CPU_NAMES, assists: assists, cpuAction: cpuAction};
+})();
+__dopaModules["timing.mjs"] = (() => {
+// Shared between the server's turn clock and the browser presentation.
+const SHUFFLE_MS = 1200;
+const NUMBER_MS = 3000;
+const REVEAL_MS = SHUFFLE_MS + NUMBER_MS;
+const FINISH_MS = 2500;
+
+return {SHUFFLE_MS: SHUFFLE_MS, NUMBER_MS: NUMBER_MS, REVEAL_MS: REVEAL_MS, FINISH_MS: FINISH_MS};
+})();
+__dopaModules["art.mjs"] = (() => {
+const {NUMBER_MS} = __dopaModules["timing.mjs"];
+
+
+const paths = {
+  bolt:'<path fill="currentColor" stroke="none" d="M10 1h12L14 10h7L4 24l5-10H2z"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.85 2.85 0 1 1 4.5 2.3c-1.7 1-1.7 1.5-1.7 2.3M12 17h.01"/>',
+  game:'<path d="M7 6h10q3 .1 4 5l1 5c.5 3-2.5 4-4 2l-2.5-3h-7L6 18c-1.5 2-4.5 1-4-2l1-5q1-5 4-5ZM8 9v4m-2-2h4m5 .8h.01M18 10h.01"/>',
+  cup:'<path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H2q0 6 5 6m10-6h5q0 6-5 6m-5 3v6m-5 1h10"/>',
+  mute:'<path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6"/>',
+  sound:'<path d="M3 9h4l5-5v16l-5-5H3zM16 8q3 4 0 8m3-11q5 7 0 14"/>',
+  leaf:'<path d="M5 18Q-1 7 12 6Q19 5 21 2Q22 23 7 19M3 22L15 11"/>',
+  down:'<path d="M6 9l6 6 6-6"/>',
+  history:'<path d="M3 10a9 9 0 1 1 2 8M2 4v6h6m4-3v6l3 2"/>',
+  reset:'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',
+  x:'<path d="M6 6l12 12M6 18 18 6"/>',
+  user:'<circle cx="12" cy="7" r="4"/><path d="M4 21q0-8 8-8t8 8Z"/>',
+  draw:'<rect x="7" y="5" width="14" height="17" rx="2"/><path d="M3 18V4q0-2 2-2h11m-2 8v7m-3.5-3.5h7"/>',
+  pass:'<path d="M5 6l6 6-6 6m9-12 6 6-6 6"/>',
+  go:'<path d="M3 12h17m-7-7 7 7-7 7"/>',
+  branch:'<path d="M3 12h4q4 0 4-4t4-4h5M7 12q4 0 4 4t4 4h5m-3-19 3 3-3 3m0 10 3 3-3 3"/>',
+  flame:'<path fill="currentColor" stroke="none" d="M10 1q8 4 7 11 2-1 2-5 8 12-6 16 5-5-1-9 1 3-2 4-2 2 0 5Q0 20 5 9q0 3 2 4Q6 10 9 7q3-3 1-6Z"/>',
+  cards:'<rect x="9" y="5" width="12" height="17" rx="2" transform="rotate(9 15 13)"/><path d="M9 3 4 4q-2 .5-2 2l2 12q.3 2 3 2"/>',
+  star:'<path fill="currentColor" stroke="none" d="M12 0Q14 10 24 12 14 14 12 24 10 14 0 12 10 10 12 0Z"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',
+  flag:'<path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/>'
+};
+const icon = key => '<svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[key]+'</svg>';
+function insertIcons() {
+  document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML=icon(el.dataset.icon));
+}
+const $ = id => document.getElementById(id);
+let ctx, audioEnabled=false, quiet=false;
+function settings(sound,detox) {
+  audioEnabled=sound; quiet=detox;
+  document.body.classList.toggle('detox',detox);
+  $('sound').setAttribute('aria-pressed',sound);
+  $('sound').innerHTML=icon(sound?'sound':'mute');
+  $('detox').setAttribute('aria-pressed',detox);
+  if (detox) { cancelAnimationFrame(frame); $('particles').width=0; $('flash').replaceChildren(); }
+}
+// Short synthesized arcade effects. No soundtrack or audio files.
+function unlockAudio() {
+  if (!audioEnabled) return;
+  try { ctx ??= new AudioContext(); if(ctx.state==='suspended') ctx.resume(); } catch {}
+}
+function sfx(type='tap') {
+  if(!audioEnabled || !ctx) return;
+  const [from,to,duration]=({
+    tap:[600,870,.065],pass:[390,180,.14],draw:[310,970,.17],
+    play:[500,1350,.19],power:[160,1300,.28],win:[145,2400,.62],
+    lose:[460,105,.38],penalty:[190,1630,.36]
+  })[type] || [400,970,.14];
+  const start=ctx.currentTime, osc=ctx.createOscillator(), gain=ctx.createGain();
+  osc.type=duration>.25?'triangle':'sine';
+  osc.frequency.setValueAtTime(from,start);
+  osc.frequency.exponentialRampToValueAtTime(to,start+duration);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(quiet?.036:.091,start+.009);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(start); osc.stop(start+duration+.01);
+}
+let frame=0;
+const colors=['#fff13b','#ff55d3','#7c64ff','#50ffff','#fff','#ff9f2a'];
+function burst(strong=false, origin=$('field')) {
+  if(quiet||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cancelAnimationFrame(frame);
+  const canvas=$('particles'), c=canvas.getContext('2d'), box=origin.getBoundingClientRect();
+  const w=canvas.width=innerWidth,h=canvas.height=innerHeight;
+  const x=box.left+box.width/2,y=box.top+box.height/2;
+  const safe=origin.id==='reveal'?origin.firstElementChild?.getBoundingClientRect():
+    origin.querySelector('.victory')?origin.getBoundingClientRect():null;
+  const speed=Math.min(w/500,1.4)*(strong?1.35:1);
+  const dots=Array.from({length:strong?155:53},(_,i)=>{
+    const a=Math.random()*Math.PI*2,v=(60+Math.random()*450)*speed;
+    return {x:Math.cos(a)*v,y:Math.sin(a)*v-114,size:3+Math.random()*8,color:colors[i%colors.length],spin:Math.random()*14-7};
+  });
+  const start=performance.now();
+  function paint(t) {
+    const p=(t-start)/(strong?1550:930),f=1-(1-p)**3;
+    c.clearRect(0,0,w,h);
+    if(p>=1) return;
+    for(const d of dots) {
+      const px=x+d.x*f,py=y+d.y*f+480*p*p;
+      if(safe&&px>=safe.left-10&&px<=safe.right+10&&py>=safe.top-10&&py<=safe.bottom+10) continue;
+      c.save(); c.translate(px,py); c.rotate(p*d.spin);
+      c.globalAlpha=Math.min(1,(1-p)*2); c.fillStyle=d.color;
+      c.fillRect(-d.size*.42,-d.size*.56,d.size*.7,d.size*1.25); c.restore();
+    }
+    frame=requestAnimationFrame(paint);
+  }
+  frame=requestAnimationFrame(paint);
+}
+let flashTimer, rolling;
+function celebrate(label,sub='',strong=false) {
+  const el=$('flash');
+  clearTimeout(flashTimer);
+  clearInterval(rolling);
+  el.innerHTML='<strong>'+label+'</strong><span>'+sub+'</span>';
+  el.className=strong?'super':'';
+  burst(strong);
+  flashTimer=setTimeout(()=>el.replaceChildren(),strong?1250:1030);
+}
+// The server or local engine has already settled the trials. Show the actual
+// selected digits, keeping the two-digit face cards and the bonus aces intact.
+function reveal(e,who,remaining,onDone) {
+  stopFx();
+  const el=$('reveal'), success=e.type==='play';
+  const parts=[];
+  let j=0;
+  for(const card of e.cards) parts.push({value:String(card.rank||e.assigned[j++]),kind:card.rank?'':'wild'});
+  for(const i of e.bonusIndices) parts.splice(i,0,{value:'1',kind:'ace'});
+  el.hidden=false;
+  el.innerHTML='<section><div class="actor"></div><h2></h2><div class="digits" dir="ltr"></div><div class="explain"></div><div class="verdict"></div><div class="progress"></div></section>';
+  const panel=el.firstChild, digits=el.querySelector('.digits');
+  el.querySelector('.actor').textContent=who+'の'+(e.max?'ドパチャレンジMAX':'ドパチャレンジ');
+  const heading=el.querySelector('h2'), verdict=el.querySelector('.verdict');
+  const explain=el.querySelector('.explain');
+  const attempts=e.attempts>1?e.attempts+'回の抽選':'1回の抽選';
+  const bonus=e.bonus?' ＋ 仮のA '+e.bonus+'枚':'';
+  const count=e.cards.length+'枚'+bonus;
+  const size=e.number.length;
+  digits.style.setProperty('--length',size>21?Math.ceil(size/2)+1:size);
+  digits.classList.toggle('wrap',size>21);
+  function print(tokens) {
+    const nodes=tokens.map(t=>{
+      const s=document.createElement('span');
+      s.textContent=t.value;
+      s.className=t.kind;
+      return s;
+    });
+    digits.replaceChildren(...nodes);
+  }
+  const reduce=quiet||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start=performance.now(), rollMs=Math.max(0,remaining-NUMBER_MS);
+  panel.style.setProperty('--duration',remaining+'ms');
+  function settle() {
+    clearInterval(rolling);
+    panel.className=success?'success':'gain';
+    heading.textContent=success?'素数！':'素数にならず';
+    print(parts);
+    const detail=e.attempts>1?(success?e.attempts+'回のうち最大の素数':e.attempts+'回とも不成立'):'抽選結果';
+    const wild=e.assigned.length?'　X → '+e.assigned.join('・'):'';
+    explain.textContent=detail+wild+(e.bonus?'　仮のA × '+e.bonus:'');
+    verdict.textContent=success?e.cards.length+'枚を出した！':'ドパリティ　手札 ＋'+e.drawCount+'枚';
+    if(!reduce) burst(success,el);
+    sfx(success?'power':'penalty');
+    flashTimer=setTimeout(()=>{stopFx();onDone();},Math.max(0,remaining-(performance.now()-start)));
+  }
+  if(!rollMs) return settle();
+  heading.textContent='抽選中…';
+  explain.textContent=count+'　'+attempts;
+  verdict.textContent='どんな数になる？';
+  digits.setAttribute('aria-live','off');
+  if(!reduce) {
+    let step=0;
+    const spin=()=>{
+      // A visual rotation only. Never consume extra gameplay randomness.
+      step=(step+1)%parts.length;
+      print(parts.slice(step).concat(parts.slice(0,step)));
+    };
+    spin();rolling=setInterval(spin,94);sfx('draw');
+  } else digits.textContent='？'.repeat(Math.min(size,7));
+  flashTimer=setTimeout(settle,rollMs);
+}
+function stopFx() {
+  clearTimeout(flashTimer);clearInterval(rolling);
+  $('reveal').hidden=true;$('reveal').replaceChildren();
+  cancelAnimationFrame(frame);
+  $('particles').width=0; $('flash').replaceChildren();
+}
+
+
+return {icon: icon, insertIcons: insertIcons, settings: settings, unlockAudio: unlockAudio, sfx: sfx, burst: burst, celebrate: celebrate, reveal: reveal, stopFx: stopFx};
+})();
+__dopaModules["cpu-ratings.mjs"] = (() => {
+// See reports/selfplay/README.md for the paired trial and confidence intervals.
+const INITIAL_RATINGS = { max: 1472, balanced: 1411, strategic: 1502, gold: 1615 };
+
+return {INITIAL_RATINGS: INITIAL_RATINGS};
+})();
+__dopaModules["profile.mjs"] = (() => {
+const $=id=>document.getElementById(id);
+const finish={zero:'あがり',27:'ドパミネーション',resign:'降参',disconnect:'切断'};
+const dateFormat=new Intl.DateTimeFormat('ja-JP',{
+  year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false
+});
+
+function makeAccountMenu({dialog,request,rankDialog,me,esc,toast}) {
+  function records(page=1) {
+    return request('history?page='+page,undefined,({items,total,pages})=>{
+      const buttons=[['戻る',rankDialog]];
+      if(page>1) buttons.push(['前の10件',()=>records(page-1)]);
+      if(page<pages) buttons.push(['次の10件',()=>records(page+1)]);
+      const rows=items.map(item=>{
+        const delta=Math.round(item.after)-Math.round(item.before);
+        const opponent=(item.cpu?'CPU・':'')+esc(item.opponent);
+        return '<article class="match-row"><small>'+dateFormat.format(new Date(item.date))+'　'+(item.first?'先手':'後手')+'</small>'+
+          '<div><b class="'+(item.won?'plus':'minus')+'">'+(item.won?'勝':'負')+'</b><span>'+opponent+
+          ' <small>R '+Math.round(item.opponentBefore)+'</small></span></div><div><small>'+finish[item.reason]+
+          '</small><span>R '+Math.round(item.before)+' → '+Math.round(item.after)+' <b class="'+(delta>0?'plus':'minus')+'">('+(delta>0?'+':'')+delta+')</b></span></div></article>';
+      }).join('');
+      dialog('records','対戦履歴',total?'<small>レート戦 '+total+'局　'+page+' / '+pages+'ページ</small>'+rows:'レート戦が終わると、ここに結果が残ります。',buttons);
+    });
+  }
+
+  function issue() {
+    return request('code',{},({code})=>{
+      me().hasCode=true;
+      dialog('issued','引き継ぎコードを発行しました',`
+        <p>表示はこの一度だけです。別の場所に保存してください。</p>
+        <div class="code-output"><code id="secret"></code><button id="copy-code">コピー</button></div>
+        <p id="copy-status" role="status"></p>
+        <p><strong>ほかの人に見せないでください。</strong> コードを知っている人はあなたのアカウントを使えます。</p>
+        <p><small>別の端末で「レート戦」→「引き継ぎコード」→「コードを入力」で復帰できます。再発行するまで何度でも使えます。</small></p>`,[['控えました',rankDialog,'primary']]);
+      $('secret').textContent=code;
+      $('copy-code').onclick=async()=>{
+        const status=$('copy-status'),out=$('secret');
+        try {
+          await navigator.clipboard.writeText(code);
+          status.textContent='コピーしました。端末の外にも保存しておきましょう。';
+        } catch {
+          window.getSelection().selectAllChildren(out);
+          status.textContent='コードを選択しました。手動でコピーしてください。';
+        }
+      };
+    });
+  }
+
+  function transfer() {
+    const {name,hasCode,rating}=me();
+    dialog('transfer','引き継ぎコード',`
+      <p><strong>${esc(name||'ゲスト')}</strong>　R ${rating}</p>
+      <p>名前・レート・戦績・対戦履歴を別の端末で使えます。ブラウザのデータを消す前にコードを保存してください。</p>
+      <button id="issue" class="choice"><b>${hasCode?'コードを再発行':'コードを発行'}</b>
+        <small>${hasCode?'発行済みです。再発行すると以前のコードは無効になります。':'今のアカウントを引き継ぐためのコードを作ります。'}</small></button>
+      <button id="input-code" class="choice"><b>コードを入力</b>
+        <small>発行済みのコードからアカウントを復元します。</small></button>
+      <p><small>元の端末も引き続き使えます。同じアカウントで同時に対戦できるのは1局です。</small></p>`,[['戻る',rankDialog]]);
+    $('issue').onclick=()=>hasCode?
+      dialog('reissue','コードを再発行しますか？','これまでのコードは使えなくなります。すでにログインした端末はそのまま使えます。',
+        [['戻る',transfer],['再発行する',issue,'primary']]):issue();
+    $('input-code').onclick=enter;
+  }
+
+  function enter() {
+    const {name,wins,losses,hasCode,rating}=me();
+    const existing=Boolean(name||wins||losses||hasCode);
+    dialog('enter','コードを入力',`
+      <label>引き継ぎコード<input id="restore-code" type="password" autocomplete="off" autocapitalize="characters" maxlength="90" spellcheck="false"></label>
+      <small>ハイフンや空白は省略できます。英字は小文字でも入力できます。</small>
+      ${existing?'<p>現在は <strong>'+esc(name||'ゲスト')+'</strong>（R '+rating+'）を使用中です。</p>'+
+        '<p class="alert">'+(hasCode?'元の成績に戻るには現在のコードが必要です。':'現在のアカウントのコードは未発行です。切り替えると、元の成績に戻れないことがあります。')+'</p>'+
+        '<label class="confirm"><input id="confirm-switch" type="checkbox">成績を合算せず、この端末のアカウントを切り替えます</label>':''}
+      <div id="check-message" role="alert" class="alert"></div>
+    `,[['戻る',transfer],['復元する',restore,'primary']]);
+    async function restore() {
+      const code=$('restore-code').value.trim();
+      if(!code) { $('check-message').textContent='コードを入力してください。'; return; }
+      if(existing&&!$('confirm-switch').checked) {
+        $('check-message').textContent='切り替えの確認にチェックを入れてください。';return;
+      }
+      $('check-message').textContent='';
+      if(await request('restore',{code,confirm:existing})) {
+        if($('modal').open && $('restore-code')) rankDialog();
+        toast('アカウントを復元しました。');
+      }
+    }
+  }
+  return {transfer,records};
+}
+
+return {makeAccountMenu: makeAccountMenu};
+})();
+const {createGame, applyAction, preview, gauge} = __dopaModules["engine.mjs"];
+
+const {assists, cpuAction, CPU_NAMES} = __dopaModules["assist.mjs"];
+
+const {icon, insertIcons, settings, unlockAudio, sfx, burst, celebrate, reveal, stopFx} = __dopaModules["art.mjs"];
+
+const {REVEAL_MS, FINISH_MS} = __dopaModules["timing.mjs"];
+
+const {INITIAL_RATINGS} = __dopaModules["cpu-ratings.mjs"];
+
+const {makeAccountMenu} = __dopaModules["profile.mjs"];
+
+
+const $ = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, c=>'&#'+c.charCodeAt(0)+';');
+const saved = key => { try { return localStorage.getItem('dopa.'+key); } catch {return null;} };
+const save = (key,val) => { try { localStorage.setItem('dopa.'+key,val); } catch {} };
+const localOnly = location.protocol==='file:' || document.documentElement.hasAttribute('data-practice');
+const modal = $('modal');
+let cpu = Object.hasOwn(CPU_NAMES,saved('cpu')) ? saved('cpu') : 'balanced';
+let sound = saved('sound')==='on', detox = saved('detox')==='on';
+let board, practiceGame, rated=false, pending=false, selection=[], hints, first, cpuTimer, endTimer;
+let presenting=false, pausedUntil=0;
+let account=null, clockEnd=0, polling, req=0, showing='', toastTimer, waiting=false, connected=false;
+const mine = () => board.turn===board.seat;
+const live = () => board.winner===null;
+const active = () => mine() && live() && !pending && !waiting && !presenting && Date.now()>=pausedUntil;
+const byId = id => board.hand.find(c=>c.id===id);
+const selected = () => selection.map(byId);
+const power = () => gauge(board.opponentCount,board.failures[board.seat]);
+const symbols = {S:'♠',H:'♥',D:'♦',C:'♣',X:'★'};
+const rank = r => ['X','A','2','3','4','5','6','7','8','9','T','J','Q','K'][r];
+const rankText = cards => cards.map(c=>rank(c.rank)).join('');
+const nameOf = seat => seat===board.seat ? 'あなた' : board.opponent.name;
+const winCount = () => board.winner===board.seat?board.hand.length:board.opponentCount;
+const winLabel = () => board.reason?(board.reason==='disconnect'?'切断による棄権':'降参'):winCount()===27?'ドパミネーション':'あがり';
+const clockText = ms => Math.max(0,Math.ceil(ms/1000))+'秒';
+
+function toast(text) {
+  clearTimeout(toastTimer);
+  $('toast').textContent=text;
+  toastTimer=setTimeout(()=>$('toast').textContent='',2400);
+}
+
+function card(c,mode='',value,index=0) {
+  const interactive=mode==='hand' || mode==='remove';
+  const tag=interactive?'button':'span';
+  const klass='pc '+(c.bonus?'virtual':!c.rank?'xcard':/[HD]/.test(c.suit)?'red':'');
+  const r=rank(c.rank), suit=c.bonus?icon('lock'):symbols[c.suit];
+  const on=index>0, label=c.rank===0?'ドパジョーカー':suit+r;
+  const attrs=interactive?' data-id="'+c.id+'" aria-label="'+(mode==='remove'?'戻す ':'')+label+'"':'';
+  const extras=mode==='hand'?' data-index="'+index+'" aria-pressed="'+on+'"':'';
+  const mini=mode==='hand'?'<span class="mini">'+r+'</span><span class="mini bottom">'+r+'</span>':'';
+  const lower=value!=null?'<span class="assigned">='+value+'</span>':'<span class="suit">'+suit+'</span>';
+  return '<'+tag+' class="'+klass+(on?' selected':'')+'"'+attrs+extras+(c.bonus?' title="自動で追加されたA"':'')+'>'+mini+'<b>'+r+'</b>'+lower+'</'+tag+'>';
+}
+function row(cards,assigned=[],mode='') {
+  let x=0;
+  return cards.map(c=>card(c,mode,c.rank?null:assigned[x++])).join('');
+}
+function backs(n) {
+  const shown=Math.min(n,15);
+  const overlap = String(-1+Math.min(.57,5.4/Math.max(1,shown-1)));
+  $('backs').style.setProperty('--overlap',overlap);
+  $('backs').innerHTML=Array.from({length:shown},(_,i)=>{
+    const k=(i-(shown-1)/2)/Math.max(4,(shown-1)/2);
+    return '<span class="back" style="--angle:'+k*12+'deg;--arc:'+(k*k*.27-.09)+'"><i>'+icon('bolt')+'</i></span>';
+  }).join('');
+}
+
+function field() {
+  const f=board.field, our=mine(), done=!live();
+  const note=done?'対局終了':our?'あなたの番':board.opponent.cpu?'CPUの番':'相手の番';
+  let text;
+  if(done) {
+    const label=winLabel();
+    const winner=esc(nameOf(board.winner));
+    text='<div class="headline victory">'+icon('bolt')+label+icon('bolt')+'</div>'+
+      '<div class="field-note"><b>'+winner+'</b> の勝利'+(board.reason?'':'　手札 <em>'+winCount()+'枚</em>')+'</div>';
+  } else if(f) {
+    const bits=f.number.length>16?' long':'';
+    text='<div class="field-cards">'+row(f.cards,f.assigned)+'</div>'+
+      '<div class="field-note'+bits+'"><b>'+note+'</b>　'+(done?'場の数 ':'<em>'+f.cards.length+'枚</em>で ')+f.number+(done?'':' より大きく')+'</div>';
+  } else {
+    let sub=our?'好きな枚数を出せます':esc(board.opponent.name)+' が考え中…';
+    if(board.last?.type==='cut') sub='57　グロタンカットで連続手番';
+    if(board.last?.type==='joker') sub='単独Xで連続手番';
+    if(done) sub=esc(nameOf(board.winner))+'の勝利';
+    text='<div class="headline'+(our?'':' wait')+'">'+icon('bolt')+note+icon('bolt')+'</div><div class="field-note">'+sub+'</div>';
+  }
+  $('field').style.setProperty('--num',f?.cards.length||3);
+  $('field').innerHTML=text;
+  $('turn').textContent='TURN '+String(board.turnNo).padStart(2,'0');
+  $('deck-count').textContent=board.deckCount;
+  $('next').innerHTML=board.turnNo===1?'<span class="pc hidden-card">?</span>'.repeat(4):
+    board.next.length ? row(board.next) : '<small>山札なし</small>';
+  $('next').title=board.turnNo===1?'先手の最初の手番だけ非公開':'左から山札の1〜4枚目';
+  $('op-count').textContent=board.opponentCount;
+  $('op-type').textContent=board.opponent.cpu?'CPU':'対人';
+  $('op-name').textContent=board.opponent.name;
+  $('op-name').classList.toggle('gold-name',board.opponent.cpu==='gold');
+  $('op-rating').textContent=rated?'R '+Math.round(board.opponent.rating):'';
+  $('cpu').disabled=rated;
+  $('count').textContent=board.hand.length;
+  $('my-name').textContent=rated?account.me.name:'あなた';
+  $('position').textContent=board.seat===first?'先手':'後手';
+  $('table').dataset.winner=done?(board.winner===board.seat?'you':'opponent'):'';
+  backs(board.opponentCount);
+  const p=power();
+  $('bars').innerHTML=Array.from({length:7},(_,i)=>'<i class="'+(i<p?'lit':'')+'"></i>').join('');
+  $('power').textContent=p;
+  $('restart').innerHTML=rated?live()?icon('flag')+'<span>降参</span>':icon('cup')+'<span>結果</span>':icon('reset')+'<span>やり直す</span>';
+  $('practice').setAttribute('aria-pressed',!rated);
+  $('rank').setAttribute('aria-pressed',rated);
+  updateClock();
+}
+
+function renderHints() {
+  if(!live()) {
+    $('split').textContent='対局終了';
+    $('big').textContent=winLabel();
+    return;
+  }
+  for(const key of ['split','big']) {
+    const items=hints[key];
+    $(key).innerHTML=items.map((item,i)=>{
+      const text=rankText(item.ids.map(byId));
+      const title=item.rest?.length?'残りの分け方　'+item.rest.join(' / '):'タップで選択';
+      return '<button data-suggest="'+key+'" data-n="'+i+'" title="'+title+'"><b>'+item.number+'</b><small data-short="'+text+'">'+text+' ・ '+item.ids.length+'枚</small></button>';
+    }).join('');
+    if(!items.length) {
+      if(key==='split' && !hints.canSplit) {
+        const ok=board.hand.length>=4 && preview(board.hand,board.hand.length,board.field).legal;
+        $(key).innerHTML=board.hand.length>=4 ? '<button class="rec" data-max>ドパチャレンジMAX 推奨'+(ok?'':'<small>場が流れたら狙おう</small>')+'</button>':'分け切りなし。ドローを狙おう';
+      } else $(key).textContent=board.field?'今の場に出せる候補なし':'候補なし';
+    }
+  }
+}
+
+function renderHand() {
+  const n=board.hand.length;
+  const narrow=matchMedia('(max-width:680px)').matches;
+  const maxCols=narrow?(n<=12?6:n<=14?7:n<=16?8:n<=21?7:9):12;
+  const cols=Math.ceil(n/Math.max(1,Math.ceil(n/maxCols)));
+  $('hand').style.setProperty('--cols',Math.max(1,cols));
+  $('hand').classList.toggle('dense',narrow&&n>12);
+  $('hand').innerHTML=board.hand.map(c=>card(c,'hand',null,selection.indexOf(c.id)+1)).join('');
+}
+
+function renderSelection() {
+  if(presenting) return;
+  const cards=selected(),n=cards.length;
+  const p=preview(cards,board.hand.length,board.field);
+  const isMax=p.kind==='max', long=n>=4;
+  $('tray').className=(n?'filled':'')+(isMax?' ismax':'');
+  $('clear').hidden=!n;
+  $('selection').innerHTML=row(cards,p.assigned,'remove')+card({rank:1,bonus:true}).repeat(p.bonus);
+  $('selection').style.setProperty('--total',n+p.bonus);
+  $('selection').classList.toggle('many',n+p.bonus>5);
+  $('selection').classList.toggle('packed',n+p.bonus>15);
+  let label='';
+  if(!n) label='<span class="placeholder">'+icon('cards')+'手札をタップして選択</span>';
+  else if(long) {
+    const times=cards.some(c=>!c.rank)?power():1;
+    const bonus=p.bonus?' ＋ A'.repeat(p.bonus):'';
+    label='<strong class="gold">'+(isMax?'全出し ':'')+n+'枚'+bonus+'</strong><br>シャッフル '+(times>1?'最大':'')+times+'回';
+  } else {
+    label='<b>'+p.number+'</b> ';
+    if(p.kind==='penalty') label+=p.alternative?'<button id="alt">'+p.alternative.number+'なら素数</button>':'<span>素数にならない</span>';
+    else label+='<strong>'+({prime:'素数',cut:'グロタンカット',joker:'単独ジョーカー'})[p.kind]+'</strong>';
+  }
+  if(n&&!p.legal) label+='<span class="warn">'+p.reason+'</span>';
+  if(!live()) {
+    const e=board.last;
+    const lastCards=board.reason?[]:e?.type==='draw'?e.draws:e?.cards||[];
+    const lastLabel=board.reason?winLabel():e?.type==='draw'?'ドローで27枚':e?.type==='penalty'?'ドパリティ ＋'+e.drawCount+'枚':e?.type==='cut'?'グロタンカット':e?.type==='joker'?'単独X':e?.max?'MAX成功':'最後の出札';
+    const tokens=lastCards.slice();
+    if(!board.reason) for(const i of e?.bonusIndices||[]) tokens.splice(i,0,{rank:1,bonus:true});
+    $('selection').innerHTML=row(tokens,e?.assigned);
+    $('selection').style.setProperty('--total',tokens.length);
+    $('selection').className=tokens.length>15?'many packed':tokens.length>5?'many':'';
+    label='<strong>'+lastLabel+'</strong>'+(!board.reason&&e?.number?'<div class="final-number">'+e.number+'</div>':'');
+  }
+  $('preview').innerHTML=label;
+  if($('alt')) $('alt').onclick=()=>choose(p.alternative.ids);
+  const playText=({max:'ドパチャレンジMAX',challenge:'ドパチャレンジ',penalty:'ドパリティ'})[p.kind]||'出す';
+  $('play').innerHTML='<span>'+playText+'</span>'+(long?'':icon('go'));
+  $('play').dataset.kind=p.kind;
+  $('play').disabled=!active()||!p.legal;
+  $('draw').disabled=!active()||board.drawn||!board.deckCount;
+  $('pass').disabled=!active();
+  $('max').disabled=!live()||board.hand.length<4||!preview(board.hand,board.hand.length,board.field).legal;
+  $('max').title=board.hand.length<4?'4枚以上で挑戦できます':$('max').disabled?'今の場には全出しできません':'すべての札を並べる';
+  $('max').setAttribute('aria-pressed',isMax);
+  for(const el of document.querySelectorAll('[data-suggest]')) {
+    const item=hints[el.dataset.suggest][el.dataset.n];
+    el.classList.toggle('active',item.ids.join()===selection.join());
+  }
+  for(const el of $('hand').children) {
+    const idx=selection.indexOf(Number(el.dataset.id))+1;
+    el.dataset.index=idx;
+    el.setAttribute('aria-pressed',idx>0);
+    el.classList.toggle('selected',idx>0);
+  }
+}
+function choose(ids) {
+  if(!live() || pending || presenting) return;
+  selection=[...ids];
+  renderSelection();
+  if(selection.length>=4 && selection.length===board.hand.length) {
+    burst(false,$('max'));sfx('power');
+  } else sfx();
+}
+function toggleCard(e) {
+  const button=e.target.closest('button[data-id]');
+  if(!button) return;
+  const id=Number(button.dataset.id);
+  choose(selection.includes(id)?selection.filter(i=>i!==id):[...selection,id]);
+}
+
+function describe(e) {
+  const who=nameOf(e.player);
+  if(e.type==='draw') return who+'が1枚ドロー';
+  if(e.type==='pass') return who+(e.timeout?'が時間切れで自動パス':'がパス');
+  if(e.type==='cut') return who+'が57でグロタンカット';
+  if(e.type==='joker') return who+'が単独Xで場を流した';
+  const attempt=e.attempts?(e.max?'MAX':'チャレンジ')+' '+e.attempts+'回　':'';
+  return who+'　'+attempt+e.number+(e.type==='penalty'?'　ドパリティ ＋'+e.drawCount+'枚':e.attempts?'　成功！':'　素数');
+}
+function feedback(e) {
+  const self=e.player===board.seat;
+  if(self && e.draws.length) {
+    for(const c of e.draws) $('hand').querySelector('[data-id="'+c.id+'"]')?.classList.add('fresh');
+  }
+  if(!e.attempts) sfx(e.type);
+  if(!live() || e.attempts) return;
+  if(e.type==='penalty') {
+    const cards=self?'　'+rankText(e.draws):'';
+    const label='ドパリティ ＋'+e.drawCount+'枚';
+    const who=(self?'あなた':'相手')+'の手札に'+cards;
+    celebrate(label,who,self);
+  } else if(e.type==='cut'||e.type==='joker') {
+    celebrate(e.type==='cut'?'グロタンカット！':'ドパジョーカー！','もう一度 '+(self?'あなた':'相手')+'の番');
+  } else if(e.type==='play' && self) burst();
+}
+function lockPresentation(locked) {
+  presenting=locked;
+  for(const part of document.querySelectorAll('main,header')) part.inert=locked;
+}
+function refresh(next,reset=false) {
+  const event=next.last;
+  clearTimeout(endTimer);
+  stopFx();
+  lockPresentation(false);
+  if(reset) {
+    selection=[];
+    first=next.first??next.turn;
+  } else if(event && event.player===next.seat && event.type!=='draw') selection=[];
+  board=next;
+  if(!live()) selection=[];
+  selection=selection.filter(id=>byId(id));
+  const remaining=rated&&live()?next.pauseMs:reset?0:REVEAL_MS;
+  if(event?.attempts && !next.reason && remaining>0) {
+    if(modal.open) closeDialog();
+    lockPresentation(true);
+    $('timer').textContent='';
+    reveal(event,nameOf(event.player),remaining,()=>{
+      lockPresentation(false);
+      paintBoard(false);
+    });
+    return;
+  }
+  paintBoard(reset);
+}
+function paintBoard(reset) {
+  const event=board.last;
+  if(rated) $('rate').textContent=account.me.rating;
+  hints=assists(board.hand,board.field);
+  field();renderHand();renderHints();renderSelection();
+  $('status').textContent=event?describe(event):rated?'レート戦　1手15秒':'CPU練習　時間制限なし';
+  if(event&&!reset&&!board.reason) feedback(event);
+  if(!live()) {
+    if(reset) return result();
+    if(modal.open) closeDialog();
+    lockPresentation(true);
+    const won=board.winner===board.seat;
+    if(won) burst(true,$('field'));
+    sfx(won?'win':'lose');
+    endTimer=setTimeout(()=>{lockPresentation(false);result();},FINISH_MS);
+  } else if(!rated) scheduleCpu();
+}
+
+// Practice and ranked play share the same public view. Only the local game retains the full deck.
+function practiceView(seat) {
+  const g=practiceGame;
+  return {seat,opponent:{cpu,name:CPU_NAMES[cpu]},hand:g.hands[seat],opponentCount:g.hands[1-seat].length,
+    next:g.turnNo===1?[]:g.deck.slice(0,4),deckCount:g.deck.length,field:g.field,turn:g.turn,turnNo:g.turnNo,
+    drawn:g.drawn,failures:g.failures,winner:g.winner,last:g.events.at(-1),events:g.events};
+}
+function startPractice() {
+  clearTimeout(cpuTimer);clearTimeout(polling);
+  closeDialog();waiting=false;rated=false;pending=false;pausedUntil=0;
+  practiceGame=createGame();
+  practiceGame.events=[];
+  refresh(practiceView(0),true);
+}
+function scheduleCpu() {
+  clearTimeout(cpuTimer);
+  if(rated||mine()||!live()||waiting||presenting||modal.open) return;
+  cpuTimer=setTimeout(()=>{
+    if(rated||mine()||!live()||waiting||presenting||modal.open) return;
+    const v=practiceView(1);
+    const action=cpuAction({...v,failures:v.failures[1]},cpu);
+    practiceAction(action);
+  },board.last?.type==='draw'?800:board.last?.attempts?850:board.last?.type==='penalty'?1800:1450);
+}
+function practiceAction(action) {
+  const event=applyAction(practiceGame,action);
+  const {events}=practiceGame;
+  events.push({...event,seq:events.length+1,drawCount:event.draws.length,draws:event.player?[]:event.draws});
+  refresh(practiceView(0));
+}
+function act(type) {
+  if(!active()) return;
+  const action=type==='play'?{type,ids:[...selection]}:{type};
+  if(rated) return request('action',{...action,gameId:board.gameId,version:board.version});
+  try { practiceAction(action); } catch(e) {toast(e.message);}
+}
+
+function closeDialog() {
+  showing='';
+  if(modal.open) modal.close();
+}
+function dialog(id,title,body,buttons=[],locked=false) {
+  showing=id;
+  $('heading').textContent=title;
+  $('body').innerHTML=body;
+  $('close').hidden=locked;
+  $('foot').replaceChildren();
+  for(const [label,fn,css] of buttons) {
+    const button=document.createElement('button');
+    button.textContent=label;button.className=css||'';button.onclick=fn;
+    $('foot').append(button);
+  }
+  if(!modal.open) modal.showModal();
+  modal.scrollTop=0;
+}
+function chooseCpu() {
+  if(rated) return;
+  const notes={max:'積極的に全出し。大当たりを狙う。',balanced:'分け切りとチャレンジを使い分ける。',strategic:'こちらの残り枚数を読み、27枚勝ちも狙う。',gold:'切り札を残してあがりを計画。山札の予告も使い、27枚勝ちと両方を狙う。'};
+  dialog('cpu','CPU練習','<p>時間制限なし。相手を選ぶと新しい対局が始まります。</p>'+
+    Object.keys(CPU_NAMES).map(key=>'<button data-cpu="'+key+'" class="choice '+(key===cpu?'active':'')+'"><b>'+CPU_NAMES[key]+
+      '　R '+Math.round(account?.cpus[key]??INITIAL_RATINGS[key])+'</b><small>'+notes[key]+'</small></button>').join(''));
+  for(const el of $('body').querySelectorAll('[data-cpu]')) el.onclick=()=>{
+    cpu=el.dataset.cpu; save('cpu',cpu); startPractice();
+  };
+}
+
+function help() {
+  dialog('help','遊び方',`
+    <p>手札が<strong>0枚で「あがり」</strong>、<strong>27枚で「ドパミネーション」</strong>。どちらかを先に達成すると勝利！</p>
+    <h3>手札をタップして「出す」</h3>
+    <p>1〜3枚は左からつないで素数を作ろう。Aは1、T・J・Q・Kは10〜13。例えばQKは1213。場があれば同じ枚数で、もっと大きい数を出そう。</p>
+    <p>場を流して続けて出せるのは、57のグロタンカットと1枚出しのX。Xは1枚の場か空場で使えるよ。2〜3枚のXは最大の素数になるように0〜13に自動変換。</p>
+    <h3>ドローとドパリティ</h3>
+    <p>1手番に1枚、出す前にドローできる。先手の初手が終わると、次の山札が4枚まで見えるよ。パスすると場が流れて相手の番。</p>
+    <p>素数にならない手やチャレンジ失敗は<strong>ドパリティ</strong>。札は手元に残り、選択枚数ぶん最大3枚を引いて相手の番。27枚を狙うチャンス！</p>
+    <h3>ドパチャレンジMAX</h3>
+    <p>4枚以上は必ずシャッフル。場を超える並びから末尾1・3・7・9を優先して抽選。<strong>MAX</strong> で手札を全部並べて、もう一度出札ボタンで勝負！ 1枚でも戻すと通常のチャレンジになるよ。</p>
+    <p>全出しでXなしの場合、3の倍数か、2・4・5・6・8・T・Qだけなら仮のAが付く。足して3の倍数ならもう1枚。Aも一緒にシャッフルし、手札枚数には数えない。</p>
+    <h3>ドパゲージとアシスト</h3>
+    <p>Xがあればゲージに応じて最大7回挑戦。3の倍数を避け、当たった中で最大の素数を出す。Xなしは1回。ゲージをタップすると内訳が見られるよ。</p>
+    <p>分け切りは、残りが全部1〜3枚の素数・57・単独Xに分けられる候補。勝てるかは相手の返し次第。「大きい素数」もタップで選べるよ。</p>
+  `,[['遊ぶ',closeDialog,'primary']]);
+}
+function meter() {
+  const n=board.opponentCount,d=Math.min(n,27-n);
+  const add=gauge(n,0)-1,miss=board.failures[board.seat];
+  dialog('meter','ドパゲージ',`
+    <div class="score">${power()} / 7</div>
+    <p>ドパジョーカー入りなら、次のチャレンジは最大 <strong>${power()}回</strong>。異なる代入で試し、当たった中で最大の数を出します。Xなしは1回です。</p>
+    <h3>いまの内訳</h3><p>基本 1回　＋　相手の接近 ${add}回　＋　失敗 ${miss}回</p>
+    <p>相手は勝利まであと${d}枚。0枚か27枚まで9・6・3枚以内になるたびに1回ずつ加算します。自分のチャレンジ失敗でさらに1回分増え、成功で失敗分だけリセットされます。</p>
+  `,[['閉じる',closeDialog]]);
+}
+function logEntry(e) {
+  const assigned=e.assigned?.length?'　X='+e.assigned.join(', '):'';
+  const drawn=e.draws.length?'　獲得 '+rankText(e.draws):'';
+  const bonus=e.bonus?'　仮A × '+e.bonus:'';
+  const labels=e.cards.map(c=>rank(c.rank));
+  for(const i of e.bonusIndices||[]) labels.splice(i,0,'<strong>Ⓐ</strong>');
+  const trials=e.player===board.seat&&e.trials?.length>1?
+    '<details><summary>抽選結果を見る</summary>'+e.trials.map(t=>'<div>'+(t.prime?'★ ':'・ ')+t.number+'</div>').join('')+'</details>':'';
+  return '<div class="row"><small>'+esc(describe(e))+'</small><div class="log">'+labels.join('')+assigned+bonus+drawn+'</div>'+trials+'</div>';
+}
+function history() {
+  dialog('history','直近のアクション',board.events.length?
+    board.events.slice(-10).reverse().map(logEntry).join(''):'まだアクションがありません。',[['戻る',live()?closeDialog:result]]);
+}
+function restart() {
+  if(!live()) return result();
+  if(rated) dialog('resign','降参しますか？','この対局は負けとなり、レートが変動します。時計は進んでいます。',[
+    ['対局に戻る',closeDialog],['降参する',()=>request('resign',{gameId:board.gameId}),'primary']]);
+  else dialog('restart','配り直しますか？','今の練習を終えて、新しい配札で始めます。',[
+    ['続ける',closeDialog],['やり直す',startPractice,'primary']]);
+}
+
+function result() {
+  if(live()) return;
+  clearTimeout(endTimer);
+  const won=board.winner===board.seat;
+  const why=winLabel()+(board.reason?'':'（'+winCount()+'枚）');
+  const points=rated?'<p>レート　<strong>'+account.me.rating+'（'+(board.delta>0?'+':'')+board.delta+'）</strong></p>':'';
+  const again=rated?async()=>{if(await request('leave',{}))rankDialog();}:startPractice;
+  const back=rated?()=>request('leave',{}):chooseCpu;
+  const line=board.last&&!board.reason?logEntry(board.last):'';
+  dialog('result','対局結果','<div class="result"><div class="score">'+(won?'WIN !':'LOSE')+'</div><p>'+esc(nameOf(board.winner))+'の勝利　'+why+'</p>'+points+'</div>'+line+
+    '<button id="logs" class="choice">直近のアクションを見る</button>',[
+      [rated?'練習に戻る':'CPUを選ぶ',back],[rated?'次のレート戦':'もう一局',again,'gold']]);
+  $('logs').onclick=history;
+}
+
+function rankDialog() {
+  if(rated) return live()?restart():result();
+  if(localOnly||!connected) {
+    const destination=document.documentElement.dataset.online;
+    const link=destination?'<a href="'+esc(destination)+'" target="_blank" rel="noopener">対戦版を開く</a>':
+      '<a href="https://greenplus.github.io/dopa/" target="_blank" rel="noopener">公式ページで公開状況を確認</a>';
+    dialog('offline','レート戦','<p>レート戦には対戦サーバーが必要です。この画面ではCPUと練習できます。</p><p>'+link+'</p>',
+      [['練習に戻る',closeDialog],...(!localOnly?[['再接続',async()=>{if(await request('state')&&!rated)rankDialog();},'primary']]:[])]);
+    return;
+  }
+  const me=account.me;
+  dialog('rank','レート戦',`
+    <div class="result"><div class="score">R ${me.rating}</div>${me.wins}勝　${me.losses}敗</div>
+    <div class="account-nav">
+      <button id="records">${icon('history')}対戦履歴</button>
+      <button id="transfer">${icon('lock')}引き継ぎコード</button>
+    </div>
+    <label>プレイヤー名<input id="name" maxlength="20" autocomplete="nickname" value="${esc(me.name)}" placeholder="ゲスト"></label>
+    <p>1手<strong>15秒</strong>。時間切れで自動パス。チャレンジの演出中は時計が止まります。10秒待って相手がいなければ、レートの近いCPUと対戦します。</p>
+    <p><small>CPU戦も成績に入ります。降参や60秒間の切断は負けです。端末変更やデータ消去に備えてコードを控えておきましょう。</small></p>
+  `,[['戻る',closeDialog],['対戦相手を探す',()=>request('join',{name:$('name').value}),'primary']]);
+  $('records').onclick=()=>profile.records();
+  $('transfer').onclick=profile.transfer;
+  $('name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing) request('join',{name:$('name').value});};
+}
+
+function updateClock() {
+  if(waiting && $('seconds')) $('seconds').textContent=clockText(clockEnd-Date.now());
+  if(pausedUntil && Date.now()>=pausedUntil) {
+    pausedUntil=0;
+    if(!presenting) renderSelection();
+  }
+  $('timer').textContent=rated && live() && !presenting?clockText(clockEnd-Date.now()):'';
+  $('timer').classList.toggle('urgent',rated&&clockEnd-Date.now()<5000);
+}
+function sync(state) {
+  account=state;
+  if(state.status!=='finished') $('rate').textContent=state.me.rating;
+  if(state.status==='idle') {
+    if(rated) startPractice();
+    else if(waiting) { waiting=false; closeDialog();scheduleCpu(); }
+    return;
+  }
+  clearTimeout(cpuTimer);
+  if(state.status==='waiting') {
+    waiting=true;clockEnd=Date.now()+state.waitMs;
+    if(showing!=='waiting') dialog('waiting','対戦相手を探しています','<div id="seconds" class="score"></div><p>待ち時間が終わるとCPU戦が始まります。</p>',
+      [['キャンセル',()=>request('cancel',{})]],true);
+    updateClock();return;
+  }
+  const m=state.match;
+  const fresh=!rated||board.gameId!==m.gameId;
+  const wasPaused=pausedUntil>0;
+  pausedUntil=m.pauseMs?Date.now()+m.pauseMs:0;
+  clockEnd=(pausedUntil||Date.now())+m.remainingMs;
+  waiting=false;rated=true;
+  if(fresh||m.version!==board.version) {
+    if(fresh||state.status==='finished') closeDialog();
+    refresh(m,fresh);
+  } else if(wasPaused&&!pausedUntil&&!presenting) renderSelection();
+  updateClock();
+}
+async function request(path,body,custom) {
+  if(localOnly||pending) return false;
+  clearTimeout(polling);
+  const key=++req;
+  if(body||custom) {
+    pending=true;renderSelection();
+    $('modal').setAttribute('aria-busy','true');
+    for(const el of modal.querySelectorAll('button')) el.disabled=true;
+  }
+  try {
+    const res=await fetch('./api/'+path,{method:body?'POST':'GET',cache:'no-store',
+      headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(5000)});
+    const json=await res.json();
+    if(key!==req) return false;
+    if(!res.ok) throw Object.assign(new Error(json.error||'対戦情報の取得に失敗しました。'),{http:res.status});
+    connected=true;pending=false;
+    if(custom) custom(json);
+    else sync(json);
+    return true;
+  } catch(e) {
+    if(key!==req) return false;
+    if(!e.http) connected=false;
+    const message=/[ぁ-龠]/.test(e.message)?e.message:'通信できません。接続を確認してください。';
+    if(modal.open) {
+      if(!$('error')) $('body').insertAdjacentHTML('beforeend','<p class="alert" id="error"></p>');
+      $('error').textContent=message;
+    } else if(rated||body) toast(message);
+    if(path==='join'&&!e.http) waiting=true;
+    return false;
+  } finally {
+    if(key===req) {
+      pending=false;
+      if(body||custom) {
+        renderSelection();
+        modal.removeAttribute('aria-busy');
+        for(const el of modal.querySelectorAll('button')) el.disabled=false;
+      }
+      if(waiting||(rated&&live())) polling=setTimeout(()=>request('state'),connected?380:900);
+    }
+  }
+}
+
+const profile=makeAccountMenu({dialog,request,rankDialog,me:()=>account.me,esc,toast});
+insertIcons();settings(sound,detox);
+window.addEventListener('pointerdown',unlockAudio,{passive:true});
+$('sound').onclick=()=>{sound=!sound;save('sound',sound?'on':'off');settings(sound,detox);unlockAudio();sfx('draw');};
+$('detox').onclick=()=>{detox=!detox;save('detox',detox?'on':'off');settings(sound,detox);toast('デトックスモード '+(detox?'ON':'OFF'));};
+$('close').onclick=closeDialog;
+modal.oncancel=e=>{ if(waiting||pending) e.preventDefault(); else showing=''; };
+modal.onclose=()=>{
+  // Keep a recovery code out of the document once its dialog is dismissed.
+  if(modal.open) return;
+  $('body').replaceChildren();$('foot').replaceChildren();
+  if(!rated) scheduleCpu();
+};
+$('help').onclick=help;
+$('cpu').onclick=chooseCpu;
+$('meter').onclick=meter;
+$('history').onclick=history;
+$('restart').onclick=restart;
+$('practice').onclick=()=>rated?restart():chooseCpu();
+$('rank').onclick=rankDialog;
+$('hand').onclick=toggleCard;
+$('selection').onclick=toggleCard;
+$('clear').onclick=()=>choose([]);
+$('max').onclick=()=>choose(board.hand.map(c=>c.id));
+$('draw').onclick=()=>act('draw');
+$('pass').onclick=()=>act('pass');
+$('play').onclick=()=>act('play');
+document.querySelector('.assist').onclick=e=>{
+  const el=e.target.closest('button');
+  if(!el) return;
+  if(el.hasAttribute('data-max')) {
+    if($('max').disabled) toast('今の場ではMAXを出せません。');
+    else $('max').click();
+  } else choose(hints[el.dataset.suggest][el.dataset.n].ids);
+};
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!modal.open) choose([]);
+});
+matchMedia('(max-width:680px)').addEventListener('change',renderHand);
+startPractice();
+setInterval(updateClock,150);
+if(!localOnly) request('state');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+data/
+node_modules/
+.tmp/
+*.log
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+outputs/
+.env
+.env.*
+.railway/
+AGENTS.md.txt
+*.db
+*.db-*
+*.pem
+*.key
