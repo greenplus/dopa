@@ -28,6 +28,8 @@ i[data-icon] {display:inline-flex}
 strong,b,h1,h2,h3,em { font-weight:900 }
 h1,h2,h3,p { margin:0 }
 .top { background:#100e24e8; border-bottom:1px solid #49396d }
+#home {width:1.05em;min-height:36px;margin-left:-.2em;margin-right:.15em;font:700 1.35em/1 Arial;color:var(--sky);transform:skew(10deg)}
+@media(max-width:400px){#home:not([hidden]) + .logoicon{display:none}}
 .top-in,main { width:min(calc(100% - var(--margin)*2),var(--table-width)); margin:auto }
 .top-in { min-height:clamp(68px,8.3vh,86px); display:flex; align-items:center; justify-content:space-between; gap:14px }
 h1 { display:flex; align-items:center; position:relative; white-space:nowrap; font-size:clamp(21px,2.2vw,30px); letter-spacing:-.065em; line-height:1; transform:skew(-10deg); text-shadow:1px 3px 0 #7136d8,2px 5px 0 #321461 }

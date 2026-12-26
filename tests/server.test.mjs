@@ -60,6 +60,84 @@ function ref(match) {
   return { gameId: match.gameId, version: match.version };
 }
 
+const pages = 'https://greenplus.github.io';
+test('Pages CORS accepts the official origin only, including preflights and API errors', async t => {
+  const {url} = await fixture(t);
+  const preflight = origin => fetch(url+'/api/join', {method:'OPTIONS',headers:{
+    origin, 'access-control-request-method':'POST','access-control-request-headers':'content-type,x-dopa-session'
+  }});
+  const ok = await preflight(pages);
+  assert.equal(ok.status,204);
+  assert.equal(ok.headers.get('access-control-allow-origin'),pages);
+  assert.equal(ok.headers.get('access-control-allow-credentials'),'true');
+  assert.match(ok.headers.get('access-control-allow-headers'),/X-Dopa-Session/i);
+  assert.equal(ok.headers.get('vary'),'Origin');
+  assert.equal(ok.headers.get('set-cookie'),null);
+  for (const origin of ['null','https://example.org','https://greenplus.github.io.example.org','http://greenplus.github.io']) {
+    for (const res of [await preflight(origin),await fetch(url+'/api/state',{headers:{origin}}),
+      await fetch(url+'/api/join',{method:'POST',headers:{origin,'content-type':'application/json'},body:'{}'})]) {
+      assert.equal(res.status,403);
+      assert.equal(res.headers.get('access-control-allow-origin'),null);
+      assert.equal(res.headers.get('set-cookie'),null);
+    }
+  }
+  const err = await fetch(url+'/api/join',{method:'POST',headers:{origin:pages,'content-type':'application/json'},body:'{}'});
+  assert.equal(err.status,409);
+  assert.equal(err.headers.get('access-control-allow-origin'),pages);
+});
+
+test('Pages and direct players share matchmaking, with separate cookie sessions',async t=>{
+  const {url,a} = await fixture(t);
+  const state = await fetch(url+'/api/state',{headers:{origin:pages}});
+  const set = state.headers.get('set-cookie');
+  assert.match(set,/^__Host-dopa_pages=[\w-]{43};/);
+  for (const attr of ['Secure','Path=/','SameSite=None','Partitioned','HttpOnly']) assert.ok(set.includes(attr));
+  assert.equal(state.headers.get('x-dopa-session'),'set');
+  const cookie=set.split(';')[0];
+  const headers={origin:pages,'content-type':'application/json',cookie};
+  const ready=await fetch(url+'/api/state',{headers});
+  assert.equal(ready.headers.get('x-dopa-session'),'ready');
+  assert.equal(ready.headers.get('set-cookie'),null);
+  await a('join',{name:'直通'});
+  const joined=await fetch(url+'/api/join',{headers,method:'POST',body:JSON.stringify({name:'公式'})});
+  const {match}=await joined.json();
+  assert.equal(match.opponent.name,'直通');
+  assert.equal((await a()).match.opponent.name,'公式');
+  const raw=cookie.split('=')[1];
+  for (const h of [{origin:url,cookie:'dopa_session='+raw},{origin:pages,'x-dopa-session':raw}]) {
+    const other=await fetch(url+'/api/state',{headers:h});
+    assert.equal((await other.json()).status,'idle');
+  }
+});
+
+test('no-cookie Pages session survives requests, rotates on restore and never echoes a supplied key',async t=>{
+  const {url,a}=await fixture(t);
+  const call=(token,path='state',body)=>fetch(url+'/api/'+path,{
+    headers:{origin:pages,'content-type':'application/json','x-dopa-session':token},
+    method:body?'POST':'GET',body:JSON.stringify(body)
+  });
+  assert.equal((await call('new','join',{})).status,400);
+  assert.equal((await call('invalid')).status,400);
+  const initial=await call('new');
+  const token=initial.headers.get('x-dopa-session');
+  assert.match(token,/^[\w-]{43}$/);
+  assert.equal(initial.headers.get('set-cookie'),null);
+  const joined=await call(token,'join',{name:'タブ'});
+  assert.equal(joined.headers.get('x-dopa-session'),null);
+  assert.equal((await (await call(token)).json()).me.name,'タブ');
+  await call(token,'cancel',{});
+  await a('join',{name:'復帰'});
+  await a('cancel',{});
+  const {code}=await a('code',{});
+  const restored=await call(token,'restore',{code,confirm:true});
+  const next=restored.headers.get('x-dopa-session');
+  assert.match(next,/^[\w-]{43}$/);
+  assert.notEqual(token,next);
+  assert.equal((await (await call(next)).json()).me.name,'復帰');
+  assert.equal((await (await call(token)).json()).me.name,'');
+  assert.equal((await a()).me.name,'復帰');
+});
+
 test('public assets only, anonymous identity, cancellation and repeat join', async t => {
   const { a, b, advance, url } = await fixture(t);
   assert.match((await fetch(url + '/')).headers.get('content-type'), /text\/html/);

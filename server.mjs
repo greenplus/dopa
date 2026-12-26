@@ -40,11 +40,25 @@ function serveFile(req, res, pathname) {
   res.end(req.method === 'HEAD' ? undefined : readFileSync(file));
 }
 
-async function readBody(req) {
+// Pages never uses the direct site's cookie. Limit credentialed requests to
+// this one specified origin and keep the REST endpoints same-origin otherwise.
+function pagesRequest(req, res, allowedOrigin) {
   const { origin, host } = req.headers;
-  if (origin && origin !== 'http://' + host && origin !== 'https://' + host) {
-    throw new ApiError(403, '同じサイトから操作してください。');
+  res.setHeader('Vary', 'Origin');
+  if (!origin || origin === 'http://' + host || origin === 'https://' + host) return false;
+  if (origin !== allowedOrigin) throw new ApiError(403, '公式ページから操作してください。');
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Expose-Headers', 'X-Dopa-Session');
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Dopa-Session');
+    res.setHeader('Access-Control-Max-Age', '600');
   }
+  return true;
+}
+
+async function readBody(req) {
   if (req.headers['content-type']?.split(';')[0] !== 'application/json') {
     throw new ApiError(415, 'JSON形式で送信してください。');
   }
@@ -59,6 +73,29 @@ async function readBody(req) {
     if (value && typeof value === 'object' && !Array.isArray(value)) return value;
   } catch {}
   throw new ApiError(400, '送信内容が正しくありません。');
+}
+
+function pagesId(req, res, path, rotate) {
+  const header = req.headers['x-dopa-session'];
+  // Only clients that could not keep a partitioned cookie request a tab session.
+  // Never translate an HttpOnly cookie into a script-readable token.
+  if (header !== undefined) {
+    if (header === 'new' ? path !== '/api/state' : !/^[\w-]{43}$/.test(header)) {
+      throw new ApiError(400, '接続情報が不正です。');
+    }
+    const token = rotate || header === 'new' ? randomBytes(32).toString('base64url') : header;
+    if (token !== header) res.setHeader('X-Dopa-Session', token);
+    return createHash('sha256').update('pages/tab/' + token).digest('hex');
+  }
+  let token = !rotate && /(?:^|;\s*)__Host-dopa_pages=([\w-]{43})(?:;|$)/.exec(req.headers.cookie || '')?.[1];
+  if (!token) {
+    if (!rotate && path !== '/api/state') throw new ApiError(409, '接続が切れました。ページを開き直してください。');
+    token = randomBytes(32).toString('base64url');
+    res.setHeader('Set-Cookie', '__Host-dopa_pages=' + token +
+      '; Max-Age=31536000; Path=/; HttpOnly; Secure; SameSite=None; Partitioned');
+    res.setHeader('X-Dopa-Session', 'set');
+  } else res.setHeader('X-Dopa-Session', 'ready');
+  return createHash('sha256').update('pages/cookie/' + token).digest('hex');
 }
 
 function browserId(req, res, rotate = false) {
@@ -91,6 +128,7 @@ function transferLimiter() {
 
 export function createDopaServer({
   dataDir = defaultDataDir(),
+  pagesOrigin = 'https://greenplus.github.io',
   fixedCpuRatings,
   now = Date.now,
   rng = Math.random,
@@ -224,9 +262,10 @@ export function createDopaServer({
     };
   }
 
-  function handle(url, body, req, res, time) {
+  function handle(url, body, req, res, time, pages) {
     const path = url.pathname;
-    const hash = browserId(req, res);
+    const identity = rotate => pages ? pagesId(req, res, path, rotate) : browserId(req, res, rotate);
+    const hash = identity(false);
     let id = db.getId(hash);
     advance(time);
     const m = matches.get(id);
@@ -242,7 +281,7 @@ export function createDopaServer({
       }
       const target = db.findCode(body.code);
       if (!target) throw new ApiError(400, '引き継ぎコードが正しくないか、再発行されています。');
-      if (target !== id) db.switchTo(hash, browserId(req, res, true), target);
+      if (target !== id) db.switchTo(hash, identity(true), target);
       return state(target, time);
     } else if (path === '/api/join') {
       if (m || waiting?.id === id) return state(id, time);
@@ -283,11 +322,16 @@ export function createDopaServer({
       const url = new URL(req.url, 'http://localhost');
       const path = url.pathname;
       if (!path.startsWith('/api/')) return serveFile(req, res, path);
+      const pages = pagesRequest(req, res, pagesOrigin);
+      if (pages && req.method === 'OPTIONS') {
+        res.statusCode = 204;
+        return res.end();
+      }
       const readOnly = ['/api/state', '/api/health', '/api/history'].includes(path);
       if (req.method !== (readOnly ? 'GET' : 'POST')) throw new ApiError(405, 'この操作はできません。');
       if (path === '/api/health') return res.end('{"ok":true}');
       const body = req.method === 'POST' ? await readBody(req) : {};
-      const result = handle(url, body, req, res, now());
+      const result = handle(url, body, req, res, now(), pages);
       res.end(JSON.stringify(result));
     } catch (err) {
       if (!(err instanceof ApiError)) console.error(err);

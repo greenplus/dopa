@@ -4,12 +4,16 @@ import { icon, insertIcons, settings, unlockAudio, sfx, burst, celebrate, reveal
 import { REVEAL_MS, FINISH_MS } from './timing.mjs';
 import { INITIAL_RATINGS } from './cpu-ratings.mjs';
 import { makeAccountMenu } from './profile.mjs';
+import { gameConnection } from './connection.mjs';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value).replace(/[&<>"']/g, c=>'&#'+c.charCodeAt(0)+';');
 const saved = key => { try { return localStorage.getItem('dopa.'+key); } catch {return null;} };
 const save = (key,val) => { try { localStorage.setItem('dopa.'+key,val); } catch {} };
 const localOnly = location.protocol==='file:' || document.documentElement.hasAttribute('data-practice');
+const server = document.documentElement.dataset.server;
+const connection = localOnly?null:gameConnection(server);
+const mode = server && new URLSearchParams(location.search).get('mode');
 const modal = $('modal');
 let cpu = Object.hasOwn(CPU_NAMES,saved('cpu')) ? saved('cpu') : 'balanced';
 let sound = saved('sound')==='on', detox = saved('detox')==='on';
@@ -417,20 +421,20 @@ function result() {
 function rankDialog() {
   if(rated) return live()?restart():result();
   if(localOnly||!connected) {
-    const destination=document.documentElement.dataset.online;
-    const link=destination?'<a href="'+esc(destination)+'" target="_blank" rel="noopener">対戦版を開く</a>':
-      '<a href="https://greenplus.github.io/dopa/" target="_blank" rel="noopener">公式ページで公開状況を確認</a>';
-    dialog('offline','レート戦','<p>レート戦には対戦サーバーが必要です。この画面ではCPUと練習できます。</p><p>'+link+'</p>',
-      [['練習に戻る',closeDialog],...(!localOnly?[['再接続',async()=>{if(await request('state')&&!rated)rankDialog();},'primary']]:[])]);
+    const link=localOnly?'<p><a href="https://greenplus.github.io/dopa/" target="_blank" rel="noopener">公式ページで遊ぶ</a></p>':'';
+    dialog('offline','レート戦','<p>対戦サーバーに接続できません。CPU練習はこのまま遊べます。</p>'+link,
+      [['練習に戻る',closeDialog],...(!localOnly?[['再接続',openRank,'primary']]:[])]);
     return;
   }
   const me=account.me;
   dialog('rank','レート戦',`
     <div class="result"><div class="score">R ${me.rating}</div>${me.wins}勝　${me.losses}敗</div>
+    ${connection.notice()?'<p class="alert">'+connection.notice()+'</p>':''}
     <div class="account-nav">
       <button id="records">${icon('history')}対戦履歴</button>
       <button id="transfer">${icon('lock')}引き継ぎコード</button>
     </div>
+    ${server&&!me.name&&!me.hasCode?'<p><small>以前の<a href="'+esc(server)+'" target="_blank" rel="noopener">対戦版</a>の戦績を使うには、そちらで引き継ぎコードを発行し、ここで入力してください。</small></p>':''}
     <label>プレイヤー名<input id="name" maxlength="20" autocomplete="nickname" value="${esc(me.name)}" placeholder="ゲスト"></label>
     <p>1手<strong>15秒</strong>。時間切れで自動パス。チャレンジの演出中は時計が止まります。10秒待って相手がいなければ、レートの近いCPUと対戦します。</p>
     <p><small>CPU戦も成績に入ります。降参や60秒間の切断は負けです。端末変更やデータ消去に備えてコードを控えておきましょう。</small></p>
@@ -438,6 +442,13 @@ function rankDialog() {
   $('records').onclick=()=>profile.records();
   $('transfer').onclick=profile.transfer;
   $('name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing) request('join',{name:$('name').value});};
+}
+
+async function openRank() {
+  if(connected||localOnly||rated) return rankDialog();
+  dialog('connecting','レート戦','<p>対戦サーバーに接続しています…</p>');
+  await request('state');
+  if(showing==='connecting'&&!waiting&&!rated) rankDialog();
 }
 
 function updateClock() {
@@ -486,8 +497,7 @@ async function request(path,body,custom) {
     for(const el of modal.querySelectorAll('button')) el.disabled=true;
   }
   try {
-    const res=await fetch('./api/'+path,{method:body?'POST':'GET',cache:'no-store',
-      headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(5000)});
+    const res=await connection.request(path,body);
     const json=await res.json();
     if(key!==req) return false;
     if(!res.ok) throw Object.assign(new Error(json.error||'対戦情報の取得に失敗しました。'),{http:res.status});
@@ -499,7 +509,7 @@ async function request(path,body,custom) {
     if(key!==req) return false;
     if(!e.http) connected=false;
     const message=/[ぁ-龠]/.test(e.message)?e.message:'通信できません。接続を確認してください。';
-    if(modal.open) {
+    if(modal.open && !(showing==='cpu' && path==='state' && !rated)) {
       if(!$('error')) $('body').insertAdjacentHTML('beforeend','<p class="alert" id="error"></p>');
       $('error').textContent=message;
     } else if(rated||body) toast(message);
@@ -537,7 +547,15 @@ $('meter').onclick=meter;
 $('history').onclick=history;
 $('restart').onclick=restart;
 $('practice').onclick=()=>rated?restart():chooseCpu();
-$('rank').onclick=rankDialog;
+$('rank').onclick=openRank;
+if(server) {
+  $('home').hidden=false;
+  $('home').onclick=()=>{
+    if(waiting||pending||rated&&live()) return toast('対戦中は表紙に戻れません。');
+    if(parent===window) location.replace('./');
+    else parent.postMessage('dopa:home',location.origin);
+  };
+}
 $('hand').onclick=toggleCard;
 $('selection').onclick=toggleCard;
 $('clear').onclick=()=>choose([]);
@@ -559,4 +577,8 @@ window.addEventListener('keydown',e=>{
 matchMedia('(max-width:680px)').addEventListener('change',renderHand);
 startPractice();
 setInterval(updateClock,150);
-if(!localOnly) request('state');
+if(mode==='rank') openRank();
+else {
+  if(mode==='practice') chooseCpu();
+  if(!localOnly) request('state');
+}
